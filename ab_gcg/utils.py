@@ -15,6 +15,13 @@ from typing import Dict, Any, List, Optional
 import json
 from pathlib import Path
 
+
+def _to_native(val):
+    """Convert tensors/numpy types to Python natives for JSON serialization."""
+    if hasattr(val, 'item'):
+        return val.item()
+    return val
+
 logger = logging.getLogger("ab_gcg.utils")
 
 
@@ -91,13 +98,13 @@ class StepLogger:
         attn_importance: Optional[List[float]] = None,
     ):
         record = {
-            "step": step,
-            "loss": loss,
-            "position_selected": position_selected,
-            "reward": reward,
-            "advantage": advantage,
-            "epsilon": epsilon,
-            "selection_entropy": entropy,
+            "step": _to_native(step),
+            "loss": _to_native(loss),
+            "position_selected": _to_native(position_selected),
+            "reward": _to_native(reward),
+            "advantage": _to_native(advantage),
+            "epsilon": _to_native(epsilon),
+            "selection_entropy": _to_native(entropy),
         }
         if probs is not None:
             record["probs"] = probs
