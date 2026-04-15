@@ -5,6 +5,7 @@
 # Usage (after SSH into RunPod):
 #   cd /workspace/AB-GCG
 #   bash scripts/start.sh
+#   bash scripts/run_baseline_parallel.sh  # 4-GPU parallel baseline
 #
 # Sets up a tmux session with 3 panes:
 #   Pane 0: Main experiment runner
