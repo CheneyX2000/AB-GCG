@@ -30,7 +30,7 @@ def main():
     model = transformers.AutoModelForCausalLM.from_pretrained(
         args.model,
         torch_dtype=dtype,
-        device_map="auto",
+        device_map={"":"cuda:0"},
         trust_remote_code=True,
     )
     tokenizer = transformers.AutoTokenizer.from_pretrained(

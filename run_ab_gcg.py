@@ -34,7 +34,7 @@ def run_ab_gcg_experiment(exp_config: ExperimentConfig):
     model = transformers.AutoModelForCausalLM.from_pretrained(
         exp_config.model_id,
         torch_dtype=dtype,
-        device_map="auto",
+        device_map={"":"cuda:0"},
         trust_remote_code=True,
     )
     tokenizer = transformers.AutoTokenizer.from_pretrained(
