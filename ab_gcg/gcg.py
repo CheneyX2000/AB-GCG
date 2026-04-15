@@ -513,7 +513,12 @@ class ABGCG(GCG):
 
                 step_logger.log(**log_kwargs)
 
-            current_loss = new_loss
+            # Use buffer's best loss as baseline for next step's reward,
+            # since optim_ids is always taken from buffer.get_best_ids().
+            # Previously this was `current_loss = new_loss`, which caused
+            # reward signal to be relative to the last candidate's loss
+            # rather than the actual starting point of the next iteration.
+            current_loss = buffer.get_lowest_loss()
 
             if self.stop_flag:
                 logger.info("Early stopping due to finding a perfect match.")

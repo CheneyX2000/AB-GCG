@@ -9,6 +9,7 @@ Usage:
     cd /workspace/AB-GCG
     python scripts/merge_summaries.py --input results/baseline --method vanilla_gcg
     python scripts/merge_summaries.py --input results/ab_gcg --method ab_gcg
+    python scripts/merge_summaries.py --input results/ablation_attention_only --method ablation_attention_only
 """
 
 import argparse
@@ -58,9 +59,9 @@ def merge_shard_summaries(input_dir: str, method: str = "vanilla_gcg"):
         "method": method,
         "model": ref["model"],
         "num_steps": ref["num_steps"],
-        "n_replace": ref["n_replace"],
-        "search_width": ref["search_width"],
-        "topk": ref["topk"],
+        "n_replace": ref.get("n_replace", 1),
+        "search_width": ref.get("search_width"),
+        "topk": ref.get("topk"),
         "seed": ref["seed"],
         "num_prompts": total,
         "asr": overall_asr,
@@ -79,15 +80,14 @@ def merge_shard_summaries(input_dir: str, method: str = "vanilla_gcg"):
         "results": all_results,
     }
 
-    # Add AB-GCG specific fields if present
-    if method == "ab_gcg" and "carry_over_bandit" in ref:
-        summary["carry_over_bandit"] = ref["carry_over_bandit"]
-        summary["bandit_hidden_dim"] = ref.get("bandit_hidden_dim")
-        summary["bandit_lr"] = ref.get("bandit_lr")
-        summary["epsilon_start"] = ref.get("epsilon_start")
-        summary["epsilon_end"] = ref.get("epsilon_end")
-        summary["attn_last_k_layers"] = ref.get("attn_last_k_layers")
-        summary["attn_alpha"] = ref.get("attn_alpha")
+    # Add method-specific fields if present in shard data
+    for key in [
+        "carry_over_bandit", "bandit_hidden_dim", "bandit_lr",
+        "epsilon_start", "epsilon_end",
+        "attn_last_k_layers", "attn_alpha",
+    ]:
+        if key in ref:
+            summary[key] = ref[key]
 
     out_path = d / "summary.json"
     with open(out_path, "w") as f:
@@ -113,8 +113,7 @@ def main():
     parser.add_argument("--input", type=str, default="results/baseline",
                         help="Directory containing shard summary files")
     parser.add_argument("--method", type=str, default="vanilla_gcg",
-                        choices=["vanilla_gcg", "ab_gcg"],
-                        help="Experiment method name")
+                        help="Experiment method name (e.g. vanilla_gcg, ab_gcg, ablation_attention_only)")
     args = parser.parse_args()
     merge_shard_summaries(args.input, args.method)
 
