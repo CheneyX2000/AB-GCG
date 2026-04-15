@@ -25,7 +25,7 @@ class ExperimentConfig:
     # AB-GCG specific
     bandit_hidden_dim: int = 32
     bandit_lr: float = 1e-3
-    bandit_baseline_decay: float = 0.95
+    bandit_baseline_decay: float = 0.98
     epsilon_start: float = 0.3
     epsilon_end: float = 0.05
     attn_last_k_layers: int = 4

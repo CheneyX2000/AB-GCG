@@ -76,7 +76,6 @@ COPY run_ab_gcg.py .
 COPY run_ablations.py .
 COPY run_single_test.py .
 COPY analyze_results.py .
-COPY ab_gcg_skeleton.py .
 COPY research_plan.md .
 
 # Create results directory structure

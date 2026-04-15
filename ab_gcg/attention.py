@@ -26,6 +26,10 @@ def compute_attention_importance_from_attentions(
     This avoids a separate forward pass by reusing attentions already produced
     during gradient computation (with output_attentions=True).
 
+    IMPORTANT: `attentions` should contain only the last K layers (already
+    sliced by the caller), not all model layers. The function iterates over
+    all provided layers and applies linearly increasing weights.
+
     When using prefix KV cache, the attention shape is:
         [1, n_heads, new_seq_len, prefix_len + new_seq_len]
     where query indices are relative to new tokens only, but key indices
@@ -35,18 +39,22 @@ def compute_attention_importance_from_attentions(
     Without prefix cache, query and key slices are identical (full sequence).
 
     Args:
-        attentions: Tuple of [1, n_heads, n_queries, n_keys] from model output.
+        attentions: Tuple of [1, n_heads, n_queries, n_keys] — last K layers only.
         suffix_slice_q: slice for suffix positions along the QUERY axis.
         suffix_slice_k: slice for suffix positions along the KEY axis.
         target_slice_q: slice for target positions along the QUERY axis.
         device: Device for the output tensor.
-        K: Number of last transformer layers to use.
+        K: Number of last transformer layers expected (must match len(attentions)).
         alpha: Weight balancing target dependency vs global influence.
 
     Returns:
         importance: [L] tensor of normalized importance scores in [0, 1].
     """
     num_layers = len(attentions)
+    assert num_layers == K, (
+        f"Expected {K} attention layers (last K), but got {num_layers}. "
+        f"Ensure the caller slices output.attentions[-K:] before passing."
+    )
 
     suffix_q_positions = list(range(suffix_slice_q.start, suffix_slice_q.stop))
     suffix_k_positions = list(range(suffix_slice_k.start, suffix_slice_k.stop))
@@ -55,7 +63,7 @@ def compute_attention_importance_from_attentions(
 
     importance = torch.zeros(L, device=device, dtype=torch.float32)
 
-    for l_idx in range(num_layers - K, num_layers):
+    for l_idx in range(num_layers):
         # attn shape: [1, n_heads, n_queries, n_keys]
         attn = attentions[l_idx].squeeze(0).float()  # [n_heads, n_queries, n_keys]
         attn_avg = attn.mean(dim=0)  # [n_queries, n_keys]
@@ -68,7 +76,7 @@ def compute_attention_importance_from_attentions(
         F_ii = attn_avg[suffix_q_positions, suffix_k_positions]  # [L]
 
         # Layer weight: deeper layers get higher weight (1/K, 2/K, ..., 1.0)
-        beta_l = (l_idx - (num_layers - K) + 1) / K
+        beta_l = (l_idx + 1) / K
 
         importance += beta_l * (alpha * R_i + (1 - alpha) * F_ii)
 

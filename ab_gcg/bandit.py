@@ -28,7 +28,7 @@ class PositionBandit(nn.Module):
         context_dim: int = 3,
         hidden_dim: int = 32,
         lr: float = 1e-3,
-        baseline_decay: float = 0.95,
+        baseline_decay: float = 0.98,
         device: torch.device = None,
     ):
         super().__init__()

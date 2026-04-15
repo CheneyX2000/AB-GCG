@@ -56,7 +56,7 @@ class ABGCGConfig(GCGConfig):
     # Bandit hyperparameters
     bandit_hidden_dim: int = 32
     bandit_lr: float = 1e-3
-    bandit_baseline_decay: float = 0.95
+    bandit_baseline_decay: float = 0.98
     epsilon_start: float = 0.3
     epsilon_end: float = 0.05
 
@@ -231,9 +231,11 @@ class ABGCG(GCG):
                 output_attentions=True,  # <-- NEW: capture attentions
             )
 
-        # Store attentions (detached, no grad needed)
+        # Store only the last K layers of attentions (detached, no grad needed)
+        # This avoids holding all layers in memory when only K are used.
+        K = self.ab_config.attn_last_k_layers
         self._last_attentions = tuple(
-            a.detach() for a in output.attentions
+            a.detach() for a in output.attentions[-K:]
         )
 
         logits = output.logits
