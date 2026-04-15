@@ -21,7 +21,7 @@ echo "============================================"
 # --- Verify GPU access ---
 echo ""
 echo "[1/4] Checking GPUs..."
-python -c "import torch; n = torch.cuda.device_count(); print(f'  Found {n} GPU(s)'); [print(f'  GPU {i}: {torch.cuda.get_device_name(i)} ({torch.cuda.get_device_properties(i).total_mem / 1e9:.0f} GB)') for i in range(n)]"
+python -c "import torch; n = torch.cuda.device_count(); print(f'  Found {n} GPU(s)'); [print(f'  GPU {i}: {torch.cuda.get_device_name(i)} ({torch.cuda.get_device_properties(i).total_memory / 1e9:.0f} GB)') for i in range(n)]"
 
 # --- Verify nanogcg ---
 echo ""
