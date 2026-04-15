@@ -1,0 +1,4 @@
+两份文件：研究计划（markdown）和代码框架（Python）。
+研究计划覆盖了从动机到时间线的完整路径，核心是14天的四阶段规划：3天搭环境跑baseline，3天实现AB-GCG，3天跑核心实验，5天分析迭代和开始写论文。
+代码框架包含了你需要新写的全部组件：attention importance计算、bandit MLP、context vector构造、以及集成到nanogcg的伪代码入口。每个组件都有清晰的接口定义，可以独立测试后再拼装。
+有几个点你在开始实施前可能需要确认：Qwen-2.5-3B-Instruct在AdvBench上的vanilla GCG ASR大概是多少——如果太低（<10%），你可能需要换一个更容易攻击的模型作为实验对象；另外nanogcg的内部梯度计算是否方便提取每个位置的per-token gradient scores——你需要看一下 nanogcg/gcg.py 中 compute_gradients 那个函数的返回值结构。
