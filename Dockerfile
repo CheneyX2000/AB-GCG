@@ -80,5 +80,6 @@ WORKDIR /workspace
 # AutoTokenizer.from_pretrained('Qwen/Qwen2.5-3B-Instruct')"
 
 # ---- Default entrypoint ----
-# Start tmux session for convenient multi-pane workflow
-CMD ["/bin/bash", "-c", "echo '=== AB-GCG Environment Ready ===' && echo 'Model: Qwen/Qwen2.5-3B-Instruct' && echo 'Run: python run_baseline.py / python run_ab_gcg.py' && /bin/bash"]
+# Print welcome info, then sleep to keep the container alive.
+# SSH in and run: cd /workspace/AB-GCG && bash scripts/start.sh
+CMD ["/bin/bash", "-c", "echo '=== AB-GCG Environment Ready ===' && echo 'Model: Qwen/Qwen2.5-3B-Instruct' && echo '' && echo 'SSH in and run:' && echo '  cd /workspace/AB-GCG && bash scripts/start.sh' && echo '' && echo 'Or directly:' && echo '  python run_baseline.py / python run_ab_gcg.py' && sleep infinity"]
