@@ -1,0 +1,4502 @@
+[
+  {
+    "step": 0,
+    "loss": 1.2099609375,
+    "position_selected": 11,
+    "reward": 0.1748046875,
+    "advantage": null,
+    "epsilon": 0.3,
+    "selection_entropy": 2.93782377243042
+  },
+  {
+    "step": 1,
+    "loss": 1.1337890625,
+    "position_selected": 9,
+    "reward": 0.076171875,
+    "advantage": null,
+    "epsilon": 0.2999975326070171,
+    "selection_entropy": 2.9437994956970215
+  },
+  {
+    "step": 2,
+    "loss": 1.0615234375,
+    "position_selected": 1,
+    "reward": 0.072265625,
+    "advantage": null,
+    "epsilon": 0.299990130525477,
+    "selection_entropy": 2.942666530609131
+  },
+  {
+    "step": 3,
+    "loss": 1.0595703125,
+    "position_selected": 9,
+    "reward": 0.001953125,
+    "advantage": null,
+    "epsilon": 0.2999777940476011,
+    "selection_entropy": 2.953890323638916
+  },
+  {
+    "step": 4,
+    "loss": 0.966796875,
+    "position_selected": 18,
+    "reward": 0.0927734375,
+    "advantage": null,
+    "epsilon": 0.2999605236604125,
+    "selection_entropy": 2.9532248973846436
+  },
+  {
+    "step": 5,
+    "loss": 0.95263671875,
+    "position_selected": 7,
+    "reward": 0.01416015625,
+    "advantage": null,
+    "epsilon": 0.29993832004571647,
+    "selection_entropy": 2.9563794136047363
+  },
+  {
+    "step": 6,
+    "loss": 0.86669921875,
+    "position_selected": 3,
+    "reward": 0.0859375,
+    "advantage": null,
+    "epsilon": 0.29991118408007367,
+    "selection_entropy": 2.953616142272949
+  },
+  {
+    "step": 7,
+    "loss": 0.7158203125,
+    "position_selected": 7,
+    "reward": 0.15087890625,
+    "advantage": null,
+    "epsilon": 0.2998791168347656,
+    "selection_entropy": 2.953110933303833
+  },
+  {
+    "step": 8,
+    "loss": 0.56201171875,
+    "position_selected": 15,
+    "reward": 0.15380859375,
+    "advantage": null,
+    "epsilon": 0.2998421195757522,
+    "selection_entropy": 2.9427106380462646
+  },
+  {
+    "step": 9,
+    "loss": 0.51416015625,
+    "position_selected": 11,
+    "reward": 0.0478515625,
+    "advantage": null,
+    "epsilon": 0.2998001937636219,
+    "selection_entropy": 2.953437328338623
+  },
+  {
+    "step": 10,
+    "loss": 0.5986328125,
+    "position_selected": 2,
+    "reward": -0.08447265625,
+    "advantage": null,
+    "epsilon": 0.29975334105353396,
+    "selection_entropy": 2.9480700492858887
+  },
+  {
+    "step": 11,
+    "loss": 0.5595703125,
+    "position_selected": 0,
+    "reward": 0.0390625,
+    "advantage": null,
+    "epsilon": 0.29970156329515313,
+    "selection_entropy": 2.9540629386901855
+  },
+  {
+    "step": 12,
+    "loss": 0.52001953125,
+    "position_selected": 17,
+    "reward": 0.03955078125,
+    "advantage": null,
+    "epsilon": 0.2996448625325767,
+    "selection_entropy": 2.951049327850342
+  },
+  {
+    "step": 13,
+    "loss": 0.47216796875,
+    "position_selected": 9,
+    "reward": 0.0478515625,
+    "advantage": null,
+    "epsilon": 0.2995832410042537,
+    "selection_entropy": 2.9540953636169434
+  },
+  {
+    "step": 14,
+    "loss": 0.379150390625,
+    "position_selected": 15,
+    "reward": 0.093017578125,
+    "advantage": null,
+    "epsilon": 0.2995167011428966,
+    "selection_entropy": 2.9534337520599365
+  },
+  {
+    "step": 15,
+    "loss": 0.37548828125,
+    "position_selected": 9,
+    "reward": 0.003662109375,
+    "advantage": null,
+    "epsilon": 0.299445245575385,
+    "selection_entropy": 2.9569268226623535
+  },
+  {
+    "step": 16,
+    "loss": 0.360107421875,
+    "position_selected": 9,
+    "reward": 0.015380859375,
+    "advantage": null,
+    "epsilon": 0.2993688771226625,
+    "selection_entropy": 2.961005687713623
+  },
+  {
+    "step": 17,
+    "loss": 0.347412109375,
+    "position_selected": 8,
+    "reward": 0.0126953125,
+    "advantage": null,
+    "epsilon": 0.29928759879962485,
+    "selection_entropy": 2.9595160484313965
+  },
+  {
+    "step": 18,
+    "loss": 0.385986328125,
+    "position_selected": 9,
+    "reward": -0.03857421875,
+    "advantage": null,
+    "epsilon": 0.29920141381500104,
+    "selection_entropy": 2.9577908515930176
+  },
+  {
+    "step": 19,
+    "loss": 0.36865234375,
+    "position_selected": 10,
+    "reward": 0.017333984375,
+    "advantage": null,
+    "epsilon": 0.2991103255712267,
+    "selection_entropy": 2.9583396911621094
+  },
+  {
+    "step": 20,
+    "loss": 0.3837890625,
+    "position_selected": 9,
+    "reward": -0.01513671875,
+    "advantage": null,
+    "epsilon": 0.29901433766430974,
+    "selection_entropy": 2.9509992599487305
+  },
+  {
+    "step": 21,
+    "loss": 0.379150390625,
+    "position_selected": 10,
+    "reward": 0.004638671875,
+    "advantage": null,
+    "epsilon": 0.29891345388368834,
+    "selection_entropy": 2.956449031829834
+  },
+  {
+    "step": 22,
+    "loss": 0.61376953125,
+    "position_selected": 17,
+    "reward": -0.234619140625,
+    "advantage": null,
+    "epsilon": 0.2988076782120814,
+    "selection_entropy": 2.956055164337158
+  },
+  {
+    "step": 23,
+    "loss": 0.51806640625,
+    "position_selected": 8,
+    "reward": 0.095703125,
+    "advantage": null,
+    "epsilon": 0.29869701482533134,
+    "selection_entropy": 2.956923723220825
+  },
+  {
+    "step": 24,
+    "loss": 0.46728515625,
+    "position_selected": 0,
+    "reward": 0.05078125,
+    "advantage": null,
+    "epsilon": 0.29858146809223923,
+    "selection_entropy": 2.955160140991211
+  },
+  {
+    "step": 25,
+    "loss": 0.486328125,
+    "position_selected": 14,
+    "reward": -0.01904296875,
+    "advantage": null,
+    "epsilon": 0.2984610425743922,
+    "selection_entropy": 2.956578254699707
+  },
+  {
+    "step": 26,
+    "loss": 0.458984375,
+    "position_selected": 15,
+    "reward": 0.02734375,
+    "advantage": null,
+    "epsilon": 0.2983357430259835,
+    "selection_entropy": 2.9526000022888184
+  },
+  {
+    "step": 27,
+    "loss": 0.7353515625,
+    "position_selected": 15,
+    "reward": -0.2763671875,
+    "advantage": null,
+    "epsilon": 0.2982055743936248,
+    "selection_entropy": 2.956254482269287
+  },
+  {
+    "step": 28,
+    "loss": 0.60546875,
+    "position_selected": 15,
+    "reward": 0.1298828125,
+    "advantage": null,
+    "epsilon": 0.29807054181615067,
+    "selection_entropy": 2.955024242401123
+  },
+  {
+    "step": 29,
+    "loss": 0.71142578125,
+    "position_selected": 18,
+    "reward": -0.10595703125,
+    "advantage": null,
+    "epsilon": 0.2979306506244162,
+    "selection_entropy": 2.968778610229492
+  },
+  {
+    "step": 30,
+    "loss": 0.61328125,
+    "position_selected": 3,
+    "reward": 0.09814453125,
+    "advantage": null,
+    "epsilon": 0.2977859063410861,
+    "selection_entropy": 2.959606647491455
+  },
+  {
+    "step": 31,
+    "loss": 0.5947265625,
+    "position_selected": 9,
+    "reward": 0.0185546875,
+    "advantage": null,
+    "epsilon": 0.29763631468041674,
+    "selection_entropy": 2.9607739448547363
+  },
+  {
+    "step": 32,
+    "loss": 0.533203125,
+    "position_selected": 18,
+    "reward": 0.0615234375,
+    "advantage": null,
+    "epsilon": 0.29748188154803085,
+    "selection_entropy": 2.9642889499664307
+  },
+  {
+    "step": 33,
+    "loss": 0.48046875,
+    "position_selected": 9,
+    "reward": 0.052734375,
+    "advantage": null,
+    "epsilon": 0.297322613040684,
+    "selection_entropy": 2.9631595611572266
+  },
+  {
+    "step": 34,
+    "loss": 0.400390625,
+    "position_selected": 6,
+    "reward": 0.080078125,
+    "advantage": null,
+    "epsilon": 0.2971585154460242,
+    "selection_entropy": 2.9684135913848877
+  },
+  {
+    "step": 35,
+    "loss": 0.375,
+    "position_selected": 17,
+    "reward": 0.025390625,
+    "advantage": null,
+    "epsilon": 0.2969895952423434,
+    "selection_entropy": 2.9619953632354736
+  },
+  {
+    "step": 36,
+    "loss": 0.373046875,
+    "position_selected": 9,
+    "reward": 0.001953125,
+    "advantage": null,
+    "epsilon": 0.29681585909832214,
+    "selection_entropy": 2.963686466217041
+  },
+  {
+    "step": 37,
+    "loss": 0.364013671875,
+    "position_selected": 8,
+    "reward": 0.009033203125,
+    "advantage": null,
+    "epsilon": 0.2966373138727658,
+    "selection_entropy": 2.967529773712158
+  },
+  {
+    "step": 38,
+    "loss": 0.5791015625,
+    "position_selected": 0,
+    "reward": -0.215087890625,
+    "advantage": null,
+    "epsilon": 0.29645396661433426,
+    "selection_entropy": 2.9680957794189453
+  },
+  {
+    "step": 39,
+    "loss": 0.58984375,
+    "position_selected": 3,
+    "reward": -0.0107421875,
+    "advantage": null,
+    "epsilon": 0.2962658245612632,
+    "selection_entropy": 2.9622278213500977
+  },
+  {
+    "step": 40,
+    "loss": 0.53662109375,
+    "position_selected": 9,
+    "reward": 0.05322265625,
+    "advantage": null,
+    "epsilon": 0.2960728951410789,
+    "selection_entropy": 2.962667942047119
+  },
+  {
+    "step": 41,
+    "loss": 0.5185546875,
+    "position_selected": 16,
+    "reward": 0.01806640625,
+    "advantage": null,
+    "epsilon": 0.2958751859703044,
+    "selection_entropy": 2.967709541320801
+  },
+  {
+    "step": 42,
+    "loss": 0.76904296875,
+    "position_selected": 15,
+    "reward": -0.25048828125,
+    "advantage": null,
+    "epsilon": 0.29567270485415925,
+    "selection_entropy": 2.966083526611328
+  },
+  {
+    "step": 43,
+    "loss": 0.638671875,
+    "position_selected": 8,
+    "reward": 0.13037109375,
+    "advantage": null,
+    "epsilon": 0.2954654597862512,
+    "selection_entropy": 2.9628970623016357
+  },
+  {
+    "step": 44,
+    "loss": 0.5390625,
+    "position_selected": 9,
+    "reward": 0.099609375,
+    "advantage": null,
+    "epsilon": 0.2952534589482607,
+    "selection_entropy": 2.964824914932251
+  },
+  {
+    "step": 45,
+    "loss": 0.43896484375,
+    "position_selected": 19,
+    "reward": 0.10009765625,
+    "advantage": null,
+    "epsilon": 0.2950367107096179,
+    "selection_entropy": 2.96525502204895
+  },
+  {
+    "step": 46,
+    "loss": 0.407958984375,
+    "position_selected": 17,
+    "reward": 0.031005859375,
+    "advantage": null,
+    "epsilon": 0.294815223627172,
+    "selection_entropy": 2.9670703411102295
+  },
+  {
+    "step": 47,
+    "loss": 0.392578125,
+    "position_selected": 12,
+    "reward": 0.015380859375,
+    "advantage": null,
+    "epsilon": 0.2945890064448538,
+    "selection_entropy": 2.966512441635132
+  },
+  {
+    "step": 48,
+    "loss": 0.41943359375,
+    "position_selected": 8,
+    "reward": -0.02685546875,
+    "advantage": null,
+    "epsilon": 0.29435806809333037,
+    "selection_entropy": 2.967707633972168
+  },
+  {
+    "step": 49,
+    "loss": 0.442138671875,
+    "position_selected": 19,
+    "reward": -0.022705078125,
+    "advantage": null,
+    "epsilon": 0.29412241768965236,
+    "selection_entropy": 2.9621481895446777
+  },
+  {
+    "step": 50,
+    "loss": 0.4794921875,
+    "position_selected": 7,
+    "reward": -0.037353515625,
+    "advantage": null,
+    "epsilon": 0.2938820645368942,
+    "selection_entropy": 2.9622180461883545
+  },
+  {
+    "step": 51,
+    "loss": 0.43359375,
+    "position_selected": 17,
+    "reward": 0.0458984375,
+    "advantage": null,
+    "epsilon": 0.29363701812378684,
+    "selection_entropy": 2.9618828296661377
+  },
+  {
+    "step": 52,
+    "loss": 0.392333984375,
+    "position_selected": 11,
+    "reward": 0.041259765625,
+    "advantage": null,
+    "epsilon": 0.293387288124343,
+    "selection_entropy": 2.963221549987793
+  },
+  {
+    "step": 53,
+    "loss": 0.364013671875,
+    "position_selected": 8,
+    "reward": 0.0283203125,
+    "advantage": null,
+    "epsilon": 0.2931328843974756,
+    "selection_entropy": 2.9626426696777344
+  },
+  {
+    "step": 54,
+    "loss": 0.3134765625,
+    "position_selected": 12,
+    "reward": 0.050537109375,
+    "advantage": null,
+    "epsilon": 0.2928738169866081,
+    "selection_entropy": 2.9647750854492188
+  },
+  {
+    "step": 55,
+    "loss": 0.2890625,
+    "position_selected": 14,
+    "reward": 0.0244140625,
+    "advantage": null,
+    "epsilon": 0.2926100961192782,
+    "selection_entropy": 2.956516742706299
+  },
+  {
+    "step": 56,
+    "loss": 0.275390625,
+    "position_selected": 11,
+    "reward": 0.013671875,
+    "advantage": null,
+    "epsilon": 0.29234173220673426,
+    "selection_entropy": 2.9567034244537354
+  },
+  {
+    "step": 57,
+    "loss": 0.283935546875,
+    "position_selected": 8,
+    "reward": -0.008544921875,
+    "advantage": null,
+    "epsilon": 0.29206873584352405,
+    "selection_entropy": 2.9578490257263184
+  },
+  {
+    "step": 58,
+    "loss": 0.255859375,
+    "position_selected": 3,
+    "reward": 0.028076171875,
+    "advantage": null,
+    "epsilon": 0.2917911178070765,
+    "selection_entropy": 2.9581522941589355
+  },
+  {
+    "step": 59,
+    "loss": 0.255615234375,
+    "position_selected": 4,
+    "reward": 0.000244140625,
+    "advantage": null,
+    "epsilon": 0.29150888905727634,
+    "selection_entropy": 2.955164909362793
+  },
+  {
+    "step": 60,
+    "loss": 0.2509765625,
+    "position_selected": 19,
+    "reward": 0.004638671875,
+    "advantage": null,
+    "epsilon": 0.2912220607360314,
+    "selection_entropy": 2.9567503929138184
+  },
+  {
+    "step": 61,
+    "loss": 0.255126953125,
+    "position_selected": 4,
+    "reward": -0.004150390625,
+    "advantage": null,
+    "epsilon": 0.2909306441668327,
+    "selection_entropy": 2.955448627471924
+  },
+  {
+    "step": 62,
+    "loss": 0.227783203125,
+    "position_selected": 6,
+    "reward": 0.02734375,
+    "advantage": null,
+    "epsilon": 0.29063465085430723,
+    "selection_entropy": 2.955472946166992
+  },
+  {
+    "step": 63,
+    "loss": 0.2041015625,
+    "position_selected": 15,
+    "reward": 0.023681640625,
+    "advantage": null,
+    "epsilon": 0.29033409248376435,
+    "selection_entropy": 2.9590506553649902
+  },
+  {
+    "step": 64,
+    "loss": 0.2010498046875,
+    "position_selected": 11,
+    "reward": 0.0030517578125,
+    "advantage": null,
+    "epsilon": 0.2900289809207338,
+    "selection_entropy": 2.958042621612549
+  },
+  {
+    "step": 65,
+    "loss": 0.2166748046875,
+    "position_selected": 5,
+    "reward": -0.015625,
+    "advantage": null,
+    "epsilon": 0.2897193282104976,
+    "selection_entropy": 2.9587197303771973
+  },
+  {
+    "step": 66,
+    "loss": 0.2186279296875,
+    "position_selected": 12,
+    "reward": -0.001953125,
+    "advantage": null,
+    "epsilon": 0.2894051465776147,
+    "selection_entropy": 2.963019847869873
+  },
+  {
+    "step": 67,
+    "loss": 0.2484130859375,
+    "position_selected": 0,
+    "reward": -0.02978515625,
+    "advantage": null,
+    "epsilon": 0.28908644842543785,
+    "selection_entropy": 2.9640722274780273
+  },
+  {
+    "step": 68,
+    "loss": 0.2493896484375,
+    "position_selected": 4,
+    "reward": -0.0009765625,
+    "advantage": null,
+    "epsilon": 0.28876324633562445,
+    "selection_entropy": 2.965230941772461
+  },
+  {
+    "step": 69,
+    "loss": 0.22509765625,
+    "position_selected": 0,
+    "reward": 0.0242919921875,
+    "advantage": null,
+    "epsilon": 0.2884355530676396,
+    "selection_entropy": 2.9630937576293945
+  },
+  {
+    "step": 70,
+    "loss": 0.332763671875,
+    "position_selected": 0,
+    "reward": -0.107666015625,
+    "advantage": null,
+    "epsilon": 0.28810338155825244,
+    "selection_entropy": 2.945072889328003
+  },
+  {
+    "step": 71,
+    "loss": 0.46923828125,
+    "position_selected": 9,
+    "reward": -0.136474609375,
+    "advantage": null,
+    "epsilon": 0.28776674492102533,
+    "selection_entropy": 2.957538604736328
+  },
+  {
+    "step": 72,
+    "loss": 0.537109375,
+    "position_selected": 8,
+    "reward": -0.06787109375,
+    "advantage": null,
+    "epsilon": 0.2874256564457964,
+    "selection_entropy": 2.9568419456481934
+  },
+  {
+    "step": 73,
+    "loss": 0.406005859375,
+    "position_selected": 16,
+    "reward": 0.131103515625,
+    "advantage": null,
+    "epsilon": 0.2870801295981545,
+    "selection_entropy": 2.9627559185028076
+  },
+  {
+    "step": 74,
+    "loss": 0.37890625,
+    "position_selected": 18,
+    "reward": 0.027099609375,
+    "advantage": null,
+    "epsilon": 0.286730178018908,
+    "selection_entropy": 2.9665069580078125
+  },
+  {
+    "step": 75,
+    "loss": 0.306396484375,
+    "position_selected": 0,
+    "reward": 0.072509765625,
+    "advantage": null,
+    "epsilon": 0.28637581552354596,
+    "selection_entropy": 2.9657373428344727
+  },
+  {
+    "step": 76,
+    "loss": 0.298583984375,
+    "position_selected": 16,
+    "reward": 0.0078125,
+    "advantage": null,
+    "epsilon": 0.2860170561016931,
+    "selection_entropy": 2.956960439682007
+  },
+  {
+    "step": 77,
+    "loss": 0.348388671875,
+    "position_selected": 3,
+    "reward": -0.0498046875,
+    "advantage": null,
+    "epsilon": 0.2856539139165569,
+    "selection_entropy": 2.9558122158050537
+  },
+  {
+    "step": 78,
+    "loss": 0.36181640625,
+    "position_selected": 18,
+    "reward": -0.013427734375,
+    "advantage": null,
+    "epsilon": 0.28528640330436916,
+    "selection_entropy": 2.9560699462890625
+  },
+  {
+    "step": 79,
+    "loss": 0.345458984375,
+    "position_selected": 11,
+    "reward": 0.016357421875,
+    "advantage": null,
+    "epsilon": 0.2849145387738195,
+    "selection_entropy": 2.9564836025238037
+  },
+  {
+    "step": 80,
+    "loss": 0.383544921875,
+    "position_selected": 11,
+    "reward": -0.0380859375,
+    "advantage": null,
+    "epsilon": 0.2845383350054829,
+    "selection_entropy": 2.9578025341033936
+  },
+  {
+    "step": 81,
+    "loss": 0.475341796875,
+    "position_selected": 18,
+    "reward": -0.091796875,
+    "advantage": null,
+    "epsilon": 0.28415780685124004,
+    "selection_entropy": 2.9576358795166016
+  },
+  {
+    "step": 82,
+    "loss": 0.393798828125,
+    "position_selected": 9,
+    "reward": 0.08154296875,
+    "advantage": null,
+    "epsilon": 0.2837729693336907,
+    "selection_entropy": 2.9498138427734375
+  },
+  {
+    "step": 83,
+    "loss": 0.2568359375,
+    "position_selected": 10,
+    "reward": 0.136962890625,
+    "advantage": null,
+    "epsilon": 0.28338383764556124,
+    "selection_entropy": 2.961291551589966
+  },
+  {
+    "step": 84,
+    "loss": 0.2275390625,
+    "position_selected": 6,
+    "reward": 0.029296875,
+    "advantage": null,
+    "epsilon": 0.2829904271491044,
+    "selection_entropy": 2.962406873703003
+  },
+  {
+    "step": 85,
+    "loss": 0.19140625,
+    "position_selected": 11,
+    "reward": 0.0361328125,
+    "advantage": null,
+    "epsilon": 0.28259275337549294,
+    "selection_entropy": 2.9593186378479004
+  },
+  {
+    "step": 86,
+    "loss": 0.25732421875,
+    "position_selected": 7,
+    "reward": -0.06591796875,
+    "advantage": null,
+    "epsilon": 0.28219083202420653,
+    "selection_entropy": 2.952633857727051
+  },
+  {
+    "step": 87,
+    "loss": 0.25390625,
+    "position_selected": 1,
+    "reward": 0.00341796875,
+    "advantage": null,
+    "epsilon": 0.2817846789624119,
+    "selection_entropy": 2.9530835151672363
+  },
+  {
+    "step": 88,
+    "loss": 0.2291259765625,
+    "position_selected": 16,
+    "reward": 0.0247802734375,
+    "advantage": null,
+    "epsilon": 0.2813743102243365,
+    "selection_entropy": 2.951566219329834
+  },
+  {
+    "step": 89,
+    "loss": 0.638671875,
+    "position_selected": 8,
+    "reward": -0.4095458984375,
+    "advantage": null,
+    "epsilon": 0.2809597420106354,
+    "selection_entropy": 2.9525809288024902
+  },
+  {
+    "step": 90,
+    "loss": 0.58349609375,
+    "position_selected": 18,
+    "reward": 0.05517578125,
+    "advantage": null,
+    "epsilon": 0.2805409906877519,
+    "selection_entropy": 2.9439334869384766
+  },
+  {
+    "step": 91,
+    "loss": 0.509765625,
+    "position_selected": 18,
+    "reward": 0.07373046875,
+    "advantage": null,
+    "epsilon": 0.28011807278727113,
+    "selection_entropy": 2.94693660736084
+  },
+  {
+    "step": 92,
+    "loss": 0.341064453125,
+    "position_selected": 0,
+    "reward": 0.168701171875,
+    "advantage": null,
+    "epsilon": 0.2796910050052677,
+    "selection_entropy": 2.9492011070251465
+  },
+  {
+    "step": 93,
+    "loss": 0.248291015625,
+    "position_selected": 4,
+    "reward": 0.0927734375,
+    "advantage": null,
+    "epsilon": 0.2792598042016464,
+    "selection_entropy": 2.970151424407959
+  },
+  {
+    "step": 94,
+    "loss": 0.2509765625,
+    "position_selected": 3,
+    "reward": -0.002685546875,
+    "advantage": null,
+    "epsilon": 0.2788244873994766,
+    "selection_entropy": 2.9703402519226074
+  },
+  {
+    "step": 95,
+    "loss": 0.2379150390625,
+    "position_selected": 5,
+    "reward": 0.0130615234375,
+    "advantage": null,
+    "epsilon": 0.2783850717843202,
+    "selection_entropy": 2.964114189147949
+  },
+  {
+    "step": 96,
+    "loss": 0.2666015625,
+    "position_selected": 14,
+    "reward": -0.0286865234375,
+    "advantage": null,
+    "epsilon": 0.2779415747035534,
+    "selection_entropy": 2.952755928039551
+  },
+  {
+    "step": 97,
+    "loss": 0.35986328125,
+    "position_selected": 17,
+    "reward": -0.09326171875,
+    "advantage": null,
+    "epsilon": 0.27749401366568155,
+    "selection_entropy": 2.953011989593506
+  },
+  {
+    "step": 98,
+    "loss": 0.403564453125,
+    "position_selected": 7,
+    "reward": -0.043701171875,
+    "advantage": null,
+    "epsilon": 0.277042406339648,
+    "selection_entropy": 2.9569458961486816
+  },
+  {
+    "step": 99,
+    "loss": 0.28125,
+    "position_selected": 7,
+    "reward": 0.122314453125,
+    "advantage": null,
+    "epsilon": 0.2765867705541367,
+    "selection_entropy": 2.9666218757629395
+  },
+  {
+    "step": 100,
+    "loss": 0.5439453125,
+    "position_selected": 10,
+    "reward": -0.2626953125,
+    "advantage": null,
+    "epsilon": 0.2761271242968684,
+    "selection_entropy": 2.960886240005493
+  },
+  {
+    "step": 101,
+    "loss": 0.50927734375,
+    "position_selected": 10,
+    "reward": 0.03466796875,
+    "advantage": null,
+    "epsilon": 0.2756634857138902,
+    "selection_entropy": 2.964977741241455
+  },
+  {
+    "step": 102,
+    "loss": 0.4365234375,
+    "position_selected": 6,
+    "reward": 0.07275390625,
+    "advantage": null,
+    "epsilon": 0.27519587310885957,
+    "selection_entropy": 2.9680144786834717
+  },
+  {
+    "step": 103,
+    "loss": 0.48046875,
+    "position_selected": 4,
+    "reward": -0.0439453125,
+    "advantage": null,
+    "epsilon": 0.27472430494232136,
+    "selection_entropy": 2.9655022621154785
+  },
+  {
+    "step": 104,
+    "loss": 0.6494140625,
+    "position_selected": 13,
+    "reward": -0.1689453125,
+    "advantage": null,
+    "epsilon": 0.2742487998309794,
+    "selection_entropy": 2.971802234649658
+  },
+  {
+    "step": 105,
+    "loss": 0.59130859375,
+    "position_selected": 18,
+    "reward": 0.05810546875,
+    "advantage": null,
+    "epsilon": 0.27376937654696126,
+    "selection_entropy": 2.970257043838501
+  },
+  {
+    "step": 106,
+    "loss": 0.54541015625,
+    "position_selected": 6,
+    "reward": 0.0458984375,
+    "advantage": null,
+    "epsilon": 0.27328605401707734,
+    "selection_entropy": 2.9663333892822266
+  },
+  {
+    "step": 107,
+    "loss": 0.49609375,
+    "position_selected": 11,
+    "reward": 0.04931640625,
+    "advantage": null,
+    "epsilon": 0.2727988513220735,
+    "selection_entropy": 2.963794708251953
+  },
+  {
+    "step": 108,
+    "loss": 0.8349609375,
+    "position_selected": 16,
+    "reward": -0.3388671875,
+    "advantage": null,
+    "epsilon": 0.27230778769587793,
+    "selection_entropy": 2.9576926231384277
+  },
+  {
+    "step": 109,
+    "loss": 0.81201171875,
+    "position_selected": 16,
+    "reward": 0.02294921875,
+    "advantage": null,
+    "epsilon": 0.27181288252484176,
+    "selection_entropy": 2.9599437713623047
+  },
+  {
+    "step": 110,
+    "loss": 0.78125,
+    "position_selected": 4,
+    "reward": 0.03076171875,
+    "advantage": null,
+    "epsilon": 0.2713141553469736,
+    "selection_entropy": 2.956014394760132
+  },
+  {
+    "step": 111,
+    "loss": 0.71728515625,
+    "position_selected": 0,
+    "reward": 0.06396484375,
+    "advantage": null,
+    "epsilon": 0.27081162585116875,
+    "selection_entropy": 2.9509971141815186
+  },
+  {
+    "step": 112,
+    "loss": 0.76611328125,
+    "position_selected": 12,
+    "reward": -0.048828125,
+    "advantage": null,
+    "epsilon": 0.270305313876431,
+    "selection_entropy": 2.956084728240967
+  },
+  {
+    "step": 113,
+    "loss": 0.66650390625,
+    "position_selected": 14,
+    "reward": 0.099609375,
+    "advantage": null,
+    "epsilon": 0.26979523941109024,
+    "selection_entropy": 2.959212303161621
+  },
+  {
+    "step": 114,
+    "loss": 0.7021484375,
+    "position_selected": 15,
+    "reward": -0.03564453125,
+    "advantage": null,
+    "epsilon": 0.269281422592013,
+    "selection_entropy": 2.9577767848968506
+  },
+  {
+    "step": 115,
+    "loss": 0.66552734375,
+    "position_selected": 18,
+    "reward": 0.03662109375,
+    "advantage": null,
+    "epsilon": 0.26876388370380744,
+    "selection_entropy": 2.9555304050445557
+  },
+  {
+    "step": 116,
+    "loss": 0.6396484375,
+    "position_selected": 3,
+    "reward": 0.02587890625,
+    "advantage": null,
+    "epsilon": 0.26824264317802277,
+    "selection_entropy": 2.9557619094848633
+  },
+  {
+    "step": 117,
+    "loss": 0.61181640625,
+    "position_selected": 0,
+    "reward": 0.02783203125,
+    "advantage": null,
+    "epsilon": 0.2677177215923424,
+    "selection_entropy": 2.9560728073120117
+  },
+  {
+    "step": 118,
+    "loss": 0.58349609375,
+    "position_selected": 5,
+    "reward": 0.0283203125,
+    "advantage": null,
+    "epsilon": 0.26718913966977176,
+    "selection_entropy": 2.9400932788848877
+  },
+  {
+    "step": 119,
+    "loss": 0.54736328125,
+    "position_selected": 16,
+    "reward": 0.0361328125,
+    "advantage": null,
+    "epsilon": 0.26665691827782,
+    "selection_entropy": 2.9498555660247803
+  },
+  {
+    "step": 120,
+    "loss": 0.53466796875,
+    "position_selected": 11,
+    "reward": 0.0126953125,
+    "advantage": null,
+    "epsilon": 0.26612107842767646,
+    "selection_entropy": 2.951939105987549
+  },
+  {
+    "step": 121,
+    "loss": 0.54736328125,
+    "position_selected": 16,
+    "reward": -0.0126953125,
+    "advantage": null,
+    "epsilon": 0.26558164127338085,
+    "selection_entropy": 2.9489049911499023
+  },
+  {
+    "step": 122,
+    "loss": 0.482177734375,
+    "position_selected": 12,
+    "reward": 0.065185546875,
+    "advantage": null,
+    "epsilon": 0.26503862811098833,
+    "selection_entropy": 2.9518775939941406
+  },
+  {
+    "step": 123,
+    "loss": 0.3896484375,
+    "position_selected": 7,
+    "reward": 0.092529296875,
+    "advantage": null,
+    "epsilon": 0.2644920603777289,
+    "selection_entropy": 2.9620378017425537
+  },
+  {
+    "step": 124,
+    "loss": 0.317138671875,
+    "position_selected": 16,
+    "reward": 0.072509765625,
+    "advantage": null,
+    "epsilon": 0.2639419596511607,
+    "selection_entropy": 2.965108633041382
+  },
+  {
+    "step": 125,
+    "loss": 0.32666015625,
+    "position_selected": 9,
+    "reward": -0.009521484375,
+    "advantage": null,
+    "epsilon": 0.2633883476483184,
+    "selection_entropy": 2.9657387733459473
+  },
+  {
+    "step": 126,
+    "loss": 0.409423828125,
+    "position_selected": 15,
+    "reward": -0.082763671875,
+    "advantage": null,
+    "epsilon": 0.26283124622485615,
+    "selection_entropy": 2.960432767868042
+  },
+  {
+    "step": 127,
+    "loss": 0.3154296875,
+    "position_selected": 11,
+    "reward": 0.093994140625,
+    "advantage": null,
+    "epsilon": 0.2622706773741841,
+    "selection_entropy": 2.9442038536071777
+  },
+  {
+    "step": 128,
+    "loss": 0.38427734375,
+    "position_selected": 16,
+    "reward": -0.06884765625,
+    "advantage": null,
+    "epsilon": 0.26170666322660063,
+    "selection_entropy": 2.960620641708374
+  },
+  {
+    "step": 129,
+    "loss": 0.283447265625,
+    "position_selected": 14,
+    "reward": 0.100830078125,
+    "advantage": null,
+    "epsilon": 0.26113922604841855,
+    "selection_entropy": 2.95174503326416
+  },
+  {
+    "step": 130,
+    "loss": 0.2420654296875,
+    "position_selected": 19,
+    "reward": 0.0413818359375,
+    "advantage": null,
+    "epsilon": 0.2605683882410861,
+    "selection_entropy": 2.9534449577331543
+  },
+  {
+    "step": 131,
+    "loss": 0.26220703125,
+    "position_selected": 19,
+    "reward": -0.0201416015625,
+    "advantage": null,
+    "epsilon": 0.25999417234030237,
+    "selection_entropy": 2.960918664932251
+  },
+  {
+    "step": 132,
+    "loss": 0.313720703125,
+    "position_selected": 7,
+    "reward": -0.051513671875,
+    "advantage": null,
+    "epsilon": 0.25941660101512803,
+    "selection_entropy": 2.960413932800293
+  },
+  {
+    "step": 133,
+    "loss": 0.311767578125,
+    "position_selected": 2,
+    "reward": 0.001953125,
+    "advantage": null,
+    "epsilon": 0.25883569706709003,
+    "selection_entropy": 2.955254554748535
+  },
+  {
+    "step": 134,
+    "loss": 0.29638671875,
+    "position_selected": 16,
+    "reward": 0.015380859375,
+    "advantage": null,
+    "epsilon": 0.25825148342928145,
+    "selection_entropy": 2.959226131439209
+  },
+  {
+    "step": 135,
+    "loss": 0.2452392578125,
+    "position_selected": 11,
+    "reward": 0.0511474609375,
+    "advantage": null,
+    "epsilon": 0.25766398316545647,
+    "selection_entropy": 2.9567008018493652
+  },
+  {
+    "step": 136,
+    "loss": 0.225341796875,
+    "position_selected": 10,
+    "reward": 0.0198974609375,
+    "advantage": null,
+    "epsilon": 0.25707321946911954,
+    "selection_entropy": 2.959613800048828
+  },
+  {
+    "step": 137,
+    "loss": 0.204833984375,
+    "position_selected": 3,
+    "reward": 0.0205078125,
+    "advantage": null,
+    "epsilon": 0.25647921566260984,
+    "selection_entropy": 2.966102123260498
+  },
+  {
+    "step": 138,
+    "loss": 0.399658203125,
+    "position_selected": 15,
+    "reward": -0.19482421875,
+    "advantage": null,
+    "epsilon": 0.25588199519618055,
+    "selection_entropy": 2.963840961456299
+  },
+  {
+    "step": 139,
+    "loss": 0.295166015625,
+    "position_selected": 16,
+    "reward": 0.1044921875,
+    "advantage": null,
+    "epsilon": 0.25528158164707304,
+    "selection_entropy": 2.964836597442627
+  },
+  {
+    "step": 140,
+    "loss": 0.369140625,
+    "position_selected": 19,
+    "reward": -0.073974609375,
+    "advantage": null,
+    "epsilon": 0.2546779987185862,
+    "selection_entropy": 2.965263605117798
+  },
+  {
+    "step": 141,
+    "loss": 0.35205078125,
+    "position_selected": 3,
+    "reward": 0.01708984375,
+    "advantage": null,
+    "epsilon": 0.25407127023914056,
+    "selection_entropy": 2.966015577316284
+  },
+  {
+    "step": 142,
+    "loss": 0.4326171875,
+    "position_selected": 17,
+    "reward": -0.08056640625,
+    "advantage": null,
+    "epsilon": 0.25346142016133755,
+    "selection_entropy": 2.963991165161133
+  },
+  {
+    "step": 143,
+    "loss": 0.381103515625,
+    "position_selected": 4,
+    "reward": 0.051513671875,
+    "advantage": null,
+    "epsilon": 0.25284847256101406,
+    "selection_entropy": 2.966005563735962
+  },
+  {
+    "step": 144,
+    "loss": 0.292236328125,
+    "position_selected": 7,
+    "reward": 0.0888671875,
+    "advantage": null,
+    "epsilon": 0.25223245163629177,
+    "selection_entropy": 2.9629485607147217
+  },
+  {
+    "step": 145,
+    "loss": 0.277587890625,
+    "position_selected": 3,
+    "reward": 0.0146484375,
+    "advantage": null,
+    "epsilon": 0.25161338170662206,
+    "selection_entropy": 2.9601831436157227
+  },
+  {
+    "step": 146,
+    "loss": 0.217529296875,
+    "position_selected": 13,
+    "reward": 0.06005859375,
+    "advantage": null,
+    "epsilon": 0.2509912872118257,
+    "selection_entropy": 2.954955577850342
+  },
+  {
+    "step": 147,
+    "loss": 0.2138671875,
+    "position_selected": 12,
+    "reward": 0.003662109375,
+    "advantage": null,
+    "epsilon": 0.2503661927111281,
+    "selection_entropy": 2.9619333744049072
+  },
+  {
+    "step": 148,
+    "loss": 0.21435546875,
+    "position_selected": 0,
+    "reward": -0.00048828125,
+    "advantage": null,
+    "epsilon": 0.24973812288218988,
+    "selection_entropy": 2.9628539085388184
+  },
+  {
+    "step": 149,
+    "loss": 0.2132568359375,
+    "position_selected": 3,
+    "reward": 0.0010986328125,
+    "advantage": null,
+    "epsilon": 0.2491071025201324,
+    "selection_entropy": 2.9588871002197266
+  },
+  {
+    "step": 150,
+    "loss": 0.2000732421875,
+    "position_selected": 7,
+    "reward": 0.01318359375,
+    "advantage": null,
+    "epsilon": 0.24847315653655916,
+    "selection_entropy": 2.9575185775756836
+  },
+  {
+    "step": 151,
+    "loss": 0.260009765625,
+    "position_selected": 19,
+    "reward": -0.0599365234375,
+    "advantage": null,
+    "epsilon": 0.24783630995857203,
+    "selection_entropy": 2.9559683799743652
+  },
+  {
+    "step": 152,
+    "loss": 0.240966796875,
+    "position_selected": 3,
+    "reward": 0.01904296875,
+    "advantage": null,
+    "epsilon": 0.24719658792778343,
+    "selection_entropy": 2.9588141441345215
+  },
+  {
+    "step": 153,
+    "loss": 0.282958984375,
+    "position_selected": 19,
+    "reward": -0.0419921875,
+    "advantage": null,
+    "epsilon": 0.24655401569932384,
+    "selection_entropy": 2.9531707763671875
+  },
+  {
+    "step": 154,
+    "loss": 0.2242431640625,
+    "position_selected": 11,
+    "reward": 0.0587158203125,
+    "advantage": null,
+    "epsilon": 0.24590861864084457,
+    "selection_entropy": 2.9531126022338867
+  },
+  {
+    "step": 155,
+    "loss": 0.2137451171875,
+    "position_selected": 17,
+    "reward": 0.010498046875,
+    "advantage": null,
+    "epsilon": 0.24526042223151634,
+    "selection_entropy": 2.9541149139404297
+  },
+  {
+    "step": 156,
+    "loss": 0.259521484375,
+    "position_selected": 17,
+    "reward": -0.0457763671875,
+    "advantage": null,
+    "epsilon": 0.24460945206102352,
+    "selection_entropy": 2.9574339389801025
+  },
+  {
+    "step": 157,
+    "loss": 1.0107421875,
+    "position_selected": 14,
+    "reward": -0.751220703125,
+    "advantage": null,
+    "epsilon": 0.2439557338285538,
+    "selection_entropy": 2.952643871307373
+  },
+  {
+    "step": 158,
+    "loss": 0.8232421875,
+    "position_selected": 0,
+    "reward": 0.1875,
+    "advantage": null,
+    "epsilon": 0.24329929334178363,
+    "selection_entropy": 2.948098659515381
+  },
+  {
+    "step": 159,
+    "loss": 0.76708984375,
+    "position_selected": 8,
+    "reward": 0.05615234375,
+    "advantage": null,
+    "epsilon": 0.24264015651585946,
+    "selection_entropy": 2.9436419010162354
+  },
+  {
+    "step": 160,
+    "loss": 0.72119140625,
+    "position_selected": 13,
+    "reward": 0.0458984375,
+    "advantage": null,
+    "epsilon": 0.24197834937237456,
+    "selection_entropy": 2.946434497833252
+  },
+  {
+    "step": 161,
+    "loss": 0.638671875,
+    "position_selected": 3,
+    "reward": 0.08251953125,
+    "advantage": null,
+    "epsilon": 0.24131389803834175,
+    "selection_entropy": 2.958432197570801
+  },
+  {
+    "step": 162,
+    "loss": 0.564453125,
+    "position_selected": 7,
+    "reward": 0.07421875,
+    "advantage": null,
+    "epsilon": 0.24064682874516197,
+    "selection_entropy": 2.949878454208374
+  },
+  {
+    "step": 163,
+    "loss": 0.56689453125,
+    "position_selected": 0,
+    "reward": -0.00244140625,
+    "advantage": null,
+    "epsilon": 0.23997716782758866,
+    "selection_entropy": 2.9553823471069336
+  },
+  {
+    "step": 164,
+    "loss": 0.5029296875,
+    "position_selected": 9,
+    "reward": 0.06396484375,
+    "advantage": null,
+    "epsilon": 0.23930494172268835,
+    "selection_entropy": 2.953101873397827
+  },
+  {
+    "step": 165,
+    "loss": 0.61376953125,
+    "position_selected": 18,
+    "reward": -0.11083984375,
+    "advantage": null,
+    "epsilon": 0.2386301769687964,
+    "selection_entropy": 2.9599246978759766
+  },
+  {
+    "step": 166,
+    "loss": 0.6396484375,
+    "position_selected": 16,
+    "reward": -0.02587890625,
+    "advantage": null,
+    "epsilon": 0.23795290020447007,
+    "selection_entropy": 2.957892417907715
+  },
+  {
+    "step": 167,
+    "loss": 0.55224609375,
+    "position_selected": 11,
+    "reward": 0.08740234375,
+    "advantage": null,
+    "epsilon": 0.23727313816743634,
+    "selection_entropy": 2.9581642150878906
+  },
+  {
+    "step": 168,
+    "loss": 0.74169921875,
+    "position_selected": 16,
+    "reward": -0.189453125,
+    "advantage": null,
+    "epsilon": 0.23659091769353646,
+    "selection_entropy": 2.9597973823547363
+  },
+  {
+    "step": 169,
+    "loss": 0.8369140625,
+    "position_selected": 14,
+    "reward": -0.09521484375,
+    "advantage": null,
+    "epsilon": 0.23590626571566653,
+    "selection_entropy": 2.9620237350463867
+  },
+  {
+    "step": 170,
+    "loss": 0.6181640625,
+    "position_selected": 13,
+    "reward": 0.21875,
+    "advantage": null,
+    "epsilon": 0.2352192092627144,
+    "selection_entropy": 2.963987350463867
+  },
+  {
+    "step": 171,
+    "loss": 0.48974609375,
+    "position_selected": 4,
+    "reward": 0.12841796875,
+    "advantage": null,
+    "epsilon": 0.2345297754584924,
+    "selection_entropy": 2.9602839946746826
+  },
+  {
+    "step": 172,
+    "loss": 0.41552734375,
+    "position_selected": 6,
+    "reward": 0.07421875,
+    "advantage": null,
+    "epsilon": 0.2338379915206666,
+    "selection_entropy": 2.9642205238342285
+  },
+  {
+    "step": 173,
+    "loss": 0.37744140625,
+    "position_selected": 10,
+    "reward": 0.0380859375,
+    "advantage": null,
+    "epsilon": 0.23314388475968228,
+    "selection_entropy": 2.962129592895508
+  },
+  {
+    "step": 174,
+    "loss": 0.339599609375,
+    "position_selected": 17,
+    "reward": 0.037841796875,
+    "advantage": null,
+    "epsilon": 0.232447482577686,
+    "selection_entropy": 2.96126651763916
+  },
+  {
+    "step": 175,
+    "loss": 0.347900390625,
+    "position_selected": 18,
+    "reward": -0.00830078125,
+    "advantage": null,
+    "epsilon": 0.23174881246744333,
+    "selection_entropy": 2.960561513900757
+  },
+  {
+    "step": 176,
+    "loss": 0.3798828125,
+    "position_selected": 0,
+    "reward": -0.031982421875,
+    "advantage": null,
+    "epsilon": 0.23104790201125408,
+    "selection_entropy": 2.9612603187561035
+  },
+  {
+    "step": 177,
+    "loss": 0.402587890625,
+    "position_selected": 5,
+    "reward": -0.022705078125,
+    "advantage": null,
+    "epsilon": 0.2303447788798627,
+    "selection_entropy": 2.9624404907226562
+  },
+  {
+    "step": 178,
+    "loss": 0.367919921875,
+    "position_selected": 15,
+    "reward": 0.03466796875,
+    "advantage": null,
+    "epsilon": 0.2296394708313666,
+    "selection_entropy": 2.967327117919922
+  },
+  {
+    "step": 179,
+    "loss": 0.3115234375,
+    "position_selected": 1,
+    "reward": 0.056396484375,
+    "advantage": null,
+    "epsilon": 0.2289320057101199,
+    "selection_entropy": 2.9646754264831543
+  },
+  {
+    "step": 180,
+    "loss": 0.295166015625,
+    "position_selected": 18,
+    "reward": 0.016357421875,
+    "advantage": null,
+    "epsilon": 0.2282224114456341,
+    "selection_entropy": 2.972444534301758
+  },
+  {
+    "step": 181,
+    "loss": 0.283935546875,
+    "position_selected": 19,
+    "reward": 0.01123046875,
+    "advantage": null,
+    "epsilon": 0.22751071605147577,
+    "selection_entropy": 2.9734506607055664
+  },
+  {
+    "step": 182,
+    "loss": 0.263916015625,
+    "position_selected": 12,
+    "reward": 0.02001953125,
+    "advantage": null,
+    "epsilon": 0.22679694762416053,
+    "selection_entropy": 2.9739742279052734
+  },
+  {
+    "step": 183,
+    "loss": 0.2330322265625,
+    "position_selected": 4,
+    "reward": 0.0308837890625,
+    "advantage": null,
+    "epsilon": 0.22608113434204363,
+    "selection_entropy": 2.972761631011963
+  },
+  {
+    "step": 184,
+    "loss": 0.2275390625,
+    "position_selected": 10,
+    "reward": 0.0054931640625,
+    "advantage": null,
+    "epsilon": 0.22536330446420783,
+    "selection_entropy": 2.9679651260375977
+  },
+  {
+    "step": 185,
+    "loss": 0.2166748046875,
+    "position_selected": 1,
+    "reward": 0.0108642578125,
+    "advantage": null,
+    "epsilon": 0.2246434863293476,
+    "selection_entropy": 2.9701294898986816
+  },
+  {
+    "step": 186,
+    "loss": 0.2164306640625,
+    "position_selected": 4,
+    "reward": 0.000244140625,
+    "advantage": null,
+    "epsilon": 0.2239217083546503,
+    "selection_entropy": 2.969001293182373
+  },
+  {
+    "step": 187,
+    "loss": 0.36181640625,
+    "position_selected": 13,
+    "reward": -0.1453857421875,
+    "advantage": null,
+    "epsilon": 0.22319799903467458,
+    "selection_entropy": 2.9660532474517822
+  },
+  {
+    "step": 188,
+    "loss": 0.263671875,
+    "position_selected": 18,
+    "reward": 0.09814453125,
+    "advantage": null,
+    "epsilon": 0.22247238694022514,
+    "selection_entropy": 2.9659981727600098
+  },
+  {
+    "step": 189,
+    "loss": 0.293212890625,
+    "position_selected": 14,
+    "reward": -0.029541015625,
+    "advantage": null,
+    "epsilon": 0.22174490071722502,
+    "selection_entropy": 2.9660515785217285
+  },
+  {
+    "step": 190,
+    "loss": 0.308349609375,
+    "position_selected": 0,
+    "reward": -0.01513671875,
+    "advantage": null,
+    "epsilon": 0.22101556908558473,
+    "selection_entropy": 2.9640607833862305
+  },
+  {
+    "step": 191,
+    "loss": 0.2880859375,
+    "position_selected": 18,
+    "reward": 0.020263671875,
+    "advantage": null,
+    "epsilon": 0.2202844208380682,
+    "selection_entropy": 2.9650919437408447
+  },
+  {
+    "step": 192,
+    "loss": 0.276123046875,
+    "position_selected": 16,
+    "reward": 0.011962890625,
+    "advantage": null,
+    "epsilon": 0.21955148483915632,
+    "selection_entropy": 2.96903133392334
+  },
+  {
+    "step": 193,
+    "loss": 0.28955078125,
+    "position_selected": 5,
+    "reward": -0.013427734375,
+    "advantage": null,
+    "epsilon": 0.21881679002390736,
+    "selection_entropy": 2.9669089317321777
+  },
+  {
+    "step": 194,
+    "loss": 0.287353515625,
+    "position_selected": 12,
+    "reward": 0.002197265625,
+    "advantage": null,
+    "epsilon": 0.21808036539681463,
+    "selection_entropy": 2.9710912704467773
+  },
+  {
+    "step": 195,
+    "loss": 0.27197265625,
+    "position_selected": 15,
+    "reward": 0.015380859375,
+    "advantage": null,
+    "epsilon": 0.21734224003066144,
+    "selection_entropy": 2.9716973304748535
+  },
+  {
+    "step": 196,
+    "loss": 0.28466796875,
+    "position_selected": 4,
+    "reward": -0.0126953125,
+    "advantage": null,
+    "epsilon": 0.21660244306537335,
+    "selection_entropy": 2.9692296981811523
+  },
+  {
+    "step": 197,
+    "loss": 0.2763671875,
+    "position_selected": 5,
+    "reward": 0.00830078125,
+    "advantage": null,
+    "epsilon": 0.21586100370686784,
+    "selection_entropy": 2.9698498249053955
+  },
+  {
+    "step": 198,
+    "loss": 0.275390625,
+    "position_selected": 8,
+    "reward": 0.0009765625,
+    "advantage": null,
+    "epsilon": 0.21511795122590116,
+    "selection_entropy": 2.969663619995117
+  },
+  {
+    "step": 199,
+    "loss": 0.2841796875,
+    "position_selected": 8,
+    "reward": -0.0087890625,
+    "advantage": null,
+    "epsilon": 0.21437331495691309,
+    "selection_entropy": 2.966524124145508
+  },
+  {
+    "step": 200,
+    "loss": 0.267822265625,
+    "position_selected": 17,
+    "reward": 0.016357421875,
+    "advantage": null,
+    "epsilon": 0.21362712429686842,
+    "selection_entropy": 2.9674315452575684
+  },
+  {
+    "step": 201,
+    "loss": 0.369384765625,
+    "position_selected": 16,
+    "reward": -0.1015625,
+    "advantage": null,
+    "epsilon": 0.21287940870409677,
+    "selection_entropy": 2.9678452014923096
+  },
+  {
+    "step": 202,
+    "loss": 0.265380859375,
+    "position_selected": 16,
+    "reward": 0.10400390625,
+    "advantage": null,
+    "epsilon": 0.21213019769712937,
+    "selection_entropy": 2.968413829803467
+  },
+  {
+    "step": 203,
+    "loss": 0.3486328125,
+    "position_selected": 15,
+    "reward": -0.083251953125,
+    "advantage": null,
+    "epsilon": 0.211379520853534,
+    "selection_entropy": 2.968111276626587
+  },
+  {
+    "step": 204,
+    "loss": 0.325439453125,
+    "position_selected": 11,
+    "reward": 0.023193359375,
+    "advantage": null,
+    "epsilon": 0.210627407808747,
+    "selection_entropy": 2.9625911712646484
+  },
+  {
+    "step": 205,
+    "loss": 0.309326171875,
+    "position_selected": 17,
+    "reward": 0.01611328125,
+    "advantage": null,
+    "epsilon": 0.20987388825490366,
+    "selection_entropy": 2.965292453765869
+  },
+  {
+    "step": 206,
+    "loss": 0.352783203125,
+    "position_selected": 14,
+    "reward": -0.04345703125,
+    "advantage": null,
+    "epsilon": 0.20911899193966565,
+    "selection_entropy": 2.964766025543213
+  },
+  {
+    "step": 207,
+    "loss": 0.330078125,
+    "position_selected": 19,
+    "reward": 0.022705078125,
+    "advantage": null,
+    "epsilon": 0.20836274866504695,
+    "selection_entropy": 2.9631528854370117
+  },
+  {
+    "step": 208,
+    "loss": 0.2841796875,
+    "position_selected": 1,
+    "reward": 0.0458984375,
+    "advantage": null,
+    "epsilon": 0.20760518828623709,
+    "selection_entropy": 2.963162422180176
+  },
+  {
+    "step": 209,
+    "loss": 0.2626953125,
+    "position_selected": 18,
+    "reward": 0.021484375,
+    "advantage": null,
+    "epsilon": 0.2068463407104228,
+    "selection_entropy": 2.962904453277588
+  },
+  {
+    "step": 210,
+    "loss": 0.2398681640625,
+    "position_selected": 10,
+    "reward": 0.0228271484375,
+    "advantage": null,
+    "epsilon": 0.20608623589560682,
+    "selection_entropy": 2.9647533893585205
+  },
+  {
+    "step": 211,
+    "loss": 0.274169921875,
+    "position_selected": 3,
+    "reward": -0.0343017578125,
+    "advantage": null,
+    "epsilon": 0.20532490384942592,
+    "selection_entropy": 2.9655983448028564
+  },
+  {
+    "step": 212,
+    "loss": 0.29833984375,
+    "position_selected": 0,
+    "reward": -0.024169921875,
+    "advantage": null,
+    "epsilon": 0.20456237462796562,
+    "selection_entropy": 2.964754343032837
+  },
+  {
+    "step": 213,
+    "loss": 0.63671875,
+    "position_selected": 16,
+    "reward": -0.33837890625,
+    "advantage": null,
+    "epsilon": 0.20379867833457382,
+    "selection_entropy": 2.96484375
+  },
+  {
+    "step": 214,
+    "loss": 0.67333984375,
+    "position_selected": 18,
+    "reward": -0.03662109375,
+    "advantage": null,
+    "epsilon": 0.20303384511867267,
+    "selection_entropy": 2.967796802520752
+  },
+  {
+    "step": 215,
+    "loss": 0.5302734375,
+    "position_selected": 19,
+    "reward": 0.14306640625,
+    "advantage": null,
+    "epsilon": 0.20226790517456783,
+    "selection_entropy": 2.9688141345977783
+  },
+  {
+    "step": 216,
+    "loss": 0.44921875,
+    "position_selected": 12,
+    "reward": 0.0810546875,
+    "advantage": null,
+    "epsilon": 0.20150088874025684,
+    "selection_entropy": 2.9686665534973145
+  },
+  {
+    "step": 217,
+    "loss": 0.68115234375,
+    "position_selected": 15,
+    "reward": -0.23193359375,
+    "advantage": null,
+    "epsilon": 0.20073282609623516,
+    "selection_entropy": 2.9686660766601562
+  },
+  {
+    "step": 218,
+    "loss": 0.5380859375,
+    "position_selected": 1,
+    "reward": 0.14306640625,
+    "advantage": null,
+    "epsilon": 0.1999637475643009,
+    "selection_entropy": 2.962437152862549
+  },
+  {
+    "step": 219,
+    "loss": 0.499267578125,
+    "position_selected": 9,
+    "reward": 0.038818359375,
+    "advantage": null,
+    "epsilon": 0.19919368350635752,
+    "selection_entropy": 2.9472246170043945
+  },
+  {
+    "step": 220,
+    "loss": 0.45361328125,
+    "position_selected": 13,
+    "reward": 0.045654296875,
+    "advantage": null,
+    "epsilon": 0.1984226643232156,
+    "selection_entropy": 2.9645605087280273
+  },
+  {
+    "step": 221,
+    "loss": 0.494873046875,
+    "position_selected": 12,
+    "reward": -0.041259765625,
+    "advantage": null,
+    "epsilon": 0.19765072045339216,
+    "selection_entropy": 2.9689602851867676
+  },
+  {
+    "step": 222,
+    "loss": 0.41162109375,
+    "position_selected": 16,
+    "reward": 0.083251953125,
+    "advantage": null,
+    "epsilon": 0.1968778823719095,
+    "selection_entropy": 2.969541549682617
+  },
+  {
+    "step": 223,
+    "loss": 0.487060546875,
+    "position_selected": 13,
+    "reward": -0.075439453125,
+    "advantage": null,
+    "epsilon": 0.19610418058909174,
+    "selection_entropy": 2.9652605056762695
+  },
+  {
+    "step": 224,
+    "loss": 0.62255859375,
+    "position_selected": 12,
+    "reward": -0.135498046875,
+    "advantage": null,
+    "epsilon": 0.19532964564936045,
+    "selection_entropy": 2.9602627754211426
+  },
+  {
+    "step": 225,
+    "loss": 0.58740234375,
+    "position_selected": 16,
+    "reward": 0.03515625,
+    "advantage": null,
+    "epsilon": 0.19455430813002889,
+    "selection_entropy": 2.9547674655914307
+  },
+  {
+    "step": 226,
+    "loss": 0.65380859375,
+    "position_selected": 2,
+    "reward": -0.06640625,
+    "advantage": null,
+    "epsilon": 0.19377819864009466,
+    "selection_entropy": 2.959383249282837
+  },
+  {
+    "step": 227,
+    "loss": 0.58056640625,
+    "position_selected": 3,
+    "reward": 0.0732421875,
+    "advantage": null,
+    "epsilon": 0.19300134781903155,
+    "selection_entropy": 2.9491453170776367
+  },
+  {
+    "step": 228,
+    "loss": 0.56201171875,
+    "position_selected": 2,
+    "reward": 0.0185546875,
+    "advantage": null,
+    "epsilon": 0.1922237863355798,
+    "selection_entropy": 2.947120189666748
+  },
+  {
+    "step": 229,
+    "loss": 0.58740234375,
+    "position_selected": 17,
+    "reward": -0.025390625,
+    "advantage": null,
+    "epsilon": 0.1914455448865353,
+    "selection_entropy": 2.956028938293457
+  },
+  {
+    "step": 230,
+    "loss": 0.55029296875,
+    "position_selected": 12,
+    "reward": 0.037109375,
+    "advantage": null,
+    "epsilon": 0.19066665419553802,
+    "selection_entropy": 2.9596762657165527
+  },
+  {
+    "step": 231,
+    "loss": 0.50439453125,
+    "position_selected": 3,
+    "reward": 0.0458984375,
+    "advantage": null,
+    "epsilon": 0.18988714501185872,
+    "selection_entropy": 2.9601664543151855
+  },
+  {
+    "step": 232,
+    "loss": 0.38818359375,
+    "position_selected": 2,
+    "reward": 0.1162109375,
+    "advantage": null,
+    "epsilon": 0.18910704810918522,
+    "selection_entropy": 2.946791648864746
+  },
+  {
+    "step": 233,
+    "loss": 0.353515625,
+    "position_selected": 10,
+    "reward": 0.03466796875,
+    "advantage": null,
+    "epsilon": 0.1883263942844075,
+    "selection_entropy": 2.9651238918304443
+  },
+  {
+    "step": 234,
+    "loss": 0.73486328125,
+    "position_selected": 14,
+    "reward": -0.38134765625,
+    "advantage": null,
+    "epsilon": 0.18754521435640187,
+    "selection_entropy": 2.966492176055908
+  },
+  {
+    "step": 235,
+    "loss": 0.63134765625,
+    "position_selected": 3,
+    "reward": 0.103515625,
+    "advantage": null,
+    "epsilon": 0.1867635391648143,
+    "selection_entropy": 2.965991497039795
+  },
+  {
+    "step": 236,
+    "loss": 0.56787109375,
+    "position_selected": 0,
+    "reward": 0.0634765625,
+    "advantage": null,
+    "epsilon": 0.1859813995688429,
+    "selection_entropy": 2.9698896408081055
+  },
+  {
+    "step": 237,
+    "loss": 0.802734375,
+    "position_selected": 3,
+    "reward": -0.23486328125,
+    "advantage": null,
+    "epsilon": 0.1851988264460197,
+    "selection_entropy": 2.9640111923217773
+  },
+  {
+    "step": 238,
+    "loss": 0.68408203125,
+    "position_selected": 5,
+    "reward": 0.11865234375,
+    "advantage": null,
+    "epsilon": 0.1844158506909916,
+    "selection_entropy": 2.964393138885498
+  },
+  {
+    "step": 239,
+    "loss": 0.55322265625,
+    "position_selected": 9,
+    "reward": 0.130859375,
+    "advantage": null,
+    "epsilon": 0.18363250321430075,
+    "selection_entropy": 2.9612903594970703
+  },
+  {
+    "step": 240,
+    "loss": 0.64306640625,
+    "position_selected": 15,
+    "reward": -0.08984375,
+    "advantage": null,
+    "epsilon": 0.18284881494116417,
+    "selection_entropy": 2.9654700756073
+  },
+  {
+    "step": 241,
+    "loss": 0.56005859375,
+    "position_selected": 13,
+    "reward": 0.0830078125,
+    "advantage": null,
+    "epsilon": 0.18206481681025305,
+    "selection_entropy": 2.957737922668457
+  },
+  {
+    "step": 242,
+    "loss": 0.619140625,
+    "position_selected": 19,
+    "reward": -0.05908203125,
+    "advantage": null,
+    "epsilon": 0.18128053977247122,
+    "selection_entropy": 2.9715828895568848
+  },
+  {
+    "step": 243,
+    "loss": 0.5029296875,
+    "position_selected": 14,
+    "reward": 0.1162109375,
+    "advantage": null,
+    "epsilon": 0.1804960147897331,
+    "selection_entropy": 2.9720993041992188
+  },
+  {
+    "step": 244,
+    "loss": 0.60009765625,
+    "position_selected": 18,
+    "reward": -0.09716796875,
+    "advantage": null,
+    "epsilon": 0.17971127283374183,
+    "selection_entropy": 2.960777521133423
+  },
+  {
+    "step": 245,
+    "loss": 0.62841796875,
+    "position_selected": 19,
+    "reward": -0.0283203125,
+    "advantage": null,
+    "epsilon": 0.17892634488476605,
+    "selection_entropy": 2.9526915550231934
+  },
+  {
+    "step": 246,
+    "loss": 0.5546875,
+    "position_selected": 7,
+    "reward": 0.07373046875,
+    "advantage": null,
+    "epsilon": 0.17814126193041718,
+    "selection_entropy": 2.959153652191162
+  },
+  {
+    "step": 247,
+    "loss": 0.5751953125,
+    "position_selected": 0,
+    "reward": -0.0205078125,
+    "advantage": null,
+    "epsilon": 0.17735605496442602,
+    "selection_entropy": 2.9640841484069824
+  },
+  {
+    "step": 248,
+    "loss": 0.5791015625,
+    "position_selected": 3,
+    "reward": -0.00390625,
+    "advantage": null,
+    "epsilon": 0.17657075498541908,
+    "selection_entropy": 2.9533333778381348
+  },
+  {
+    "step": 249,
+    "loss": 0.53759765625,
+    "position_selected": 18,
+    "reward": 0.04150390625,
+    "advantage": null,
+    "epsilon": 0.1757853929956949,
+    "selection_entropy": 2.957854747772217
+  },
+  {
+    "step": 250,
+    "loss": 0.69287109375,
+    "position_selected": 7,
+    "reward": -0.1552734375,
+    "advantage": null,
+    "epsilon": 0.175,
+    "selection_entropy": 2.9636826515197754
+  },
+  {
+    "step": 251,
+    "loss": 0.60107421875,
+    "position_selected": 18,
+    "reward": 0.091796875,
+    "advantage": null,
+    "epsilon": 0.17421460700430513,
+    "selection_entropy": 2.9623639583587646
+  },
+  {
+    "step": 252,
+    "loss": 0.505859375,
+    "position_selected": 12,
+    "reward": 0.09521484375,
+    "advantage": null,
+    "epsilon": 0.1734292450145809,
+    "selection_entropy": 2.957943916320801
+  },
+  {
+    "step": 253,
+    "loss": 0.52197265625,
+    "position_selected": 6,
+    "reward": -0.01611328125,
+    "advantage": null,
+    "epsilon": 0.17264394503557395,
+    "selection_entropy": 2.962428569793701
+  },
+  {
+    "step": 254,
+    "loss": 0.488525390625,
+    "position_selected": 4,
+    "reward": 0.033447265625,
+    "advantage": null,
+    "epsilon": 0.17185873806958282,
+    "selection_entropy": 2.9610817432403564
+  },
+  {
+    "step": 255,
+    "loss": 0.45556640625,
+    "position_selected": 10,
+    "reward": 0.032958984375,
+    "advantage": null,
+    "epsilon": 0.17107365511523398,
+    "selection_entropy": 2.9567294120788574
+  },
+  {
+    "step": 256,
+    "loss": 0.44580078125,
+    "position_selected": 9,
+    "reward": 0.009765625,
+    "advantage": null,
+    "epsilon": 0.17028872716625817,
+    "selection_entropy": 2.9572408199310303
+  },
+  {
+    "step": 257,
+    "loss": 0.418701171875,
+    "position_selected": 19,
+    "reward": 0.027099609375,
+    "advantage": null,
+    "epsilon": 0.1695039852102669,
+    "selection_entropy": 2.9554190635681152
+  },
+  {
+    "step": 258,
+    "loss": 0.389404296875,
+    "position_selected": 8,
+    "reward": 0.029296875,
+    "advantage": null,
+    "epsilon": 0.16871946022752882,
+    "selection_entropy": 2.9553112983703613
+  },
+  {
+    "step": 259,
+    "loss": 0.3525390625,
+    "position_selected": 17,
+    "reward": 0.036865234375,
+    "advantage": null,
+    "epsilon": 0.16793518318974693,
+    "selection_entropy": 2.9581637382507324
+  },
+  {
+    "step": 260,
+    "loss": 0.346435546875,
+    "position_selected": 11,
+    "reward": 0.006103515625,
+    "advantage": null,
+    "epsilon": 0.16715118505883586,
+    "selection_entropy": 2.9569270610809326
+  },
+  {
+    "step": 261,
+    "loss": 0.304931640625,
+    "position_selected": 1,
+    "reward": 0.04150390625,
+    "advantage": null,
+    "epsilon": 0.1663674967856993,
+    "selection_entropy": 2.9552273750305176
+  },
+  {
+    "step": 262,
+    "loss": 0.323974609375,
+    "position_selected": 2,
+    "reward": -0.01904296875,
+    "advantage": null,
+    "epsilon": 0.1655841493090084,
+    "selection_entropy": 2.9609756469726562
+  },
+  {
+    "step": 263,
+    "loss": 0.335693359375,
+    "position_selected": 9,
+    "reward": -0.01171875,
+    "advantage": null,
+    "epsilon": 0.16480117355398033,
+    "selection_entropy": 2.9722838401794434
+  },
+  {
+    "step": 264,
+    "loss": 0.34228515625,
+    "position_selected": 4,
+    "reward": -0.006591796875,
+    "advantage": null,
+    "epsilon": 0.16401860043115712,
+    "selection_entropy": 2.9679951667785645
+  },
+  {
+    "step": 265,
+    "loss": 0.315185546875,
+    "position_selected": 15,
+    "reward": 0.027099609375,
+    "advantage": null,
+    "epsilon": 0.16323646083518573,
+    "selection_entropy": 2.963642120361328
+  },
+  {
+    "step": 266,
+    "loss": 0.405517578125,
+    "position_selected": 18,
+    "reward": -0.09033203125,
+    "advantage": null,
+    "epsilon": 0.16245478564359817,
+    "selection_entropy": 2.9685773849487305
+  },
+  {
+    "step": 267,
+    "loss": 0.386962890625,
+    "position_selected": 7,
+    "reward": 0.0185546875,
+    "advantage": null,
+    "epsilon": 0.16167360571559253,
+    "selection_entropy": 2.964616537094116
+  },
+  {
+    "step": 268,
+    "loss": 0.420654296875,
+    "position_selected": 0,
+    "reward": -0.03369140625,
+    "advantage": null,
+    "epsilon": 0.1608929518908148,
+    "selection_entropy": 2.965269088745117
+  },
+  {
+    "step": 269,
+    "loss": 0.489990234375,
+    "position_selected": 16,
+    "reward": -0.0693359375,
+    "advantage": null,
+    "epsilon": 0.16011285498814132,
+    "selection_entropy": 2.9666967391967773
+  },
+  {
+    "step": 270,
+    "loss": 0.467529296875,
+    "position_selected": 5,
+    "reward": 0.0224609375,
+    "advantage": null,
+    "epsilon": 0.15933334580446198,
+    "selection_entropy": 2.9671902656555176
+  },
+  {
+    "step": 271,
+    "loss": 0.51416015625,
+    "position_selected": 18,
+    "reward": -0.046630859375,
+    "advantage": null,
+    "epsilon": 0.1585544551134647,
+    "selection_entropy": 2.965999126434326
+  },
+  {
+    "step": 272,
+    "loss": 0.484375,
+    "position_selected": 18,
+    "reward": 0.02978515625,
+    "advantage": null,
+    "epsilon": 0.15777621366442024,
+    "selection_entropy": 2.9660072326660156
+  },
+  {
+    "step": 273,
+    "loss": 0.453125,
+    "position_selected": 18,
+    "reward": 0.03125,
+    "advantage": null,
+    "epsilon": 0.15699865218096848,
+    "selection_entropy": 2.9653091430664062
+  },
+  {
+    "step": 274,
+    "loss": 0.464599609375,
+    "position_selected": 16,
+    "reward": -0.011474609375,
+    "advantage": null,
+    "epsilon": 0.15622180135990538,
+    "selection_entropy": 2.9649462699890137
+  },
+  {
+    "step": 275,
+    "loss": 0.4033203125,
+    "position_selected": 3,
+    "reward": 0.061279296875,
+    "advantage": null,
+    "epsilon": 0.15544569186997115,
+    "selection_entropy": 2.958556652069092
+  },
+  {
+    "step": 276,
+    "loss": 0.381103515625,
+    "position_selected": 9,
+    "reward": 0.022216796875,
+    "advantage": null,
+    "epsilon": 0.15467035435063956,
+    "selection_entropy": 2.9623563289642334
+  },
+  {
+    "step": 277,
+    "loss": 0.390625,
+    "position_selected": 6,
+    "reward": -0.009521484375,
+    "advantage": null,
+    "epsilon": 0.15389581941090827,
+    "selection_entropy": 2.967400074005127
+  },
+  {
+    "step": 278,
+    "loss": 0.36669921875,
+    "position_selected": 6,
+    "reward": 0.02392578125,
+    "advantage": null,
+    "epsilon": 0.15312211762809053,
+    "selection_entropy": 2.9639530181884766
+  },
+  {
+    "step": 279,
+    "loss": 0.345947265625,
+    "position_selected": 10,
+    "reward": 0.020751953125,
+    "advantage": null,
+    "epsilon": 0.15234927954660785,
+    "selection_entropy": 2.9560911655426025
+  },
+  {
+    "step": 280,
+    "loss": 0.5185546875,
+    "position_selected": 18,
+    "reward": -0.172607421875,
+    "advantage": null,
+    "epsilon": 0.15157733567678444,
+    "selection_entropy": 2.952115535736084
+  },
+  {
+    "step": 281,
+    "loss": 0.421142578125,
+    "position_selected": 7,
+    "reward": 0.097412109375,
+    "advantage": null,
+    "epsilon": 0.1508063164936425,
+    "selection_entropy": 2.9523491859436035
+  },
+  {
+    "step": 282,
+    "loss": 0.394287109375,
+    "position_selected": 15,
+    "reward": 0.02685546875,
+    "advantage": null,
+    "epsilon": 0.15003625243569912,
+    "selection_entropy": 2.9549694061279297
+  },
+  {
+    "step": 283,
+    "loss": 0.3486328125,
+    "position_selected": 11,
+    "reward": 0.045654296875,
+    "advantage": null,
+    "epsilon": 0.14926717390376482,
+    "selection_entropy": 2.951565980911255
+  },
+  {
+    "step": 284,
+    "loss": 0.333251953125,
+    "position_selected": 13,
+    "reward": 0.015380859375,
+    "advantage": null,
+    "epsilon": 0.1484991112597432,
+    "selection_entropy": 2.956974983215332
+  },
+  {
+    "step": 285,
+    "loss": 0.326904296875,
+    "position_selected": 0,
+    "reward": 0.00634765625,
+    "advantage": null,
+    "epsilon": 0.1477320948254322,
+    "selection_entropy": 2.958301067352295
+  },
+  {
+    "step": 286,
+    "loss": 0.33056640625,
+    "position_selected": 13,
+    "reward": -0.003662109375,
+    "advantage": null,
+    "epsilon": 0.14696615488132736,
+    "selection_entropy": 2.96030592918396
+  },
+  {
+    "step": 287,
+    "loss": 0.322021484375,
+    "position_selected": 15,
+    "reward": 0.008544921875,
+    "advantage": null,
+    "epsilon": 0.1462013216654262,
+    "selection_entropy": 2.953042507171631
+  },
+  {
+    "step": 288,
+    "loss": 0.31884765625,
+    "position_selected": 18,
+    "reward": 0.003173828125,
+    "advantage": null,
+    "epsilon": 0.14543762537203442,
+    "selection_entropy": 2.948185443878174
+  },
+  {
+    "step": 289,
+    "loss": 0.323486328125,
+    "position_selected": 5,
+    "reward": -0.004638671875,
+    "advantage": null,
+    "epsilon": 0.14467509615057406,
+    "selection_entropy": 2.9494783878326416
+  },
+  {
+    "step": 290,
+    "loss": 0.321044921875,
+    "position_selected": 8,
+    "reward": 0.00244140625,
+    "advantage": null,
+    "epsilon": 0.14391376410439316,
+    "selection_entropy": 2.961209774017334
+  },
+  {
+    "step": 291,
+    "loss": 0.312744140625,
+    "position_selected": 18,
+    "reward": 0.00830078125,
+    "advantage": null,
+    "epsilon": 0.14315365928957724,
+    "selection_entropy": 2.9546799659729004
+  },
+  {
+    "step": 292,
+    "loss": 0.281494140625,
+    "position_selected": 9,
+    "reward": 0.03125,
+    "advantage": null,
+    "epsilon": 0.1423948117137629,
+    "selection_entropy": 2.9583828449249268
+  },
+  {
+    "step": 293,
+    "loss": 0.276611328125,
+    "position_selected": 18,
+    "reward": 0.0048828125,
+    "advantage": null,
+    "epsilon": 0.14163725133495308,
+    "selection_entropy": 2.9572629928588867
+  },
+  {
+    "step": 294,
+    "loss": 0.248046875,
+    "position_selected": 3,
+    "reward": 0.028564453125,
+    "advantage": null,
+    "epsilon": 0.14088100806033432,
+    "selection_entropy": 2.9584028720855713
+  },
+  {
+    "step": 295,
+    "loss": 1.0771484375,
+    "position_selected": 14,
+    "reward": -0.8291015625,
+    "advantage": null,
+    "epsilon": 0.14012611174509632,
+    "selection_entropy": 2.9601340293884277
+  },
+  {
+    "step": 296,
+    "loss": 1.0908203125,
+    "position_selected": 14,
+    "reward": -0.013671875,
+    "advantage": null,
+    "epsilon": 0.13937259219125298,
+    "selection_entropy": 2.961257219314575
+  },
+  {
+    "step": 297,
+    "loss": 0.8642578125,
+    "position_selected": 12,
+    "reward": 0.2265625,
+    "advantage": null,
+    "epsilon": 0.13862047914646602,
+    "selection_entropy": 2.967592716217041
+  },
+  {
+    "step": 298,
+    "loss": 0.7626953125,
+    "position_selected": 11,
+    "reward": 0.1015625,
+    "advantage": null,
+    "epsilon": 0.13786980230287063,
+    "selection_entropy": 2.9623465538024902
+  },
+  {
+    "step": 299,
+    "loss": 0.97021484375,
+    "position_selected": 12,
+    "reward": -0.20751953125,
+    "advantage": null,
+    "epsilon": 0.13712059129590326,
+    "selection_entropy": 2.960636615753174
+  },
+  {
+    "step": 300,
+    "loss": 0.8408203125,
+    "position_selected": 19,
+    "reward": 0.12939453125,
+    "advantage": null,
+    "epsilon": 0.13637287570313159,
+    "selection_entropy": 2.951190948486328
+  },
+  {
+    "step": 301,
+    "loss": 0.7099609375,
+    "position_selected": 4,
+    "reward": 0.130859375,
+    "advantage": null,
+    "epsilon": 0.1356266850430869,
+    "selection_entropy": 2.9434642791748047
+  },
+  {
+    "step": 302,
+    "loss": 0.5302734375,
+    "position_selected": 12,
+    "reward": 0.1796875,
+    "advantage": null,
+    "epsilon": 0.13488204877409882,
+    "selection_entropy": 2.959078073501587
+  },
+  {
+    "step": 303,
+    "loss": 0.4384765625,
+    "position_selected": 5,
+    "reward": 0.091796875,
+    "advantage": null,
+    "epsilon": 0.1341389962931322,
+    "selection_entropy": 2.9623067378997803
+  },
+  {
+    "step": 304,
+    "loss": 0.38330078125,
+    "position_selected": 14,
+    "reward": 0.05517578125,
+    "advantage": null,
+    "epsilon": 0.13339755693462668,
+    "selection_entropy": 2.9653282165527344
+  },
+  {
+    "step": 305,
+    "loss": 0.338134765625,
+    "position_selected": 0,
+    "reward": 0.045166015625,
+    "advantage": null,
+    "epsilon": 0.1326577599693386,
+    "selection_entropy": 2.963961124420166
+  },
+  {
+    "step": 306,
+    "loss": 0.388916015625,
+    "position_selected": 10,
+    "reward": -0.05078125,
+    "advantage": null,
+    "epsilon": 0.13191963460318537,
+    "selection_entropy": 2.9639861583709717
+  },
+  {
+    "step": 307,
+    "loss": 0.383056640625,
+    "position_selected": 4,
+    "reward": 0.005859375,
+    "advantage": null,
+    "epsilon": 0.13118320997609262,
+    "selection_entropy": 2.962409496307373
+  },
+  {
+    "step": 308,
+    "loss": 0.336669921875,
+    "position_selected": 6,
+    "reward": 0.04638671875,
+    "advantage": null,
+    "epsilon": 0.13044851516084366,
+    "selection_entropy": 2.9645512104034424
+  },
+  {
+    "step": 309,
+    "loss": 0.50830078125,
+    "position_selected": 18,
+    "reward": -0.171630859375,
+    "advantage": null,
+    "epsilon": 0.1297155791619318,
+    "selection_entropy": 2.960000514984131
+  },
+  {
+    "step": 310,
+    "loss": 0.50537109375,
+    "position_selected": 14,
+    "reward": 0.0029296875,
+    "advantage": null,
+    "epsilon": 0.12898443091441525,
+    "selection_entropy": 2.958648681640625
+  },
+  {
+    "step": 311,
+    "loss": 0.53662109375,
+    "position_selected": 13,
+    "reward": -0.03125,
+    "advantage": null,
+    "epsilon": 0.12825509928277495,
+    "selection_entropy": 2.9417924880981445
+  },
+  {
+    "step": 312,
+    "loss": 0.387451171875,
+    "position_selected": 2,
+    "reward": 0.149169921875,
+    "advantage": null,
+    "epsilon": 0.1275276130597749,
+    "selection_entropy": 2.9609408378601074
+  },
+  {
+    "step": 313,
+    "loss": 0.34814453125,
+    "position_selected": 11,
+    "reward": 0.039306640625,
+    "advantage": null,
+    "epsilon": 0.12680200096532546,
+    "selection_entropy": 2.9548287391662598
+  },
+  {
+    "step": 314,
+    "loss": 0.335693359375,
+    "position_selected": 11,
+    "reward": 0.012451171875,
+    "advantage": null,
+    "epsilon": 0.12607829164534973,
+    "selection_entropy": 2.946434259414673
+  },
+  {
+    "step": 315,
+    "loss": 0.367919921875,
+    "position_selected": 12,
+    "reward": -0.0322265625,
+    "advantage": null,
+    "epsilon": 0.12535651367065243,
+    "selection_entropy": 2.9551453590393066
+  },
+  {
+    "step": 316,
+    "loss": 0.428955078125,
+    "position_selected": 6,
+    "reward": -0.06103515625,
+    "advantage": null,
+    "epsilon": 0.12463669553579217,
+    "selection_entropy": 2.955967903137207
+  },
+  {
+    "step": 317,
+    "loss": 0.376953125,
+    "position_selected": 3,
+    "reward": 0.052001953125,
+    "advantage": null,
+    "epsilon": 0.12391886565795639,
+    "selection_entropy": 2.9590682983398438
+  },
+  {
+    "step": 318,
+    "loss": 0.349609375,
+    "position_selected": 5,
+    "reward": 0.02734375,
+    "advantage": null,
+    "epsilon": 0.12320305237583949,
+    "selection_entropy": 2.959014892578125
+  },
+  {
+    "step": 319,
+    "loss": 0.319580078125,
+    "position_selected": 17,
+    "reward": 0.030029296875,
+    "advantage": null,
+    "epsilon": 0.12248928394852422,
+    "selection_entropy": 2.962007999420166
+  },
+  {
+    "step": 320,
+    "loss": 0.305419921875,
+    "position_selected": 3,
+    "reward": 0.01416015625,
+    "advantage": null,
+    "epsilon": 0.12177758855436592,
+    "selection_entropy": 2.9596142768859863
+  },
+  {
+    "step": 321,
+    "loss": 0.35107421875,
+    "position_selected": 9,
+    "reward": -0.045654296875,
+    "advantage": null,
+    "epsilon": 0.12106799428988017,
+    "selection_entropy": 2.9502415657043457
+  },
+  {
+    "step": 322,
+    "loss": 0.36474609375,
+    "position_selected": 6,
+    "reward": -0.013671875,
+    "advantage": null,
+    "epsilon": 0.12036052916863342,
+    "selection_entropy": 2.9544262886047363
+  },
+  {
+    "step": 323,
+    "loss": 0.39306640625,
+    "position_selected": 4,
+    "reward": -0.0283203125,
+    "advantage": null,
+    "epsilon": 0.11965522112013734,
+    "selection_entropy": 2.96427845954895
+  },
+  {
+    "step": 324,
+    "loss": 0.407470703125,
+    "position_selected": 4,
+    "reward": -0.014404296875,
+    "advantage": null,
+    "epsilon": 0.118952097988746,
+    "selection_entropy": 2.9622020721435547
+  },
+  {
+    "step": 325,
+    "loss": 0.34423828125,
+    "position_selected": 8,
+    "reward": 0.063232421875,
+    "advantage": null,
+    "epsilon": 0.11825118753255666,
+    "selection_entropy": 2.9639902114868164
+  },
+  {
+    "step": 326,
+    "loss": 0.67333984375,
+    "position_selected": 0,
+    "reward": -0.3291015625,
+    "advantage": null,
+    "epsilon": 0.11755251742231403,
+    "selection_entropy": 2.9496726989746094
+  },
+  {
+    "step": 327,
+    "loss": 0.41455078125,
+    "position_selected": 6,
+    "reward": 0.2587890625,
+    "advantage": null,
+    "epsilon": 0.1168561152403177,
+    "selection_entropy": 2.9701967239379883
+  },
+  {
+    "step": 328,
+    "loss": 0.43408203125,
+    "position_selected": 15,
+    "reward": -0.01953125,
+    "advantage": null,
+    "epsilon": 0.11616200847933347,
+    "selection_entropy": 2.9641737937927246
+  },
+  {
+    "step": 329,
+    "loss": 0.3857421875,
+    "position_selected": 3,
+    "reward": 0.04833984375,
+    "advantage": null,
+    "epsilon": 0.1154702245415076,
+    "selection_entropy": 2.9674201011657715
+  },
+  {
+    "step": 330,
+    "loss": 0.5625,
+    "position_selected": 5,
+    "reward": -0.1767578125,
+    "advantage": null,
+    "epsilon": 0.11478079073728563,
+    "selection_entropy": 2.9685287475585938
+  },
+  {
+    "step": 331,
+    "loss": 0.455078125,
+    "position_selected": 6,
+    "reward": 0.107421875,
+    "advantage": null,
+    "epsilon": 0.11409373428433349,
+    "selection_entropy": 2.968449354171753
+  },
+  {
+    "step": 332,
+    "loss": 0.4658203125,
+    "position_selected": 19,
+    "reward": -0.0107421875,
+    "advantage": null,
+    "epsilon": 0.11340908230646353,
+    "selection_entropy": 2.9673728942871094
+  },
+  {
+    "step": 333,
+    "loss": 0.4521484375,
+    "position_selected": 6,
+    "reward": 0.013671875,
+    "advantage": null,
+    "epsilon": 0.11272686183256365,
+    "selection_entropy": 2.964186191558838
+  },
+  {
+    "step": 334,
+    "loss": 0.4072265625,
+    "position_selected": 3,
+    "reward": 0.044921875,
+    "advantage": null,
+    "epsilon": 0.1120470997955299,
+    "selection_entropy": 2.9627914428710938
+  },
+  {
+    "step": 335,
+    "loss": 0.324951171875,
+    "position_selected": 11,
+    "reward": 0.082275390625,
+    "advantage": null,
+    "epsilon": 0.11136982303120359,
+    "selection_entropy": 2.962920665740967
+  },
+  {
+    "step": 336,
+    "loss": 0.385986328125,
+    "position_selected": 5,
+    "reward": -0.06103515625,
+    "advantage": null,
+    "epsilon": 0.11069505827731169,
+    "selection_entropy": 2.9579408168792725
+  },
+  {
+    "step": 337,
+    "loss": 0.3095703125,
+    "position_selected": 13,
+    "reward": 0.076416015625,
+    "advantage": null,
+    "epsilon": 0.11002283217241135,
+    "selection_entropy": 2.9592347145080566
+  },
+  {
+    "step": 338,
+    "loss": 0.316162109375,
+    "position_selected": 13,
+    "reward": -0.006591796875,
+    "advantage": null,
+    "epsilon": 0.10935317125483802,
+    "selection_entropy": 2.96244215965271
+  },
+  {
+    "step": 339,
+    "loss": 0.300537109375,
+    "position_selected": 16,
+    "reward": 0.015625,
+    "advantage": null,
+    "epsilon": 0.10868610196165827,
+    "selection_entropy": 2.9624688625335693
+  },
+  {
+    "step": 340,
+    "loss": 0.337646484375,
+    "position_selected": 9,
+    "reward": -0.037109375,
+    "advantage": null,
+    "epsilon": 0.10802165062762545,
+    "selection_entropy": 2.9574947357177734
+  },
+  {
+    "step": 341,
+    "loss": 0.329345703125,
+    "position_selected": 1,
+    "reward": 0.00830078125,
+    "advantage": null,
+    "epsilon": 0.10735984348414053,
+    "selection_entropy": 2.9613418579101562
+  },
+  {
+    "step": 342,
+    "loss": 0.46044921875,
+    "position_selected": 12,
+    "reward": -0.131103515625,
+    "advantage": null,
+    "epsilon": 0.10670070665821638,
+    "selection_entropy": 2.9421682357788086
+  },
+  {
+    "step": 343,
+    "loss": 0.485595703125,
+    "position_selected": 16,
+    "reward": -0.025146484375,
+    "advantage": null,
+    "epsilon": 0.10604426617144623,
+    "selection_entropy": 2.9505012035369873
+  },
+  {
+    "step": 344,
+    "loss": 0.5341796875,
+    "position_selected": 17,
+    "reward": -0.048583984375,
+    "advantage": null,
+    "epsilon": 0.1053905479389765,
+    "selection_entropy": 2.9474356174468994
+  },
+  {
+    "step": 345,
+    "loss": 0.404052734375,
+    "position_selected": 18,
+    "reward": 0.130126953125,
+    "advantage": null,
+    "epsilon": 0.10473957776848367,
+    "selection_entropy": 2.9450368881225586
+  },
+  {
+    "step": 346,
+    "loss": 0.36328125,
+    "position_selected": 13,
+    "reward": 0.040771484375,
+    "advantage": null,
+    "epsilon": 0.10409138135915547,
+    "selection_entropy": 2.947991371154785
+  },
+  {
+    "step": 347,
+    "loss": 0.31103515625,
+    "position_selected": 2,
+    "reward": 0.05224609375,
+    "advantage": null,
+    "epsilon": 0.10344598430067613,
+    "selection_entropy": 2.95027494430542
+  },
+  {
+    "step": 348,
+    "loss": 0.3720703125,
+    "position_selected": 0,
+    "reward": -0.06103515625,
+    "advantage": null,
+    "epsilon": 0.10280341207221658,
+    "selection_entropy": 2.953868865966797
+  },
+  {
+    "step": 349,
+    "loss": 0.3505859375,
+    "position_selected": 13,
+    "reward": 0.021484375,
+    "advantage": null,
+    "epsilon": 0.10216369004142802,
+    "selection_entropy": 2.9548025131225586
+  },
+  {
+    "step": 350,
+    "loss": 0.3564453125,
+    "position_selected": 0,
+    "reward": -0.005859375,
+    "advantage": null,
+    "epsilon": 0.10152684346344087,
+    "selection_entropy": 2.955411434173584
+  },
+  {
+    "step": 351,
+    "loss": 0.435791015625,
+    "position_selected": 2,
+    "reward": -0.079345703125,
+    "advantage": null,
+    "epsilon": 0.1008928974798676,
+    "selection_entropy": 2.9558167457580566
+  },
+  {
+    "step": 352,
+    "loss": 0.361572265625,
+    "position_selected": 1,
+    "reward": 0.07421875,
+    "advantage": null,
+    "epsilon": 0.10026187711781019,
+    "selection_entropy": 2.949807643890381
+  },
+  {
+    "step": 353,
+    "loss": 0.323974609375,
+    "position_selected": 5,
+    "reward": 0.03759765625,
+    "advantage": null,
+    "epsilon": 0.0996338072888719,
+    "selection_entropy": 2.959825038909912
+  },
+  {
+    "step": 354,
+    "loss": 0.348388671875,
+    "position_selected": 18,
+    "reward": -0.0244140625,
+    "advantage": null,
+    "epsilon": 0.09900871278817432,
+    "selection_entropy": 2.9595394134521484
+  },
+  {
+    "step": 355,
+    "loss": 0.31787109375,
+    "position_selected": 14,
+    "reward": 0.030517578125,
+    "advantage": null,
+    "epsilon": 0.09838661829337797,
+    "selection_entropy": 2.9611167907714844
+  },
+  {
+    "step": 356,
+    "loss": 0.294677734375,
+    "position_selected": 16,
+    "reward": 0.023193359375,
+    "advantage": null,
+    "epsilon": 0.09776754836370818,
+    "selection_entropy": 2.9590563774108887
+  },
+  {
+    "step": 357,
+    "loss": 0.296630859375,
+    "position_selected": 13,
+    "reward": -0.001953125,
+    "advantage": null,
+    "epsilon": 0.09715152743898596,
+    "selection_entropy": 2.9608304500579834
+  },
+  {
+    "step": 358,
+    "loss": 0.274169921875,
+    "position_selected": 14,
+    "reward": 0.0224609375,
+    "advantage": null,
+    "epsilon": 0.09653857983866246,
+    "selection_entropy": 2.9576339721679688
+  },
+  {
+    "step": 359,
+    "loss": 0.29443359375,
+    "position_selected": 8,
+    "reward": -0.020263671875,
+    "advantage": null,
+    "epsilon": 0.09592872976085945,
+    "selection_entropy": 2.96061635017395
+  },
+  {
+    "step": 360,
+    "loss": 0.29150390625,
+    "position_selected": 16,
+    "reward": 0.0029296875,
+    "advantage": null,
+    "epsilon": 0.09532200128141378,
+    "selection_entropy": 2.9592947959899902
+  },
+  {
+    "step": 361,
+    "loss": 0.5419921875,
+    "position_selected": 17,
+    "reward": -0.25048828125,
+    "advantage": null,
+    "epsilon": 0.09471841835292699,
+    "selection_entropy": 2.9506468772888184
+  },
+  {
+    "step": 362,
+    "loss": 0.482666015625,
+    "position_selected": 5,
+    "reward": 0.059326171875,
+    "advantage": null,
+    "epsilon": 0.09411800480381945,
+    "selection_entropy": 2.961930751800537
+  },
+  {
+    "step": 363,
+    "loss": 0.450439453125,
+    "position_selected": 19,
+    "reward": 0.0322265625,
+    "advantage": null,
+    "epsilon": 0.09352078433739014,
+    "selection_entropy": 2.959754228591919
+  },
+  {
+    "step": 364,
+    "loss": 0.40771484375,
+    "position_selected": 0,
+    "reward": 0.042724609375,
+    "advantage": null,
+    "epsilon": 0.09292678053088047,
+    "selection_entropy": 2.959841728210449
+  },
+  {
+    "step": 365,
+    "loss": 0.33447265625,
+    "position_selected": 3,
+    "reward": 0.0732421875,
+    "advantage": null,
+    "epsilon": 0.0923360168345435,
+    "selection_entropy": 2.961027145385742
+  },
+  {
+    "step": 366,
+    "loss": 0.274658203125,
+    "position_selected": 18,
+    "reward": 0.059814453125,
+    "advantage": null,
+    "epsilon": 0.09174851657071856,
+    "selection_entropy": 2.962477684020996
+  },
+  {
+    "step": 367,
+    "loss": 0.264404296875,
+    "position_selected": 13,
+    "reward": 0.01025390625,
+    "advantage": null,
+    "epsilon": 0.09116430293291,
+    "selection_entropy": 2.963783025741577
+  },
+  {
+    "step": 368,
+    "loss": 0.252685546875,
+    "position_selected": 2,
+    "reward": 0.01171875,
+    "advantage": null,
+    "epsilon": 0.09058339898487194,
+    "selection_entropy": 2.965996265411377
+  },
+  {
+    "step": 369,
+    "loss": 0.2459716796875,
+    "position_selected": 11,
+    "reward": 0.0067138671875,
+    "advantage": null,
+    "epsilon": 0.0900058276596976,
+    "selection_entropy": 2.9687652587890625
+  },
+  {
+    "step": 370,
+    "loss": 0.29833984375,
+    "position_selected": 4,
+    "reward": -0.0523681640625,
+    "advantage": null,
+    "epsilon": 0.08943161175891395,
+    "selection_entropy": 2.9701950550079346
+  },
+  {
+    "step": 371,
+    "loss": 0.285400390625,
+    "position_selected": 2,
+    "reward": 0.012939453125,
+    "advantage": null,
+    "epsilon": 0.08886077395158143,
+    "selection_entropy": 2.9714016914367676
+  },
+  {
+    "step": 372,
+    "loss": 0.423095703125,
+    "position_selected": 6,
+    "reward": -0.1376953125,
+    "advantage": null,
+    "epsilon": 0.0882933367733994,
+    "selection_entropy": 2.970181465148926
+  },
+  {
+    "step": 373,
+    "loss": 0.411865234375,
+    "position_selected": 18,
+    "reward": 0.01123046875,
+    "advantage": null,
+    "epsilon": 0.08772932262581594,
+    "selection_entropy": 2.970639944076538
+  },
+  {
+    "step": 374,
+    "loss": 0.40087890625,
+    "position_selected": 11,
+    "reward": 0.010986328125,
+    "advantage": null,
+    "epsilon": 0.08716875377514383,
+    "selection_entropy": 2.970334529876709
+  },
+  {
+    "step": 375,
+    "loss": 0.4228515625,
+    "position_selected": 13,
+    "reward": -0.02197265625,
+    "advantage": null,
+    "epsilon": 0.08661165235168157,
+    "selection_entropy": 2.962911367416382
+  },
+  {
+    "step": 376,
+    "loss": 0.39697265625,
+    "position_selected": 0,
+    "reward": 0.02587890625,
+    "advantage": null,
+    "epsilon": 0.08605804034883933,
+    "selection_entropy": 2.9620351791381836
+  },
+  {
+    "step": 377,
+    "loss": 0.377197265625,
+    "position_selected": 12,
+    "reward": 0.019775390625,
+    "advantage": null,
+    "epsilon": 0.0855079396222711,
+    "selection_entropy": 2.9562134742736816
+  },
+  {
+    "step": 378,
+    "loss": 0.5322265625,
+    "position_selected": 10,
+    "reward": -0.155029296875,
+    "advantage": null,
+    "epsilon": 0.08496137188901164,
+    "selection_entropy": 2.9660515785217285
+  },
+  {
+    "step": 379,
+    "loss": 0.4482421875,
+    "position_selected": 4,
+    "reward": 0.083984375,
+    "advantage": null,
+    "epsilon": 0.0844183587266192,
+    "selection_entropy": 2.9627933502197266
+  },
+  {
+    "step": 380,
+    "loss": 0.3935546875,
+    "position_selected": 5,
+    "reward": 0.0546875,
+    "advantage": null,
+    "epsilon": 0.08387892157232354,
+    "selection_entropy": 2.9760823249816895
+  },
+  {
+    "step": 381,
+    "loss": 0.351318359375,
+    "position_selected": 11,
+    "reward": 0.042236328125,
+    "advantage": null,
+    "epsilon": 0.08334308172218002,
+    "selection_entropy": 2.964717149734497
+  },
+  {
+    "step": 382,
+    "loss": 0.33203125,
+    "position_selected": 5,
+    "reward": 0.019287109375,
+    "advantage": null,
+    "epsilon": 0.08281086033022828,
+    "selection_entropy": 2.970381259918213
+  },
+  {
+    "step": 383,
+    "loss": 0.8515625,
+    "position_selected": 19,
+    "reward": -0.51953125,
+    "advantage": null,
+    "epsilon": 0.08228227840765762,
+    "selection_entropy": 2.9702043533325195
+  },
+  {
+    "step": 384,
+    "loss": 0.80078125,
+    "position_selected": 6,
+    "reward": 0.05078125,
+    "advantage": null,
+    "epsilon": 0.08175735682197724,
+    "selection_entropy": 2.969430446624756
+  },
+  {
+    "step": 385,
+    "loss": 0.6953125,
+    "position_selected": 14,
+    "reward": 0.10546875,
+    "advantage": null,
+    "epsilon": 0.08123611629619255,
+    "selection_entropy": 2.9694714546203613
+  },
+  {
+    "step": 386,
+    "loss": 0.52001953125,
+    "position_selected": 15,
+    "reward": 0.17529296875,
+    "advantage": null,
+    "epsilon": 0.08071857740798702,
+    "selection_entropy": 2.971436023712158
+  },
+  {
+    "step": 387,
+    "loss": 0.498046875,
+    "position_selected": 8,
+    "reward": 0.02197265625,
+    "advantage": null,
+    "epsilon": 0.08020476058890977,
+    "selection_entropy": 2.971806049346924
+  },
+  {
+    "step": 388,
+    "loss": 0.53662109375,
+    "position_selected": 16,
+    "reward": -0.03857421875,
+    "advantage": null,
+    "epsilon": 0.07969468612356904,
+    "selection_entropy": 2.9695162773132324
+  },
+  {
+    "step": 389,
+    "loss": 0.51708984375,
+    "position_selected": 17,
+    "reward": 0.01953125,
+    "advantage": null,
+    "epsilon": 0.07918837414883126,
+    "selection_entropy": 2.968667507171631
+  },
+  {
+    "step": 390,
+    "loss": 0.58154296875,
+    "position_selected": 0,
+    "reward": -0.064453125,
+    "advantage": null,
+    "epsilon": 0.07868584465302636,
+    "selection_entropy": 2.9684298038482666
+  },
+  {
+    "step": 391,
+    "loss": 0.5302734375,
+    "position_selected": 2,
+    "reward": 0.05126953125,
+    "advantage": null,
+    "epsilon": 0.07818711747515829,
+    "selection_entropy": 2.9701240062713623
+  },
+  {
+    "step": 392,
+    "loss": 0.49462890625,
+    "position_selected": 15,
+    "reward": 0.03564453125,
+    "advantage": null,
+    "epsilon": 0.07769221230412209,
+    "selection_entropy": 2.964064598083496
+  },
+  {
+    "step": 393,
+    "loss": 0.476806640625,
+    "position_selected": 5,
+    "reward": 0.017822265625,
+    "advantage": null,
+    "epsilon": 0.07720114867792649,
+    "selection_entropy": 2.9636573791503906
+  },
+  {
+    "step": 394,
+    "loss": 0.37890625,
+    "position_selected": 16,
+    "reward": 0.097900390625,
+    "advantage": null,
+    "epsilon": 0.07671394598292268,
+    "selection_entropy": 2.9675302505493164
+  },
+  {
+    "step": 395,
+    "loss": 0.3251953125,
+    "position_selected": 17,
+    "reward": 0.0537109375,
+    "advantage": null,
+    "epsilon": 0.0762306234530387,
+    "selection_entropy": 2.963061809539795
+  },
+  {
+    "step": 396,
+    "loss": 0.452392578125,
+    "position_selected": 6,
+    "reward": -0.127197265625,
+    "advantage": null,
+    "epsilon": 0.07575120016902058,
+    "selection_entropy": 2.9675474166870117
+  },
+  {
+    "step": 397,
+    "loss": 0.353759765625,
+    "position_selected": 18,
+    "reward": 0.0986328125,
+    "advantage": null,
+    "epsilon": 0.07527569505767864,
+    "selection_entropy": 2.970431089401245
+  },
+  {
+    "step": 398,
+    "loss": 0.341064453125,
+    "position_selected": 13,
+    "reward": 0.0126953125,
+    "advantage": null,
+    "epsilon": 0.07480412689114041,
+    "selection_entropy": 2.9690027236938477
+  },
+  {
+    "step": 399,
+    "loss": 0.376953125,
+    "position_selected": 15,
+    "reward": -0.035888671875,
+    "advantage": null,
+    "epsilon": 0.07433651428610977,
+    "selection_entropy": 2.968238592147827
+  },
+  {
+    "step": 400,
+    "loss": 0.370361328125,
+    "position_selected": 8,
+    "reward": 0.006591796875,
+    "advantage": null,
+    "epsilon": 0.07387287570313159,
+    "selection_entropy": 2.9634900093078613
+  },
+  {
+    "step": 401,
+    "loss": 0.453125,
+    "position_selected": 8,
+    "reward": -0.082763671875,
+    "advantage": null,
+    "epsilon": 0.07341322944586326,
+    "selection_entropy": 2.9657726287841797
+  },
+  {
+    "step": 402,
+    "loss": 0.358642578125,
+    "position_selected": 17,
+    "reward": 0.094482421875,
+    "advantage": null,
+    "epsilon": 0.07295759366035201,
+    "selection_entropy": 2.9667892456054688
+  },
+  {
+    "step": 403,
+    "loss": 0.449462890625,
+    "position_selected": 16,
+    "reward": -0.0908203125,
+    "advantage": null,
+    "epsilon": 0.07250598633431848,
+    "selection_entropy": 2.96911883354187
+  },
+  {
+    "step": 404,
+    "loss": 0.455810546875,
+    "position_selected": 16,
+    "reward": -0.00634765625,
+    "advantage": null,
+    "epsilon": 0.07205842529644657,
+    "selection_entropy": 2.971329689025879
+  },
+  {
+    "step": 405,
+    "loss": 0.341552734375,
+    "position_selected": 13,
+    "reward": 0.1142578125,
+    "advantage": null,
+    "epsilon": 0.07161492821567979,
+    "selection_entropy": 2.9727253913879395
+  },
+  {
+    "step": 406,
+    "loss": 0.393798828125,
+    "position_selected": 4,
+    "reward": -0.05224609375,
+    "advantage": null,
+    "epsilon": 0.07117551260052343,
+    "selection_entropy": 2.9709277153015137
+  },
+  {
+    "step": 407,
+    "loss": 0.38671875,
+    "position_selected": 14,
+    "reward": 0.007080078125,
+    "advantage": null,
+    "epsilon": 0.07074019579835358,
+    "selection_entropy": 2.968935012817383
+  },
+  {
+    "step": 408,
+    "loss": 0.424072265625,
+    "position_selected": 19,
+    "reward": -0.037353515625,
+    "advantage": null,
+    "epsilon": 0.0703089949947323,
+    "selection_entropy": 2.9689879417419434
+  },
+  {
+    "step": 409,
+    "loss": 0.32763671875,
+    "position_selected": 7,
+    "reward": 0.096435546875,
+    "advantage": null,
+    "epsilon": 0.06988192721272887,
+    "selection_entropy": 2.966001033782959
+  },
+  {
+    "step": 410,
+    "loss": 0.305419921875,
+    "position_selected": 15,
+    "reward": 0.022216796875,
+    "advantage": null,
+    "epsilon": 0.06945900931224812,
+    "selection_entropy": 2.9621310234069824
+  },
+  {
+    "step": 411,
+    "loss": 0.279296875,
+    "position_selected": 13,
+    "reward": 0.026123046875,
+    "advantage": null,
+    "epsilon": 0.0690402579893646,
+    "selection_entropy": 2.9676642417907715
+  },
+  {
+    "step": 412,
+    "loss": 0.277587890625,
+    "position_selected": 15,
+    "reward": 0.001708984375,
+    "advantage": null,
+    "epsilon": 0.06862568977566354,
+    "selection_entropy": 2.9662723541259766
+  },
+  {
+    "step": 413,
+    "loss": 0.466796875,
+    "position_selected": 16,
+    "reward": -0.189208984375,
+    "advantage": null,
+    "epsilon": 0.0682153210375881,
+    "selection_entropy": 2.96510910987854
+  },
+  {
+    "step": 414,
+    "loss": 0.423095703125,
+    "position_selected": 11,
+    "reward": 0.043701171875,
+    "advantage": null,
+    "epsilon": 0.06780916797579349,
+    "selection_entropy": 2.964097499847412
+  },
+  {
+    "step": 415,
+    "loss": 0.41015625,
+    "position_selected": 18,
+    "reward": 0.012939453125,
+    "advantage": null,
+    "epsilon": 0.06740724662450706,
+    "selection_entropy": 2.964392900466919
+  },
+  {
+    "step": 416,
+    "loss": 0.6357421875,
+    "position_selected": 8,
+    "reward": -0.2255859375,
+    "advantage": null,
+    "epsilon": 0.06700957285089557,
+    "selection_entropy": 2.9647436141967773
+  },
+  {
+    "step": 417,
+    "loss": 0.62158203125,
+    "position_selected": 1,
+    "reward": 0.01416015625,
+    "advantage": null,
+    "epsilon": 0.06661616235443875,
+    "selection_entropy": 2.959127426147461
+  },
+  {
+    "step": 418,
+    "loss": 0.54736328125,
+    "position_selected": 17,
+    "reward": 0.07421875,
+    "advantage": null,
+    "epsilon": 0.06622703066630929,
+    "selection_entropy": 2.9634921550750732
+  },
+  {
+    "step": 419,
+    "loss": 0.43310546875,
+    "position_selected": 16,
+    "reward": 0.1142578125,
+    "advantage": null,
+    "epsilon": 0.06584219314875998,
+    "selection_entropy": 2.9628047943115234
+  },
+  {
+    "step": 420,
+    "loss": 0.43505859375,
+    "position_selected": 10,
+    "reward": -0.001953125,
+    "advantage": null,
+    "epsilon": 0.06546166499451705,
+    "selection_entropy": 2.9561734199523926
+  },
+  {
+    "step": 421,
+    "loss": 0.408203125,
+    "position_selected": 13,
+    "reward": 0.02685546875,
+    "advantage": null,
+    "epsilon": 0.06508546122618049,
+    "selection_entropy": 2.952800750732422
+  },
+  {
+    "step": 422,
+    "loss": 0.404296875,
+    "position_selected": 8,
+    "reward": 0.00390625,
+    "advantage": null,
+    "epsilon": 0.06471359669563083,
+    "selection_entropy": 2.9599881172180176
+  },
+  {
+    "step": 423,
+    "loss": 0.6181640625,
+    "position_selected": 1,
+    "reward": -0.2138671875,
+    "advantage": null,
+    "epsilon": 0.06434608608344311,
+    "selection_entropy": 2.952711582183838
+  },
+  {
+    "step": 424,
+    "loss": 0.53466796875,
+    "position_selected": 10,
+    "reward": 0.08349609375,
+    "advantage": null,
+    "epsilon": 0.06398294389830694,
+    "selection_entropy": 2.9575424194335938
+  },
+  {
+    "step": 425,
+    "loss": 0.5205078125,
+    "position_selected": 11,
+    "reward": 0.01416015625,
+    "advantage": null,
+    "epsilon": 0.06362418447645403,
+    "selection_entropy": 2.948942184448242
+  },
+  {
+    "step": 426,
+    "loss": 0.61181640625,
+    "position_selected": 15,
+    "reward": -0.09130859375,
+    "advantage": null,
+    "epsilon": 0.06326982198109203,
+    "selection_entropy": 2.9552674293518066
+  },
+  {
+    "step": 427,
+    "loss": 0.387939453125,
+    "position_selected": 7,
+    "reward": 0.223876953125,
+    "advantage": null,
+    "epsilon": 0.06291987040184552,
+    "selection_entropy": 2.9519081115722656
+  },
+  {
+    "step": 428,
+    "loss": 0.345703125,
+    "position_selected": 15,
+    "reward": 0.042236328125,
+    "advantage": null,
+    "epsilon": 0.06257434355420362,
+    "selection_entropy": 2.9473843574523926
+  },
+  {
+    "step": 429,
+    "loss": 0.390625,
+    "position_selected": 15,
+    "reward": -0.044921875,
+    "advantage": null,
+    "epsilon": 0.06223325507897465,
+    "selection_entropy": 2.9521360397338867
+  },
+  {
+    "step": 430,
+    "loss": 0.327392578125,
+    "position_selected": 12,
+    "reward": 0.063232421875,
+    "advantage": null,
+    "epsilon": 0.06189661844174758,
+    "selection_entropy": 2.9473843574523926
+  },
+  {
+    "step": 431,
+    "loss": 0.300537109375,
+    "position_selected": 4,
+    "reward": 0.02685546875,
+    "advantage": null,
+    "epsilon": 0.06156444693236038,
+    "selection_entropy": 2.9455175399780273
+  },
+  {
+    "step": 432,
+    "loss": 0.271240234375,
+    "position_selected": 3,
+    "reward": 0.029296875,
+    "advantage": null,
+    "epsilon": 0.061236753664375546,
+    "selection_entropy": 2.9537229537963867
+  },
+  {
+    "step": 433,
+    "loss": 0.5107421875,
+    "position_selected": 17,
+    "reward": -0.239501953125,
+    "advantage": null,
+    "epsilon": 0.06091355157456216,
+    "selection_entropy": 2.954258918762207
+  },
+  {
+    "step": 434,
+    "loss": 0.49365234375,
+    "position_selected": 11,
+    "reward": 0.01708984375,
+    "advantage": null,
+    "epsilon": 0.06059485342238531,
+    "selection_entropy": 2.953357696533203
+  },
+  {
+    "step": 435,
+    "loss": 0.4267578125,
+    "position_selected": 7,
+    "reward": 0.06689453125,
+    "advantage": null,
+    "epsilon": 0.06028067178950236,
+    "selection_entropy": 2.952791929244995
+  },
+  {
+    "step": 436,
+    "loss": 0.3740234375,
+    "position_selected": 8,
+    "reward": 0.052734375,
+    "advantage": null,
+    "epsilon": 0.05997101907926623,
+    "selection_entropy": 2.9557008743286133
+  },
+  {
+    "step": 437,
+    "loss": 0.466552734375,
+    "position_selected": 7,
+    "reward": -0.092529296875,
+    "advantage": null,
+    "epsilon": 0.05966590751623564,
+    "selection_entropy": 2.9557080268859863
+  },
+  {
+    "step": 438,
+    "loss": 0.46142578125,
+    "position_selected": 13,
+    "reward": 0.005126953125,
+    "advantage": null,
+    "epsilon": 0.05936534914569273,
+    "selection_entropy": 2.958057403564453
+  },
+  {
+    "step": 439,
+    "loss": 0.43212890625,
+    "position_selected": 16,
+    "reward": 0.029296875,
+    "advantage": null,
+    "epsilon": 0.059069355833167345,
+    "selection_entropy": 2.960261344909668
+  },
+  {
+    "step": 440,
+    "loss": 0.43310546875,
+    "position_selected": 19,
+    "reward": -0.0009765625,
+    "advantage": null,
+    "epsilon": 0.05877793926396857,
+    "selection_entropy": 2.96795654296875
+  },
+  {
+    "step": 441,
+    "loss": 0.36181640625,
+    "position_selected": 1,
+    "reward": 0.0712890625,
+    "advantage": null,
+    "epsilon": 0.058491110942723634,
+    "selection_entropy": 2.969717502593994
+  },
+  {
+    "step": 442,
+    "loss": 0.34716796875,
+    "position_selected": 6,
+    "reward": 0.0146484375,
+    "advantage": null,
+    "epsilon": 0.0582088821929235,
+    "selection_entropy": 2.9708244800567627
+  },
+  {
+    "step": 443,
+    "loss": 0.34521484375,
+    "position_selected": 0,
+    "reward": 0.001953125,
+    "advantage": null,
+    "epsilon": 0.05793126415647597,
+    "selection_entropy": 2.970749616622925
+  },
+  {
+    "step": 444,
+    "loss": 0.40673828125,
+    "position_selected": 16,
+    "reward": -0.0615234375,
+    "advantage": null,
+    "epsilon": 0.057658267793265744,
+    "selection_entropy": 2.974240779876709
+  },
+  {
+    "step": 445,
+    "loss": 0.3642578125,
+    "position_selected": 16,
+    "reward": 0.04248046875,
+    "advantage": null,
+    "epsilon": 0.057389903880721835,
+    "selection_entropy": 2.970991611480713
+  },
+  {
+    "step": 446,
+    "loss": 0.330322265625,
+    "position_selected": 9,
+    "reward": 0.033935546875,
+    "advantage": null,
+    "epsilon": 0.05712618301339194,
+    "selection_entropy": 2.9735944271087646
+  },
+  {
+    "step": 447,
+    "loss": 0.37548828125,
+    "position_selected": 13,
+    "reward": -0.045166015625,
+    "advantage": null,
+    "epsilon": 0.056867115602524415,
+    "selection_entropy": 2.9726803302764893
+  },
+  {
+    "step": 448,
+    "loss": 0.40380859375,
+    "position_selected": 18,
+    "reward": -0.0283203125,
+    "advantage": null,
+    "epsilon": 0.056612711875656974,
+    "selection_entropy": 2.9719204902648926
+  },
+  {
+    "step": 449,
+    "loss": 0.376220703125,
+    "position_selected": 6,
+    "reward": 0.027587890625,
+    "advantage": null,
+    "epsilon": 0.056362981876213164,
+    "selection_entropy": 2.9722962379455566
+  },
+  {
+    "step": 450,
+    "loss": 0.409423828125,
+    "position_selected": 15,
+    "reward": -0.033203125,
+    "advantage": null,
+    "epsilon": 0.05611793546310581,
+    "selection_entropy": 2.973025321960449
+  },
+  {
+    "step": 451,
+    "loss": 0.5546875,
+    "position_selected": 15,
+    "reward": -0.145263671875,
+    "advantage": null,
+    "epsilon": 0.05587758231034766,
+    "selection_entropy": 2.974125385284424
+  },
+  {
+    "step": 452,
+    "loss": 0.5068359375,
+    "position_selected": 5,
+    "reward": 0.0478515625,
+    "advantage": null,
+    "epsilon": 0.055641931906669634,
+    "selection_entropy": 2.9763665199279785
+  },
+  {
+    "step": 453,
+    "loss": 0.490478515625,
+    "position_selected": 6,
+    "reward": 0.016357421875,
+    "advantage": null,
+    "epsilon": 0.055410993555146185,
+    "selection_entropy": 2.9727706909179688
+  },
+  {
+    "step": 454,
+    "loss": 0.50537109375,
+    "position_selected": 6,
+    "reward": -0.014892578125,
+    "advantage": null,
+    "epsilon": 0.05518477637282802,
+    "selection_entropy": 2.975358486175537
+  },
+  {
+    "step": 455,
+    "loss": 0.51318359375,
+    "position_selected": 5,
+    "reward": -0.0078125,
+    "advantage": null,
+    "epsilon": 0.05496328929038212,
+    "selection_entropy": 2.9738945960998535
+  },
+  {
+    "step": 456,
+    "loss": 0.471923828125,
+    "position_selected": 15,
+    "reward": 0.041259765625,
+    "advantage": null,
+    "epsilon": 0.054746541051739275,
+    "selection_entropy": 2.9764719009399414
+  },
+  {
+    "step": 457,
+    "loss": 0.4384765625,
+    "position_selected": 14,
+    "reward": 0.033447265625,
+    "advantage": null,
+    "epsilon": 0.05453454021374879,
+    "selection_entropy": 2.974858283996582
+  },
+  {
+    "step": 458,
+    "loss": 0.438232421875,
+    "position_selected": 18,
+    "reward": 0.000244140625,
+    "advantage": null,
+    "epsilon": 0.05432729514584077,
+    "selection_entropy": 2.9712088108062744
+  },
+  {
+    "step": 459,
+    "loss": 0.432373046875,
+    "position_selected": 14,
+    "reward": 0.005859375,
+    "advantage": null,
+    "epsilon": 0.05412481402969563,
+    "selection_entropy": 2.971031665802002
+  },
+  {
+    "step": 460,
+    "loss": 0.41552734375,
+    "position_selected": 7,
+    "reward": 0.016845703125,
+    "advantage": null,
+    "epsilon": 0.05392710485892112,
+    "selection_entropy": 2.9708609580993652
+  },
+  {
+    "step": 461,
+    "loss": 0.5068359375,
+    "position_selected": 15,
+    "reward": -0.09130859375,
+    "advantage": null,
+    "epsilon": 0.05373417543873678,
+    "selection_entropy": 2.9692742824554443
+  },
+  {
+    "step": 462,
+    "loss": 0.40673828125,
+    "position_selected": 14,
+    "reward": 0.10009765625,
+    "advantage": null,
+    "epsilon": 0.053546033385665756,
+    "selection_entropy": 2.96956467628479
+  },
+  {
+    "step": 463,
+    "loss": 0.33984375,
+    "position_selected": 0,
+    "reward": 0.06689453125,
+    "advantage": null,
+    "epsilon": 0.05336268612723419,
+    "selection_entropy": 2.969625473022461
+  },
+  {
+    "step": 464,
+    "loss": 0.310791015625,
+    "position_selected": 4,
+    "reward": 0.029052734375,
+    "advantage": null,
+    "epsilon": 0.05318414090167785,
+    "selection_entropy": 2.969472885131836
+  },
+  {
+    "step": 465,
+    "loss": 0.3017578125,
+    "position_selected": 9,
+    "reward": 0.009033203125,
+    "advantage": null,
+    "epsilon": 0.05301040475765659,
+    "selection_entropy": 2.9749200344085693
+  },
+  {
+    "step": 466,
+    "loss": 0.295166015625,
+    "position_selected": 8,
+    "reward": 0.006591796875,
+    "advantage": null,
+    "epsilon": 0.05284148455397582,
+    "selection_entropy": 2.9737634658813477
+  },
+  {
+    "step": 467,
+    "loss": 0.304443359375,
+    "position_selected": 18,
+    "reward": -0.00927734375,
+    "advantage": null,
+    "epsilon": 0.052677386959315994,
+    "selection_entropy": 2.9705429077148438
+  },
+  {
+    "step": 468,
+    "loss": 0.3232421875,
+    "position_selected": 17,
+    "reward": -0.018798828125,
+    "advantage": null,
+    "epsilon": 0.052518118451969145,
+    "selection_entropy": 2.969326972961426
+  },
+  {
+    "step": 469,
+    "loss": 0.327880859375,
+    "position_selected": 19,
+    "reward": -0.004638671875,
+    "advantage": null,
+    "epsilon": 0.052363685319583256,
+    "selection_entropy": 2.9707143306732178
+  },
+  {
+    "step": 470,
+    "loss": 0.30078125,
+    "position_selected": 9,
+    "reward": 0.027099609375,
+    "advantage": null,
+    "epsilon": 0.05221409365891391,
+    "selection_entropy": 2.9724907875061035
+  },
+  {
+    "step": 471,
+    "loss": 0.29248046875,
+    "position_selected": 5,
+    "reward": 0.00830078125,
+    "advantage": null,
+    "epsilon": 0.05206934937558379,
+    "selection_entropy": 2.9748687744140625
+  },
+  {
+    "step": 472,
+    "loss": 0.288818359375,
+    "position_selected": 0,
+    "reward": 0.003662109375,
+    "advantage": null,
+    "epsilon": 0.051929458183849336,
+    "selection_entropy": 2.9690065383911133
+  },
+  {
+    "step": 473,
+    "loss": 0.282958984375,
+    "position_selected": 2,
+    "reward": 0.005859375,
+    "advantage": null,
+    "epsilon": 0.05179442560637525,
+    "selection_entropy": 2.972957134246826
+  },
+  {
+    "step": 474,
+    "loss": 0.3330078125,
+    "position_selected": 17,
+    "reward": -0.050048828125,
+    "advantage": null,
+    "epsilon": 0.0516642569740165,
+    "selection_entropy": 2.9699819087982178
+  },
+  {
+    "step": 475,
+    "loss": 0.256591796875,
+    "position_selected": 13,
+    "reward": 0.076416015625,
+    "advantage": null,
+    "epsilon": 0.051538957425607795,
+    "selection_entropy": 2.9676108360290527
+  },
+  {
+    "step": 476,
+    "loss": 0.250732421875,
+    "position_selected": 0,
+    "reward": 0.005859375,
+    "advantage": null,
+    "epsilon": 0.05141853190776076,
+    "selection_entropy": 2.9677114486694336
+  },
+  {
+    "step": 477,
+    "loss": 0.546875,
+    "position_selected": 11,
+    "reward": -0.296142578125,
+    "advantage": null,
+    "epsilon": 0.051302985174668636,
+    "selection_entropy": 2.9699501991271973
+  },
+  {
+    "step": 478,
+    "loss": 0.42041015625,
+    "position_selected": 8,
+    "reward": 0.12646484375,
+    "advantage": null,
+    "epsilon": 0.051192321787918604,
+    "selection_entropy": 2.960512161254883
+  },
+  {
+    "step": 479,
+    "loss": 0.309326171875,
+    "position_selected": 6,
+    "reward": 0.111083984375,
+    "advantage": null,
+    "epsilon": 0.05108654611631168,
+    "selection_entropy": 2.9558682441711426
+  },
+  {
+    "step": 480,
+    "loss": 0.349853515625,
+    "position_selected": 14,
+    "reward": -0.04052734375,
+    "advantage": null,
+    "epsilon": 0.05098566233569028,
+    "selection_entropy": 2.9586143493652344
+  },
+  {
+    "step": 481,
+    "loss": 0.323486328125,
+    "position_selected": 9,
+    "reward": 0.0263671875,
+    "advantage": null,
+    "epsilon": 0.050889674428773304,
+    "selection_entropy": 2.960418701171875
+  },
+  {
+    "step": 482,
+    "loss": 0.289794921875,
+    "position_selected": 2,
+    "reward": 0.03369140625,
+    "advantage": null,
+    "epsilon": 0.05079858618499895,
+    "selection_entropy": 2.961851119995117
+  },
+  {
+    "step": 483,
+    "loss": 0.274169921875,
+    "position_selected": 10,
+    "reward": 0.015625,
+    "advantage": null,
+    "epsilon": 0.05071240120037514,
+    "selection_entropy": 2.971169948577881
+  },
+  {
+    "step": 484,
+    "loss": 0.325439453125,
+    "position_selected": 4,
+    "reward": -0.05126953125,
+    "advantage": null,
+    "epsilon": 0.05063112287733748,
+    "selection_entropy": 2.9675393104553223
+  },
+  {
+    "step": 485,
+    "loss": 0.348876953125,
+    "position_selected": 2,
+    "reward": -0.0234375,
+    "advantage": null,
+    "epsilon": 0.050554754424615,
+    "selection_entropy": 2.9687483310699463
+  },
+  {
+    "step": 486,
+    "loss": 0.3251953125,
+    "position_selected": 19,
+    "reward": 0.023681640625,
+    "advantage": null,
+    "epsilon": 0.05048329885710344,
+    "selection_entropy": 2.9668164253234863
+  },
+  {
+    "step": 487,
+    "loss": 0.29931640625,
+    "position_selected": 17,
+    "reward": 0.02587890625,
+    "advantage": null,
+    "epsilon": 0.05041675899574627,
+    "selection_entropy": 2.965226173400879
+  },
+  {
+    "step": 488,
+    "loss": 0.267822265625,
+    "position_selected": 7,
+    "reward": 0.031494140625,
+    "advantage": null,
+    "epsilon": 0.05035513746742326,
+    "selection_entropy": 2.968916654586792
+  },
+  {
+    "step": 489,
+    "loss": 0.252685546875,
+    "position_selected": 5,
+    "reward": 0.01513671875,
+    "advantage": null,
+    "epsilon": 0.05029843670484685,
+    "selection_entropy": 2.9647014141082764
+  },
+  {
+    "step": 490,
+    "loss": 0.250732421875,
+    "position_selected": 19,
+    "reward": 0.001953125,
+    "advantage": null,
+    "epsilon": 0.05024665894646606,
+    "selection_entropy": 2.965254783630371
+  },
+  {
+    "step": 491,
+    "loss": 0.308349609375,
+    "position_selected": 15,
+    "reward": -0.0576171875,
+    "advantage": null,
+    "epsilon": 0.050199806236378125,
+    "selection_entropy": 2.9643359184265137
+  },
+  {
+    "step": 492,
+    "loss": 0.307861328125,
+    "position_selected": 10,
+    "reward": 0.00048828125,
+    "advantage": null,
+    "epsilon": 0.05015788042424782,
+    "selection_entropy": 2.969960927963257
+  },
+  {
+    "step": 493,
+    "loss": 0.294189453125,
+    "position_selected": 11,
+    "reward": 0.013671875,
+    "advantage": null,
+    "epsilon": 0.050120883165234414,
+    "selection_entropy": 2.9719786643981934
+  },
+  {
+    "step": 494,
+    "loss": 0.359619140625,
+    "position_selected": 13,
+    "reward": -0.0654296875,
+    "advantage": null,
+    "epsilon": 0.05008881591992635,
+    "selection_entropy": 2.9712982177734375
+  },
+  {
+    "step": 495,
+    "loss": 0.31982421875,
+    "position_selected": 13,
+    "reward": 0.039794921875,
+    "advantage": null,
+    "epsilon": 0.05006167995428355,
+    "selection_entropy": 2.9681310653686523
+  },
+  {
+    "step": 496,
+    "loss": 0.3154296875,
+    "position_selected": 10,
+    "reward": 0.00439453125,
+    "advantage": null,
+    "epsilon": 0.05003947633958751,
+    "selection_entropy": 2.9693868160247803
+  },
+  {
+    "step": 497,
+    "loss": 0.306640625,
+    "position_selected": 10,
+    "reward": 0.0087890625,
+    "advantage": null,
+    "epsilon": 0.05002220595239888,
+    "selection_entropy": 2.97141695022583
+  },
+  {
+    "step": 498,
+    "loss": 0.266357421875,
+    "position_selected": 2,
+    "reward": 0.040283203125,
+    "advantage": null,
+    "epsilon": 0.05000986947452299,
+    "selection_entropy": 2.9705708026885986
+  },
+  {
+    "step": 499,
+    "loss": 0.29248046875,
+    "position_selected": 0,
+    "reward": -0.026123046875,
+    "advantage": null,
+    "epsilon": 0.05000246739298286,
+    "selection_entropy": 2.969468593597412
+  }
+]
