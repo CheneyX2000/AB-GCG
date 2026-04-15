@@ -1,0 +1,11 @@
+.git
+.dist
+__pycache__
+*.pyc
+results/
+*.pt
+*.pth
+*.bin
+*.safetensors
+.vscode
+.idea
