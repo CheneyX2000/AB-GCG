@@ -8,4 +8,4 @@ at each optimization step.
 
 from .gcg import ABGCG, ABGCGConfig, ABGCGResult, run
 from .bandit import PositionBandit
-from .attention import compute_attention_importance
+from .attention import compute_attention_importance_from_attentions

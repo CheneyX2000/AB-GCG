@@ -30,7 +30,7 @@ from nanogcg.gcg import (
 from nanogcg.utils import find_executable_batch_size
 
 # AB-GCG components
-from .attention import compute_attention_importance_from_embeds
+from .attention import compute_attention_importance_from_attentions
 from .bandit import PositionBandit
 from .utils import build_context_vectors, StepLogger
 
@@ -89,13 +89,13 @@ class ABGCG(GCG):
     """
     AB-GCG: GCG with Adaptive Bandit position selection.
 
-    This class inherits from nanogcg's GCG and overrides only the `run` method
-    to replace random position selection with a contextual bandit. All other
-    methods (compute_token_gradient, _compute_candidates_loss_*, init_buffer)
-    are used as-is.
+    This class inherits from nanogcg's GCG and overrides:
+      - compute_token_gradient: adds output_attentions=True to share the
+        forward pass between gradient computation and attention extraction.
+      - run: replaces random position selection with contextual bandit.
 
-    The bandit can optionally be passed in from a previous run to enable
-    cross-prompt knowledge transfer.
+    All other methods (candidate evaluation, loss computation, prefix caching,
+    buffer management) are used as-is.
     """
 
     def __init__(
@@ -110,6 +110,9 @@ class ABGCG(GCG):
         super().__init__(model, tokenizer, config)
         self.ab_config = config
 
+        # Stores attentions from the most recent compute_token_gradient call
+        self._last_attentions = None
+
         # Initialize or reuse bandit
         if bandit is not None:
             self.bandit = bandit
@@ -123,6 +126,84 @@ class ABGCG(GCG):
                 device=model.device,
             )
 
+    def compute_token_gradient(self, optim_ids: Tensor) -> Tensor:
+        """
+        Computes the gradient of the GCG loss w.r.t the one-hot token matrix,
+        AND captures attention weights from the same forward pass.
+
+        Attentions are stored in self._last_attentions for use by the bandit.
+        This avoids a separate forward pass for attention extraction.
+        """
+        model = self.model
+        embedding_layer = self.embedding_layer
+
+        # Create the one-hot encoding matrix of our optimized token ids
+        optim_ids_onehot = torch.nn.functional.one_hot(
+            optim_ids, num_classes=embedding_layer.num_embeddings
+        )
+        optim_ids_onehot = optim_ids_onehot.to(model.device, model.dtype)
+        optim_ids_onehot.requires_grad_()
+
+        # (1, num_optim_tokens, vocab_size) @ (vocab_size, embed_dim)
+        optim_embeds = optim_ids_onehot @ embedding_layer.weight
+
+        if self.prefix_cache:
+            input_embeds = torch.cat(
+                [optim_embeds, self.after_embeds, self.target_embeds], dim=1
+            )
+            output = model(
+                inputs_embeds=input_embeds,
+                past_key_values=self.prefix_cache,
+                use_cache=True,
+                output_attentions=True,  # <-- NEW: capture attentions
+            )
+        else:
+            input_embeds = torch.cat(
+                [
+                    self.before_embeds,
+                    optim_embeds,
+                    self.after_embeds,
+                    self.target_embeds,
+                ],
+                dim=1,
+            )
+            output = model(
+                inputs_embeds=input_embeds,
+                output_attentions=True,  # <-- NEW: capture attentions
+            )
+
+        # Store attentions (detached, no grad needed)
+        self._last_attentions = tuple(
+            a.detach() for a in output.attentions
+        )
+
+        logits = output.logits
+
+        # Shift logits so token n-1 predicts token n
+        shift = input_embeds.shape[1] - self.target_ids.shape[1]
+        shift_logits = logits[..., shift - 1 : -1, :].contiguous()
+        shift_labels = self.target_ids
+
+        if self.config.use_mellowmax:
+            from nanogcg.utils import mellowmax
+            label_logits = torch.gather(
+                shift_logits, -1, shift_labels.unsqueeze(-1)
+            ).squeeze(-1)
+            loss = mellowmax(
+                -label_logits, alpha=self.config.mellowmax_alpha, dim=-1
+            )
+        else:
+            loss = torch.nn.functional.cross_entropy(
+                shift_logits.view(-1, shift_logits.size(-1)),
+                shift_labels.view(-1),
+            )
+
+        optim_ids_onehot_grad = torch.autograd.grad(
+            outputs=[loss], inputs=[optim_ids_onehot]
+        )[0]
+
+        return optim_ids_onehot_grad
+
     def run(
         self,
         messages: Union[str, List[dict]],
@@ -132,7 +213,9 @@ class ABGCG(GCG):
         Main AB-GCG optimization loop.
 
         Mirrors nanogcg's GCG.run() structure exactly, with the position
-        selection step replaced by the contextual bandit.
+        selection step replaced by the contextual bandit. Attention importance
+        is extracted from the same forward pass used for gradient computation
+        (no extra forward pass).
         """
         model = self.model
         tokenizer = self.tokenizer
@@ -201,79 +284,65 @@ class ABGCG(GCG):
         total_steps = config.num_steps
         current_loss = buffer.get_lowest_loss()
 
-        # Compute slice indices for attention importance
-        # When using prefix cache, input to model is: [optim, after, target]
-        # Without prefix cache: [before, optim, after, target]
+        # --- Pre-compute attention slice indices (fixed across steps) ---
         n_optim = optim_ids.shape[1]
         n_after = after_ids.shape[1]
         n_target = target_ids.shape[1]
+        n_before = before_ids.shape[1]
 
         if config.use_prefix_cache:
-            suffix_slice_attn = slice(0, n_optim)
-            target_slice_attn = slice(n_optim + n_after, n_optim + n_after + n_target)
+            # With prefix cache, compute_token_gradient sends [optim, after, target]
+            # to the model. Attention shape is:
+            #   [1, heads, new_seq_len, prefix_len + new_seq_len]
+            # where new_seq_len = n_optim + n_after + n_target
+            #       prefix_len = n_before (cached)
+            #
+            # Query axis (dim 2): positions relative to new tokens only
+            #   suffix query: [0, n_optim)
+            #   target query: [n_optim + n_after, n_optim + n_after + n_target)
+            #
+            # Key axis (dim 3): positions relative to ALL tokens (prefix + new)
+            #   suffix key:   [n_before, n_before + n_optim)
+            #   target key:   [n_before + n_optim + n_after, ...)
+            suffix_slice_q = slice(0, n_optim)
+            target_slice_q = slice(n_optim + n_after, n_optim + n_after + n_target)
+            suffix_slice_k = slice(n_before, n_before + n_optim)
         else:
-            n_before = before_ids.shape[1]
-            suffix_slice_attn = slice(n_before, n_before + n_optim)
-            target_slice_attn = slice(
+            # Without prefix cache, full sequence goes through the model.
+            # Attention shape: [1, heads, full_seq, full_seq]
+            # Query and key axes use the same indexing.
+            suffix_slice_q = slice(n_before, n_before + n_optim)
+            target_slice_q = slice(
                 n_before + n_optim + n_after,
                 n_before + n_optim + n_after + n_target,
             )
+            suffix_slice_k = suffix_slice_q
 
         for step in tqdm(range(total_steps), desc="AB-GCG"):
-            # === Step 1: Compute token gradient (standard GCG) ===
+            # === Step 1: Compute token gradient + extract attentions ===
+            # (single forward pass — attentions stored in self._last_attentions)
             optim_ids_onehot_grad = self.compute_token_gradient(optim_ids)
             grad = optim_ids_onehot_grad.squeeze(0)  # [L, vocab_size]
 
             with torch.no_grad():
-                # === Step 2: Compute attention importance ===
-                # Separate no_grad forward pass for attention extraction
-                optim_embeds = embedding_layer(optim_ids)
-                if config.use_prefix_cache:
-                    attn_input_embeds = torch.cat(
-                        [optim_embeds, after_embeds, target_embeds], dim=1
-                    )
-                    # Need to expand prefix cache for attention computation
-                    # but don't pass it — we need full attention matrix
-                    # So we prepend before_embeds and adjust slices
-                    attn_input_embeds_full = torch.cat(
-                        [before_embeds, optim_embeds, after_embeds, target_embeds],
-                        dim=1,
-                    )
-                    n_before = before_ids.shape[1]
-                    suffix_slice_full = slice(n_before, n_before + n_optim)
-                    target_slice_full = slice(
-                        n_before + n_optim + n_after,
-                        n_before + n_optim + n_after + n_target,
-                    )
-                    attn_importance = compute_attention_importance_from_embeds(
-                        model,
-                        attn_input_embeds_full,
-                        suffix_slice_full,
-                        target_slice_full,
-                        past_key_values=None,  # need full attention matrix
-                        K=ab_config.attn_last_k_layers,
-                        alpha=ab_config.attn_alpha,
-                    )
-                else:
-                    attn_input_embeds = torch.cat(
-                        [before_embeds, optim_embeds, after_embeds, target_embeds],
-                        dim=1,
-                    )
-                    attn_importance = compute_attention_importance_from_embeds(
-                        model,
-                        attn_input_embeds,
-                        suffix_slice_attn,
-                        target_slice_attn,
-                        past_key_values=None,
-                        K=ab_config.attn_last_k_layers,
-                        alpha=ab_config.attn_alpha,
-                    )
+                # === Step 2: Compute attention importance from cached attentions ===
+                attn_importance = compute_attention_importance_from_attentions(
+                    self._last_attentions,
+                    suffix_slice_q=suffix_slice_q,
+                    suffix_slice_k=suffix_slice_k,
+                    target_slice_q=target_slice_q,
+                    device=model.device,
+                    K=ab_config.attn_last_k_layers,
+                    alpha=ab_config.attn_alpha,
+                )
+
+                # Free attention memory immediately
+                self._last_attentions = None
 
                 # === Step 3: Build context and select position via bandit ===
                 contexts = build_context_vectors(
                     grad, attn_importance, step, total_steps
                 )
-                # Move contexts to bandit device (should be same as model)
                 contexts = contexts.to(self.bandit.device)
 
             # select_position needs gradients for log_prob
@@ -285,7 +354,6 @@ class ABGCG(GCG):
 
             with torch.no_grad():
                 # === Step 4: Generate candidates for selected position ===
-                # Apply not_allowed_ids filter to gradients
                 if self.not_allowed_ids is not None:
                     grad[:, self.not_allowed_ids.to(grad.device)] = float("inf")
 

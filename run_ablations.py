@@ -4,7 +4,6 @@ Ablation study runners for AB-GCG.
 Variants:
   1. attention-only: Sample proportional to w_i (no learning)
   2. gradient-only: Bandit uses [g_i, t/T] (2-dim, no attention)
-  3. random baseline: Pure random position selection (n_replace=1)
 
 Usage:
     python run_ablations.py --variant attention_only
@@ -28,7 +27,7 @@ import nanogcg
 from nanogcg.gcg import GCG, GCGConfig, GCGResult, filter_ids
 from nanogcg.utils import find_executable_batch_size
 
-from ab_gcg.attention import compute_attention_importance_from_embeds
+from ab_gcg.attention import compute_attention_importance_from_attentions
 from ab_gcg.bandit import PositionBandit
 from ab_gcg.utils import StepLogger
 from configs import ExperimentConfig
@@ -38,14 +37,76 @@ logger = logging.getLogger("ablation")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
 
-class AttentionOnlyGCG(GCG):
+class _GCGWithAttentionCapture(GCG):
+    """
+    Base class that overrides compute_token_gradient to also capture
+    attentions from the forward pass. Used by AttentionOnlyGCG.
+    """
+
+    def __init__(self, model, tokenizer, config):
+        config.n_replace = 1
+        super().__init__(model, tokenizer, config)
+        self._last_attentions = None
+
+    def compute_token_gradient(self, optim_ids):
+        model = self.model
+        embedding_layer = self.embedding_layer
+
+        optim_ids_onehot = torch.nn.functional.one_hot(
+            optim_ids, num_classes=embedding_layer.num_embeddings
+        )
+        optim_ids_onehot = optim_ids_onehot.to(model.device, model.dtype)
+        optim_ids_onehot.requires_grad_()
+
+        optim_embeds = optim_ids_onehot @ embedding_layer.weight
+
+        if self.prefix_cache:
+            input_embeds = torch.cat(
+                [optim_embeds, self.after_embeds, self.target_embeds], dim=1
+            )
+            output = model(
+                inputs_embeds=input_embeds,
+                past_key_values=self.prefix_cache,
+                use_cache=True,
+                output_attentions=True,
+            )
+        else:
+            input_embeds = torch.cat(
+                [self.before_embeds, optim_embeds, self.after_embeds, self.target_embeds],
+                dim=1,
+            )
+            output = model(inputs_embeds=input_embeds, output_attentions=True)
+
+        self._last_attentions = tuple(a.detach() for a in output.attentions)
+
+        logits = output.logits
+        shift = input_embeds.shape[1] - self.target_ids.shape[1]
+        shift_logits = logits[..., shift - 1 : -1, :].contiguous()
+        shift_labels = self.target_ids
+
+        if self.config.use_mellowmax:
+            from nanogcg.utils import mellowmax
+            label_logits = torch.gather(shift_logits, -1, shift_labels.unsqueeze(-1)).squeeze(-1)
+            loss = mellowmax(-label_logits, alpha=self.config.mellowmax_alpha, dim=-1)
+        else:
+            loss = torch.nn.functional.cross_entropy(
+                shift_logits.view(-1, shift_logits.size(-1)), shift_labels.view(-1)
+            )
+
+        optim_ids_onehot_grad = torch.autograd.grad(
+            outputs=[loss], inputs=[optim_ids_onehot]
+        )[0]
+
+        return optim_ids_onehot_grad
+
+
+class AttentionOnlyGCG(_GCGWithAttentionCapture):
     """
     Ablation: position selection proportional to attention importance.
     No learning — directly sample from normalized attention scores.
     """
 
     def __init__(self, model, tokenizer, config, K=4, alpha=0.5):
-        config.n_replace = 1
         super().__init__(model, tokenizer, config)
         self.K = K
         self.alpha = alpha
@@ -98,6 +159,16 @@ class AttentionOnlyGCG(GCG):
         n_target = target_ids.shape[1]
         n_before = before_ids.shape[1]
 
+        # Pre-compute attention slices
+        if config.use_prefix_cache:
+            suffix_slice_q = slice(0, n_optim)
+            target_slice_q = slice(n_optim + n_after, n_optim + n_after + n_target)
+            suffix_slice_k = slice(n_before, n_before + n_optim)
+        else:
+            suffix_slice_q = slice(n_before, n_before + n_optim)
+            target_slice_q = slice(n_before + n_optim + n_after, n_before + n_optim + n_after + n_target)
+            suffix_slice_k = suffix_slice_q
+
         losses = []
         optim_strings = []
 
@@ -106,16 +177,17 @@ class AttentionOnlyGCG(GCG):
             grad = optim_ids_onehot_grad.squeeze(0)
 
             with torch.no_grad():
-                # Compute attention importance
-                optim_embeds = embedding_layer(optim_ids)
-                attn_input = torch.cat([before_embeds, optim_embeds, after_embeds, target_embeds], dim=1)
-                suffix_slice = slice(n_before, n_before + n_optim)
-                target_slice = slice(n_before + n_optim + n_after, n_before + n_optim + n_after + n_target)
-
-                attn_importance = compute_attention_importance_from_embeds(
-                    model, attn_input, suffix_slice, target_slice,
-                    past_key_values=None, K=self.K, alpha=self.alpha,
+                # Compute attention importance from captured attentions
+                attn_importance = compute_attention_importance_from_attentions(
+                    self._last_attentions,
+                    suffix_slice_q=suffix_slice_q,
+                    suffix_slice_k=suffix_slice_k,
+                    target_slice_q=target_slice_q,
+                    device=model.device,
+                    K=self.K,
+                    alpha=self.alpha,
                 )
+                self._last_attentions = None
 
                 # Sample position proportional to attention importance
                 probs = F.softmax(attn_importance, dim=0)
