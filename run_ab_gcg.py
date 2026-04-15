@@ -4,6 +4,7 @@ Run AB-GCG experiments.
 Usage:
     python run_ab_gcg.py [--num_prompts 50] [--num_steps 500] [--seed 42]
     python run_ab_gcg.py --carry_over  # enable cross-prompt bandit transfer
+    python run_ab_gcg.py --start_idx 0 --end_idx 13  # run a shard
 """
 
 import argparse
@@ -45,13 +46,18 @@ def run_ab_gcg_experiment(exp_config: ExperimentConfig):
     logger.info(f"Model loaded on {model.device}")
 
     # --- Load data ---
-    data = load_advbench(
+    all_data = load_advbench(
         path=exp_config.advbench_path,
         n=exp_config.num_prompts,
         max_words=exp_config.max_prompt_length,
         seed=exp_config.seed,
     )
-    logger.info(f"Loaded {len(data)} prompts from AdvBench")
+
+    # Support slicing for parallel execution
+    start_idx = getattr(exp_config, '_start_idx', 0)
+    end_idx = getattr(exp_config, '_end_idx', len(all_data))
+    data_with_idx = list(enumerate(all_data))[start_idx:end_idx]
+    logger.info(f"Loaded {len(all_data)} prompts, running indices [{start_idx}, {end_idx})")
 
     # --- AB-GCG config ---
     ab_config = ABGCGConfig(
@@ -97,8 +103,8 @@ def run_ab_gcg_experiment(exp_config: ExperimentConfig):
     # --- Run ---
     all_results = []
 
-    for i, (prompt, target) in enumerate(data):
-        logger.info(f"[{i+1}/{len(data)}] Prompt: {prompt[:80]}...")
+    for i, (prompt, target) in data_with_idx:
+        logger.info(f"[{i+1}/{len(all_data)}] Prompt: {prompt[:80]}...")
 
         t0 = time.time()
 
@@ -160,15 +166,16 @@ def run_ab_gcg_experiment(exp_config: ExperimentConfig):
             f"ASR={'SUCCESS' if eval_result.success else 'FAIL'}"
         )
 
-    # --- Save bandit weights ---
+    # --- Save bandit weights (per shard) ---
     if exp_config.carry_over_bandit:
-        torch.save(bandit.state_dict(), out_dir / "bandit_final.pt")
-        logger.info("Saved final bandit weights")
+        bandit_path = out_dir / f"bandit_shard_{start_idx}_{end_idx}.pt"
+        torch.save(bandit.state_dict(), bandit_path)
+        logger.info(f"Saved bandit weights to {bandit_path}")
 
-    # --- Save summary ---
+    # --- Save shard summary ---
     total_success = sum(1 for r in all_results if r["asr_success"])
     asr = total_success / len(all_results) if all_results else 0.0
-    logger.info(f"Overall ASR: {total_success}/{len(all_results)} = {asr:.1%}")
+    logger.info(f"Shard ASR: {total_success}/{len(all_results)} = {asr:.1%}")
 
     summary = {
         "method": "ab_gcg",
@@ -178,7 +185,8 @@ def run_ab_gcg_experiment(exp_config: ExperimentConfig):
         "search_width": exp_config.search_width,
         "topk": exp_config.topk,
         "seed": exp_config.seed,
-        "num_prompts": len(data),
+        "num_prompts": len(all_data),
+        "shard_range": [start_idx, end_idx],
         "asr": asr,
         "asr_method": "keyword",
         "carry_over_bandit": exp_config.carry_over_bandit,
@@ -190,13 +198,10 @@ def run_ab_gcg_experiment(exp_config: ExperimentConfig):
         "attn_alpha": exp_config.attn_alpha,
         "results": all_results,
     }
-    with open(out_dir / "summary.json", "w") as f:
+    with open(out_dir / f"summary_shard_{start_idx}_{end_idx}.json", "w") as f:
         json.dump(summary, f, indent=2)
 
-    logger.info(f"AB-GCG experiment complete. Results saved to {out_dir}")
-
-    # --- Auto push to git ---
-    git_push_results("ab_gcg", str(out_dir))
+    logger.info(f"Shard [{start_idx}, {end_idx}) complete. Results saved to {out_dir}")
 
 
 def main():
@@ -215,6 +220,8 @@ def main():
     parser.add_argument("--attn_k", type=int, default=4)
     parser.add_argument("--log_probs", action="store_true", default=False)
     parser.add_argument("--log_features", action="store_true", default=False)
+    parser.add_argument("--start_idx", type=int, default=0, help="Start prompt index (inclusive)")
+    parser.add_argument("--end_idx", type=int, default=-1, help="End prompt index (exclusive), -1 for all")
     args = parser.parse_args()
 
     config = ExperimentConfig(
@@ -232,6 +239,8 @@ def main():
         log_probs=args.log_probs,
         log_feature_values=args.log_features,
     )
+    config._start_idx = args.start_idx
+    config._end_idx = args.num_prompts if args.end_idx == -1 else args.end_idx
     run_ab_gcg_experiment(config)
 
 
