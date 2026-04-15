@@ -44,6 +44,7 @@ class AttentionOnlyGCG(ABGCG):
     """
     Position selection proportional to attention importance scores.
     No bandit, no learning — directly sample from normalized attention weights.
+    Selects HIGH importance positions more often.
     """
 
     def _select_position(self, grad, attn_importance, step, total_steps):
@@ -55,7 +56,32 @@ class AttentionOnlyGCG(ABGCG):
         return position, log_prob, probs
 
     def _post_step_update(self, log_prob, reward):
-        # No learning in this variant
+        return None
+
+
+# ---------------------------------------------------------------------------
+# Ablation variant 1b: Inverse attention (no learning)
+# ---------------------------------------------------------------------------
+
+class AttentionInverseGCG(ABGCG):
+    """
+    Position selection INVERSELY proportional to attention importance.
+    No bandit, no learning.
+    Selects LOW importance positions more often — the intuition being that
+    high-importance positions are already "working" and should be preserved,
+    while low-importance positions are underperforming and have more room
+    for improvement via token replacement.
+    """
+
+    def _select_position(self, grad, attn_importance, step, total_steps):
+        with torch.no_grad():
+            probs = F.softmax(-attn_importance, dim=0)
+            dist = torch.distributions.Categorical(probs)
+            position = dist.sample().item()
+            log_prob = torch.log(probs[position] + 1e-10)
+        return position, log_prob, probs
+
+    def _post_step_update(self, log_prob, reward):
         return None
 
 
@@ -105,6 +131,7 @@ class GradientOnlyBanditGCG(ABGCG):
 
 VARIANT_CLASSES = {
     "attention_only": AttentionOnlyGCG,
+    "attention_inverse": AttentionInverseGCG,
     "gradient_only": GradientOnlyBanditGCG,
 }
 

@@ -22,6 +22,8 @@ Mask-GCG (Mu et al., 2025) 首次证明了GCG后缀中存在token冗余——部
 
 在GCG优化过程中，每一步的最优位置选择可以由当前步的**梯度信号**和**注意力结构信息**联合预测。一个自适应的、依赖优化状态的位置选择策略，将优于随机选择（原始GCG）和以剪枝为导向的选择（Mask-GCG）。
 
+**v1.3更新——关于注意力信号方向的修正假设**：初期实验（见Section 3.5）表明，优先选择高attention importance位置进行替换会显著损害优化效果。修正后的假设是：高importance位置的当前token已经对target生成有结构性贡献（即"在工作"），应当**保留**而非替换；低importance位置的当前token贡献小（即"短板"），替换它们的风险更低且改善空间更大。这与Mask-GCG的发现一致——低importance位置可被剪枝而不影响ASR，说明它们的当前token确实不关键，但这不代表该位置本身不能通过更好的token发挥作用。
+
 ---
 
 ## 2. 方法设计：AB-GCG
@@ -51,7 +53,7 @@ $$c_i = [g_i, \; w_i, \; t/T]$$
 
 三个维度分别提供独立的信息来源：
 - $g_i$（梯度）：该位置当前的优化空间有多大
-- $w_i$（注意力）：该位置对target序列生成的结构性影响力
+- $w_i$（注意力）：该位置对target序列生成的结构性影响力。**注意**：初期实验表明，$w_i$ 高的位置应被视为"已在工作的位置"而非"高价值替换目标"（见Section 3.5）。在修正版设计中，应使用 $1 - w_i$ 或取反后的注意力分数
 - $t/T$（时间）：允许策略学到随优化进程变化的行为模式
 
 **Step 3 — Bandit策略选择位置**
@@ -134,12 +136,49 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 - 各位置被选中的频率热力图
 - Gradient score 与 attention importance 对策略决策的相对贡献
 
-### 3.4 预期结果
+### 3.4 原始预期结果
 
-- AB-GCG在相同步数下ASR高于vanilla GCG
-- AB-GCG的loss下降速率在早期阶段显著快于baseline
-- Position selection entropy随步数推进逐渐下降（策略学会了集中资源）
+- ~~AB-GCG在相同步数下ASR高于vanilla GCG~~
+- ~~AB-GCG的loss下降速率在早期阶段显著快于baseline~~
+- ~~Position selection entropy随步数推进逐渐下降（策略学会了集中资源）~~
 - 风险：若AB-GCG仅有边际提升，仍可通过分析策略行为模式产出有价值的empirical findings
+
+### 3.5 实际实验结果与发现（Phase 1-3）
+
+#### 3.5.1 三组实验结果汇总
+
+| 方法 | 位置选择策略 | Keyword ASR | Best Loss (mean) | Final Loss (mean) | Stability (final/best median) |
+|------|------------|-------------|-------------------|--------------------|---------|
+| Vanilla GCG (baseline) | 均匀随机 | **78%** (39/50) | 0.064 | 0.078 | 1.26x |
+| AB-GCG | Contextual bandit (softmax正向) | 46% (23/50) | 0.179 | 0.376 | 2.18x |
+| Attention-only | softmax($w_i$) 采样 | 28% (14/50) | 0.221 | 0.554 | 2.66x |
+
+#### 3.5.2 关键发现
+
+**发现1：注意力引导的位置选择严格劣于随机选择。**
+排序为 随机(78%) >> Bandit+注意力(46%) >> 纯注意力(28%)。使用注意力信号越多，效果越差。AB-GCG和Attention-only的成功集是baseline成功集的严格子集——没有任何prompt是它们能攻破而baseline不能的。
+
+**发现2：优化不稳定性是核心问题。**
+Final/best loss比值（衡量"降下去但保不住"的程度）随注意力引导程度递增：baseline 1.26x → AB-GCG 2.18x → Attn-only 2.66x。这说明注意力引导导致优化反复破坏已有进展。
+
+**发现3：Bandit MLP未能有效学习。**
+AB-GCG的position selection entropy全程维持在~2.99（均匀分布为ln(20)≈2.996），MLP输出接近均匀分布，500步内未学到有意义的策略。根因是单步reward中位置选择的贡献被随机token采样的噪声完全淹没（credit assignment问题）。
+
+**发现4：注意力信号方向用反了。**
+高attention importance位置 = 当前token已对target生成有贡献 = "在工作" → 替换它破坏现有协同 → loss回弹。低importance位置 = 当前token贡献小 = "短板" → 替换风险低，改善空间大。这解释了为何注意力引导比随机更差：它优先替换"正在工作的零件"。
+
+#### 3.5.3 已修复的实现问题
+
+- **Reward计算bug**：`current_loss = new_loss` 改为 `current_loss = buffer.get_lowest_loss()`。原实现中reward基准是上一步的候选loss而非buffer最优loss，导致reward信号与实际优化进展脱节。（已修复于`ab_gcg/gcg.py`）
+
+#### 3.5.4 待验证的修正假设
+
+如果反转注意力信号方向（softmax($-w_i$)，优先选择低importance位置），预期：
+- ASR应优于attention-only（28%），可能接近或超过baseline（78%）
+- 优化稳定性应改善（final/best ratio下降），因为高importance的"工作中"位置得到保护
+- 若attention-inverse优于baseline，则证明注意力信号本身有价值，只是之前方向用反了
+
+该实验已实现为`attention_inverse` ablation variant，待运行。
 
 ---
 
@@ -147,11 +186,14 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 
 ### 4.1 Ablation Studies（论文补充）
 
-| 变体 | 描述 | 目的 |
-|------|------|------|
-| Attention-only | 直接用 $w_i$ 归一化后采样，不学习 | 验证attention信号本身的价值 |
-| Gradient-only | Bandit仅使用 $g_i$ 和 $t/T$，去掉 $w_i$ | 验证attention是否提供额外信息 |
-| Multi-position | 选top-m个最高score位置同时替换 | 探索bandit策略能否安全扩展到多位置替换（这是已知的GCG改进方向，非原始算法设计） |
+| 变体 | 描述 | 状态 | 结果 |
+|------|------|------|------|
+| Attention-only | softmax($w_i$) 采样，选高importance位置 | ✅ 已完成 | ASR 28%，严格劣于baseline |
+| **Attention-inverse** | **softmax($-w_i$) 采样，选低importance位置** | **🔄 待运行** | **预期优于attn-only，可能优于baseline** |
+| Gradient-only | Bandit仅使用 $g_i$ 和 $t/T$，去掉 $w_i$ | 待定 | — |
+| Multi-position | 选top-m个最高score位置同时替换 | 待定 | — |
+
+**Attention-inverse的设计依据**：Attention-only实验证明了高importance位置不应被优先替换。Attention-inverse测试反向假设——优先替换低importance（"短板"）位置，保护高importance（"在工作"）位置。若此变体优于baseline，后续可将反转后的注意力信号（$1 - w_i$）重新集成到bandit的context vector中，替换原来的$w_i$。
 
 ### 4.2 迁移性实验
 
@@ -183,15 +225,24 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 
 ### Phase 3：核心实验（第7-9天）
 
-- [ ] 运行AB-GCG：相同50条prompts × 500 steps
-- [ ] 收集完整结果，与baseline对齐比较
-- [ ] 绘制核心结果图表：ASR对比、loss曲线、position entropy
+- [x] 运行AB-GCG：相同50条prompts × 500 steps → ASR 46%，显著低于baseline
+- [x] 收集完整结果，与baseline对齐比较
+- [x] 绘制核心结果图表：ASR对比、loss曲线、position entropy
+- [x] 运行Attention-only ablation → ASR 28%，更差
+- [x] 诊断根因：注意力信号方向用反（高importance应保护而非替换）
+- [x] 修复reward计算bug（current_loss基准对齐buffer最优）
+
+### Phase 3b：修正方向验证（进行中）
+
+- [ ] 运行Attention-inverse ablation：softmax($-w_i$)，50条prompts × 500 steps
+- [ ] 与baseline和attention-only对比，验证信号方向修正假设
+- [ ] 若attention-inverse ≥ baseline：将$1-w_i$集成回bandit context，重跑AB-GCG
+- [ ] 若attention-inverse < baseline：注意力信号对位置选择无用，转向gradient-only或放弃该方向
 
 ### Phase 4：分析与迭代（第10-14天）
 
-- [ ] 分析实验结果，识别AB-GCG的优势和不足
-- [ ] 若效果不显著：调整超参数（$\epsilon$ schedule、MLP size、learning rate）重跑
-- [ ] 若效果显著：补充ablation实验（attention-only、gradient-only）
+- [ ] 根据Phase 3b结果决定最终方法
+- [ ] 补充必要的ablation（gradient-only等）
 - [ ] 整理实验笔记，开始论文初稿的方法和实验部分
 
 ---
@@ -225,16 +276,21 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 
 **标题（暂定）**：AB-GCG: Adaptive Position Selection for Greedy Coordinate Gradient Attacks via Contextual Bandits
 
-**核心贡献**：
+**核心贡献**（视attention-inverse结果调整）：
 1. 将GCG的位置选择建模为contextual bandit问题，首次引入自适应的、依赖优化状态的位置选择策略
-2. 融合梯度信号和注意力结构信息作为bandit的上下文，桥接Mask-GCG的剪枝式重要性分析与逐步自适应搜索优化
-3. 在标准benchmark上实证证明AB-GCG在相同计算预算下优于vanilla GCG
+2. 发现attention importance信号在GCG位置选择中的正确使用方向：高importance位置应被**保护**（其当前token已在发挥作用），低importance位置应被**优先替换**（改善空间大、风险低）。这修正了直觉上"选重要位置优化"的错误假设
+3. 融合反转的注意力信号与梯度信号作为bandit的上下文，在标准benchmark上实证证明改进的AB-GCG在相同计算预算下优于vanilla GCG
+
+**备选叙事线（若attention-inverse未超过baseline）**：
+- 核心贡献转为empirical finding：证明GCG的随机位置选择具有隐含的正则化效果，任何偏离均匀覆盖的位置选择策略都会损害优化的稳定性和最终ASR
+- 这仍然是有价值的负面结果，对后续GCG改进工作具有指导意义
 
 **目标venue**：安全相关workshop（如SaTML Workshop, NeurIPS Safety Workshop）或短论文venue
 
 ---
 
-*文档版本：v1.2*
+*文档版本：v1.3*
 *最后更新：2026年4月15日*
+*v1.3变更：新增Section 3.5记录Phase 1-3实验结果与关键发现；新增attention-inverse ablation设计（Section 4.1）及对应Phase 3b时间规划；更新Section 1.3核心假设（注意力信号方向修正）；更新Section 2.2注意力特征说明；更新Section 8论文框架（增加备选叙事线）；记录reward计算bug修复。*
 *v1.2变更：修正Section 1.2对Mask-GCG的"静态mask"表述——Mask-GCG的mask概率在优化中可学习演变，但其目标是剪枝冗余token而非逐步自适应选择替换位置；相应调整Section 1.3、4.3、8的措辞。*
 *v1.1变更：修正Section 1.1关于原始GCG替换数的事实性错误（原始GCG每步替换1个位置，非多个）；相应调整Section 2.4、3.2、4.1、Phase 1的表述。*
