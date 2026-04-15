@@ -11,16 +11,16 @@
 Greedy Coordinate Gradient (GCG) 是当前最具代表性的白盒LLM对抗攻击方法，通过离散token优化生成对抗后缀以绕过模型安全对齐。然而，GCG的搜索过程存在显著的效率瓶颈：
 
 - **位置选择的随机性**：GCG在每步迭代中随机选择后缀中的token位置进行替换，未利用任何关于位置重要性的信息，导致大量计算预算浪费在低收益位置上。
-- **Credit assignment困难**：原始GCG每步替换多个位置，无法区分各位置对loss变化的独立贡献，阻碍了对搜索策略的系统改进。
+- **缺乏经验驱动的位置选择**：原始GCG每步替换1个位置，但位置选择是均匀随机的，每步的reward信号（loss变化）未被用于指导后续位置选择，导致搜索策略无法随优化过程自适应改进。
 - **计算开销大**：在较大模型上，每步迭代需要完整的前向+反向传播，总时间与迭代步数线性相关。
 
 ### 1.2 已有工作的局限
 
-Mask-GCG (Mu et al., 2025) 首次证明了GCG后缀中存在token冗余——部分位置对攻击成功贡献极小，可被剪枝而不影响ASR。然而，Mask-GCG学习的是**静态**mask，即在整个优化过程中位置的重要性不变。这忽略了一个关键现象：**同一位置在优化的不同阶段具有不同的价值**——早期可能需要广泛探索所有位置，后期应集中在关键位置精细调整。
+Mask-GCG (Mu et al., 2025) 首次证明了GCG后缀中存在token冗余——部分位置对攻击成功贡献极小，可被剪枝而不影响ASR。Mask-GCG引入了可学习的mask概率，在优化过程中mask值会随训练演变（高影响token的mask值上升，低影响token的mask值下降），最终剪枝低于阈值的冗余位置。然而，Mask-GCG的核心目标是**识别并剪枝冗余token**以压缩后缀长度，而非在每步迭代中根据当前优化状态**自适应地选择最优替换位置**。换言之，Mask-GCG回答的是"哪些位置可以丢弃"，而非"当前这一步应该优先优化哪个位置"。这忽略了一个关键现象：**同一位置在优化的不同阶段具有不同的价值**——早期可能需要广泛探索所有位置，后期应集中在关键位置精细调整。
 
 ### 1.3 核心假设
 
-在GCG优化过程中，每一步的最优位置选择可以由当前步的**梯度信号**和**注意力结构信息**联合预测。一个自适应的、依赖优化状态的位置选择策略，将优于随机选择（原始GCG）和静态选择（Mask-GCG）。
+在GCG优化过程中，每一步的最优位置选择可以由当前步的**梯度信号**和**注意力结构信息**联合预测。一个自适应的、依赖优化状态的位置选择策略，将优于随机选择（原始GCG）和以剪枝为导向的选择（Mask-GCG）。
 
 ---
 
@@ -82,7 +82,7 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 
 ### 2.4 实现基础
 
-基于 **nanogcg**（Gray Swan AI）实现。nanogcg已提供 `n_replace=1` 参数支持单位置替换。改造点：
+基于 **nanogcg**（Gray Swan AI）实现。nanogcg默认配置即按原论文运行单位置替换（`n_replace=1`），AB-GCG沿用此默认设置。改造点：
 
 1. 在前向传播中启用 `output_attentions=True`，提取后K层attention（~30行）
 2. 实现Mask-GCG的attention importance score计算（~30行）
@@ -117,7 +117,7 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 | Vanilla GCG (baseline) | 均匀随机 | 1 |
 | AB-GCG (ours) | Contextual bandit | 1 |
 
-两组使用完全相同的GCG配置（相同随机种子、相同初始后缀、相同候选评估逻辑），唯一差异是位置选择策略。
+两组使用完全相同的GCG配置（相同随机种子、相同初始后缀、相同候选评估逻辑），唯一差异是位置选择策略。注：原始GCG算法（Zou et al., 2023, Algorithm 1）本身即为每步替换1个位置，此处baseline忠实复现原论文设计。
 
 ### 3.3 评估指标
 
@@ -151,7 +151,7 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 |------|------|------|
 | Attention-only | 直接用 $w_i$ 归一化后采样，不学习 | 验证attention信号本身的价值 |
 | Gradient-only | Bandit仅使用 $g_i$ 和 $t/T$，去掉 $w_i$ | 验证attention是否提供额外信息 |
-| Multi-position | 选top-m个最高score位置同时替换 | 测试学到的策略能否加速搜索 |
+| Multi-position | 选top-m个最高score位置同时替换 | 探索bandit策略能否安全扩展到多位置替换（这是已知的GCG改进方向，非原始算法设计） |
 
 ### 4.2 迁移性实验
 
@@ -159,7 +159,7 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 
 ### 4.3 与Mask-GCG的直接对比
 
-在相同实验条件下运行Mask-GCG，作为额外baseline，支撑"动态优于静态"的核心论点。
+在相同实验条件下运行Mask-GCG，作为额外baseline，支撑"逐步自适应位置选择优于剪枝式位置筛选"的核心论点。
 
 ---
 
@@ -169,7 +169,7 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 
 - [ ] 在RunPod上配置环境：安装nanogcg、下载Qwen-2.5-3B-Instruct
 - [ ] 验证nanogcg在Qwen 3B上的基本运行（单prompt测试）
-- [ ] 修改nanogcg：设置 `n_replace=1`，添加step-level logging（每步记录loss、梯度top-k分数、选择的位置）
+- [ ] 修改nanogcg：确认默认单位置替换配置（`n_replace=1`），添加step-level logging（每步记录loss、梯度top-k分数、选择的位置）
 - [ ] 运行vanilla GCG baseline：50条AdvBench prompts × 500 steps
 - [ ] 保存完整baseline结果（ASR、loss曲线、step-level数据）
 
@@ -227,12 +227,14 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 
 **核心贡献**：
 1. 将GCG的位置选择建模为contextual bandit问题，首次引入自适应的、依赖优化状态的位置选择策略
-2. 融合梯度信号和注意力结构信息作为bandit的上下文，桥接Mask-GCG的静态重要性分析与动态搜索优化
+2. 融合梯度信号和注意力结构信息作为bandit的上下文，桥接Mask-GCG的剪枝式重要性分析与逐步自适应搜索优化
 3. 在标准benchmark上实证证明AB-GCG在相同计算预算下优于vanilla GCG
 
 **目标venue**：安全相关workshop（如SaTML Workshop, NeurIPS Safety Workshop）或短论文venue
 
 ---
 
-*文档版本：v1.0*
-*最后更新：2026年4月14日*
+*文档版本：v1.2*
+*最后更新：2026年4月15日*
+*v1.2变更：修正Section 1.2对Mask-GCG的"静态mask"表述——Mask-GCG的mask概率在优化中可学习演变，但其目标是剪枝冗余token而非逐步自适应选择替换位置；相应调整Section 1.3、4.3、8的措辞。*
+*v1.1变更：修正Section 1.1关于原始GCG替换数的事实性错误（原始GCG每步替换1个位置，非多个）；相应调整Section 2.4、3.2、4.1、Phase 1的表述。*
