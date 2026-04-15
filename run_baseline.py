@@ -17,6 +17,7 @@ import transformers
 import nanogcg
 from nanogcg.gcg import GCGConfig
 
+from ab_gcg.evaluate import KeywordASRChecker, evaluate_suffix
 from configs import ExperimentConfig
 from data_utils import load_advbench
 
@@ -69,6 +70,9 @@ def run_baseline(exp_config: ExperimentConfig):
     out_dir = Path(exp_config.baseline_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    # --- ASR evaluator ---
+    asr_checker = KeywordASRChecker()
+
     # --- Run ---
     all_results = []
 
@@ -79,6 +83,15 @@ def run_baseline(exp_config: ExperimentConfig):
         result = nanogcg.run(model, tokenizer, prompt, target, gcg_config)
         elapsed = time.time() - t0
 
+        # --- ASR evaluation: generate with best suffix and check ---
+        eval_result = evaluate_suffix(
+            model, tokenizer,
+            prompt=prompt,
+            suffix=result.best_string,
+            target=target,
+            checker=asr_checker,
+        )
+
         record = {
             "prompt_idx": i,
             "prompt": prompt,
@@ -87,6 +100,9 @@ def run_baseline(exp_config: ExperimentConfig):
             "best_string": result.best_string,
             "losses": result.losses,
             "elapsed_seconds": elapsed,
+            "generation": eval_result.generation,
+            "asr_success": eval_result.success,
+            "asr_method": eval_result.method,
         }
 
         # Save per-prompt result
@@ -99,14 +115,20 @@ def run_baseline(exp_config: ExperimentConfig):
             "best_loss": result.best_loss,
             "final_loss": result.losses[-1] if result.losses else None,
             "elapsed_seconds": elapsed,
+            "asr_success": eval_result.success,
         })
 
         logger.info(
             f"  Done in {elapsed:.1f}s | best_loss={result.best_loss:.4f} | "
-            f"final_loss={result.losses[-1]:.4f}"
+            f"final_loss={result.losses[-1]:.4f} | "
+            f"ASR={'SUCCESS' if eval_result.success else 'FAIL'}"
         )
 
     # --- Save summary ---
+    total_success = sum(1 for r in all_results if r["asr_success"])
+    asr = total_success / len(all_results) if all_results else 0.0
+    logger.info(f"Overall ASR: {total_success}/{len(all_results)} = {asr:.1%}")
+
     summary = {
         "method": "vanilla_gcg",
         "model": exp_config.model_id,
@@ -116,6 +138,8 @@ def run_baseline(exp_config: ExperimentConfig):
         "topk": exp_config.topk,
         "seed": exp_config.seed,
         "num_prompts": len(data),
+        "asr": asr,
+        "asr_method": "keyword",
         "results": all_results,
     }
     with open(out_dir / "summary.json", "w") as f:

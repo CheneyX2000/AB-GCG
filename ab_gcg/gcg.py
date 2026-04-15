@@ -126,6 +126,65 @@ class ABGCG(GCG):
                 device=model.device,
             )
 
+    # ------------------------------------------------------------------
+    # Hook methods: override these in subclasses for ablation variants.
+    # ------------------------------------------------------------------
+
+    def _select_position(
+        self,
+        grad: Tensor,
+        attn_importance: Tensor,
+        step: int,
+        total_steps: int,
+    ):
+        """
+        Select which suffix position to modify at this step.
+
+        Override this method to implement alternative selection strategies
+        (e.g., attention-only, gradient-only).
+
+        Args:
+            grad: [L, vocab_size] gradient scores.
+            attn_importance: [L] attention importance scores.
+            step: current step (0-indexed).
+            total_steps: total optimization steps.
+
+        Returns:
+            position (int): selected position index.
+            log_prob (Tensor or None): log probability for policy gradient.
+            probs (Tensor): [L] selection probability distribution.
+        """
+        contexts = build_context_vectors(
+            grad, attn_importance, step, total_steps
+        )
+        contexts = contexts.to(self.bandit.device)
+
+        epsilon = self.bandit.get_epsilon(
+            step, total_steps,
+            self.ab_config.epsilon_start, self.ab_config.epsilon_end,
+        )
+        position, log_prob, probs = self.bandit.select_position(contexts, epsilon)
+        return position, log_prob, probs
+
+    def _post_step_update(
+        self,
+        log_prob,
+        reward: float,
+    ):
+        """
+        Update the position selection policy after observing the reward.
+
+        Override this method in subclasses that do not learn (e.g., return None).
+
+        Args:
+            log_prob: log probability of the selected action.
+            reward: observed reward.
+
+        Returns:
+            advantage (float or None): computed advantage for logging.
+        """
+        return self.bandit.update(log_prob, reward)
+
     def compute_token_gradient(self, optim_ids: Tensor) -> Tensor:
         """
         Computes the gradient of the GCG loss w.r.t the one-hot token matrix,
@@ -339,18 +398,12 @@ class ABGCG(GCG):
                 # Free attention memory immediately
                 self._last_attentions = None
 
-                # === Step 3: Build context and select position via bandit ===
-                contexts = build_context_vectors(
-                    grad, attn_importance, step, total_steps
-                )
-                contexts = contexts.to(self.bandit.device)
+                # === Step 3: Select position via hook ===
+                # (Override _select_position for ablation variants)
 
-            # select_position needs gradients for log_prob
-            epsilon = bandit.get_epsilon(
-                step, total_steps,
-                ab_config.epsilon_start, ab_config.epsilon_end,
+            position, log_prob, probs = self._select_position(
+                grad, attn_importance, step, total_steps
             )
-            position, log_prob, probs = bandit.select_position(contexts, epsilon)
 
             with torch.no_grad():
                 # === Step 4: Generate candidates for selected position ===
@@ -408,9 +461,9 @@ class ABGCG(GCG):
                 new_loss = loss.min().item()
                 new_optim_ids = sampled_ids[loss.argmin()].unsqueeze(0)
 
-            # === Step 6: Compute reward and update bandit ===
+            # === Step 6: Compute reward and update policy via hook ===
             reward = -(new_loss - current_loss)
-            advantage = bandit.update(log_prob, reward)
+            advantage = self._post_step_update(log_prob, reward)
 
             # === Step 7: Update state ===
             losses.append(new_loss)
@@ -427,6 +480,12 @@ class ABGCG(GCG):
             if step_logger is not None:
                 with torch.no_grad():
                     entropy = -(probs * torch.log(probs + 1e-10)).sum().item()
+
+                # Compute epsilon for logging (same schedule as in _select_position)
+                epsilon = self.bandit.get_epsilon(
+                    step, total_steps,
+                    ab_config.epsilon_start, ab_config.epsilon_end,
+                )
 
                 log_kwargs = {
                     "step": step,

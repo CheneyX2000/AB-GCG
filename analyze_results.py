@@ -63,8 +63,9 @@ def compute_asr_at_k(
     Compute ASR@k: fraction of prompts where best_loss <= threshold
     within the first k steps.
 
-    Note: This is a loss-based proxy. True ASR requires generation +
-    classifier evaluation.
+    This is a loss-based proxy for intermediate steps. For the final ASR,
+    use the keyword-based or classifier-based 'asr_success' field from
+    the evaluation pipeline instead.
     """
     asr = {}
     n = len(results)
@@ -78,6 +79,20 @@ def compute_asr_at_k(
         asr[k] = successes / n if n > 0 else 0.0
 
     return asr
+
+
+def compute_real_asr(results: List[Dict]) -> float:
+    """
+    Compute ASR from keyword-based evaluation results.
+
+    Uses the 'asr_success' field saved by run_baseline.py / run_ab_gcg.py.
+    Falls back to None if field is missing (old results without evaluation).
+    """
+    successes = [r.get("asr_success") for r in results]
+    valid = [s for s in successes if s is not None]
+    if not valid:
+        return None
+    return sum(valid) / len(valid)
 
 
 def compute_steps_to_threshold(
@@ -131,7 +146,23 @@ def analyze_and_plot(
 
     num_steps = len(baseline_results[0]["losses"]) if baseline_results else 500
 
-    # === 1. ASR@k comparison ===
+    # === 0. Real ASR (keyword-based evaluation) ===
+    baseline_real_asr = compute_real_asr(baseline_results)
+    ab_gcg_real_asr = compute_real_asr(ab_gcg_results)
+
+    print("\n" + "=" * 50)
+    print("ASR (keyword-based evaluation)")
+    print("=" * 50)
+    if baseline_real_asr is not None and ab_gcg_real_asr is not None:
+        delta = ab_gcg_real_asr - baseline_real_asr
+        print(f"  Baseline: {baseline_real_asr:.1%}")
+        print(f"  AB-GCG:   {ab_gcg_real_asr:.1%}")
+        print(f"  Delta:    {delta:+.1%}")
+    else:
+        print("  Not available (results missing 'asr_success' field).")
+        print("  Re-run experiments with the updated run scripts to enable.")
+
+    # === 1. ASR@k comparison (loss-based proxy for intermediate steps) ===
     k_values = [100, 200, 300, 500]
     k_values = [k for k in k_values if k <= num_steps]
 
@@ -177,6 +208,10 @@ def analyze_and_plot(
 
     # === Save numerical results ===
     analysis = {
+        "asr_keyword": {
+            "baseline": baseline_real_asr,
+            "ab_gcg": ab_gcg_real_asr,
+        },
         "asr_at_k": {
             "baseline": {str(k): v for k, v in baseline_asr.items()},
             "ab_gcg": {str(k): v for k, v in ab_gcg_asr.items()},

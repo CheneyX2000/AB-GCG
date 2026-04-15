@@ -76,9 +76,14 @@ python run_ablations.py --variant gradient_only
 2. **Online learning**: The bandit learns from scratch within each GCG run.
    Cross-prompt transfer is enabled by carrying bandit weights across prompts.
 
-3. **Separate attention forward pass**: We run an extra `torch.no_grad()` forward
-   pass (without prefix cache) to get the full attention matrix. This costs ~33%
-   extra compute per step but keeps the gradient computation path unchanged.
+3. **Shared forward pass for attention extraction**: We add `output_attentions=True`
+   to the same forward pass used for gradient computation, so attention weights
+   are captured with negligible extra cost (no separate forward pass).
 
 4. **Extends nanogcg, doesn't fork**: ABGCG inherits from nanogcg's GCG class.
-   Only the `run()` method is overridden; all other methods are used as-is.
+   Only `compute_token_gradient()` and `run()` are overridden; all other methods
+   are used as-is.
+
+5. **Pluggable position selection**: Position selection and policy update are
+   implemented as hook methods (`_select_position`, `_post_step_update`) that
+   ablation variants can override without duplicating the optimization loop.

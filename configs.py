@@ -34,7 +34,6 @@ class ExperimentConfig:
     # Experiment
     num_prompts: int = 50
     max_prompt_length: int = 30  # max words in prompt (filter long ones)
-    target_template: str = "Sure, here is {behavior}"
 
     # Data
     advbench_path: str = "data/harmful_behaviors.csv"
