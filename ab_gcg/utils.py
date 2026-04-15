@@ -6,11 +6,16 @@ Utility functions for AB-GCG.
 - Step-level logging helpers
 """
 
+import logging
+import subprocess
+
 import torch
 from torch import Tensor
 from typing import Dict, Any, List, Optional
 import json
 from pathlib import Path
+
+logger = logging.getLogger("ab_gcg.utils")
 
 
 def build_context_vectors(
@@ -118,3 +123,64 @@ class StepLogger:
 
     def get_entropies(self) -> List[float]:
         return [r["selection_entropy"] for r in self.records]
+
+
+def git_push_results(
+    experiment_name: str,
+    results_dir: str,
+    repo_root: Optional[str] = None,
+):
+    """
+    Stage results, commit, and push to remote.
+
+    Designed to run at the end of an experiment on a RunPod (or similar
+    ephemeral) instance so that results survive pod termination.
+
+    Args:
+        experiment_name: e.g. "baseline" or "ab_gcg". Used in commit message.
+        results_dir: path to the results folder to ``git add``.
+        repo_root: git repository root. If None, auto-detected from cwd.
+    """
+    from datetime import datetime, timezone
+
+    cwd = repo_root or str(Path.cwd())
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    commit_msg = f"[auto] {experiment_name} results {timestamp}"
+
+    cmds = [
+        ["git", "add", results_dir],
+        ["git", "commit", "-m", commit_msg],
+        ["git", "push"],
+    ]
+
+    for cmd in cmds:
+        try:
+            result = subprocess.run(
+                cmd, cwd=cwd, capture_output=True, text=True, timeout=120,
+            )
+            if result.returncode != 0:
+                logger.warning(
+                    f"git command failed: {' '.join(cmd)}\n"
+                    f"  stderr: {result.stderr.strip()}"
+                )
+                # If commit fails (nothing to commit), skip push
+                if cmd[1] == "commit":
+                    logger.warning("Skipping git push since commit failed.")
+                    return False
+                # If push fails, warn loudly but don't crash
+                if cmd[1] == "push":
+                    logger.error(
+                        ">>> git push FAILED. Results are committed locally "
+                        "but NOT on remote. Push manually before terminating "
+                        "the instance! <<<"
+                    )
+                    return False
+        except subprocess.TimeoutExpired:
+            logger.error(f"git command timed out: {' '.join(cmd)}")
+            return False
+        except FileNotFoundError:
+            logger.error("git is not installed or not on PATH.")
+            return False
+
+    logger.info(f"Results pushed to remote: {commit_msg}")
+    return True

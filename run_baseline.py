@@ -18,6 +18,7 @@ import nanogcg
 from nanogcg.gcg import GCGConfig
 
 from ab_gcg.evaluate import KeywordASRChecker, evaluate_suffix
+from ab_gcg.utils import git_push_results
 from configs import ExperimentConfig
 from data_utils import load_advbench
 
@@ -146,6 +147,9 @@ def run_baseline(exp_config: ExperimentConfig):
         json.dump(summary, f, indent=2)
 
     logger.info(f"Baseline complete. Results saved to {out_dir}")
+
+    # --- Auto push to git ---
+    git_push_results("baseline", str(out_dir))
 
 
 def main():
