@@ -63,29 +63,11 @@ RUN pip install --no-cache-dir \
     pandas \
     seaborn
 
-# ---- Project code ----
-WORKDIR /workspace/AB-GCG
-
-# Copy project files
-COPY ab_gcg/ ./ab_gcg/
-COPY data/ ./data/
-COPY configs.py .
-COPY data_utils.py .
-COPY run_baseline.py .
-COPY run_ab_gcg.py .
-COPY run_ablations.py .
-COPY run_single_test.py .
-COPY analyze_results.py .
-COPY research_plan.md .
-
-# Create results directory structure
-RUN mkdir -p results/baseline results/ab_gcg results/analysis
-
-# ---- Download AdvBench data ----
-RUN mkdir -p data && \
-    wget -q -O data/harmful_behaviors.csv \
-    "https://raw.githubusercontent.com/llm-attacks/llm-attacks/main/data/advbench/harmful_behaviors.csv" \
-    || echo "WARNING: AdvBench download failed, please provide data/harmful_behaviors.csv manually"
+# ---- Project code is NOT baked in ----
+# Code is cloned via git at runtime:
+#   cd /workspace && git clone <repo_url> AB-GCG
+# This keeps the image stable (only rebuild when dependencies change).
+WORKDIR /workspace
 
 # ---- Pre-download model (optional, uncomment to bake into image) ----
 # This adds ~6GB to the image but eliminates download time at runtime.
