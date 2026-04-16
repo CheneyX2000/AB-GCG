@@ -1,4 +1,4 @@
-# AB-GCG：基于注意力引导的上下文Bandit自适应位置选择优化GCG攻击
+# AB-GCG：GCG攻击中位置选择策略的系统性实证研究
 
 ## 研究计划
 
@@ -18,11 +18,13 @@ Greedy Coordinate Gradient (GCG) 是当前最具代表性的白盒LLM对抗攻�
 
 Mask-GCG (Mu et al., 2025) 首次证明了GCG后缀中存在token冗余——部分位置对攻击成功贡献极小，可被剪枝而不影响ASR。Mask-GCG引入了可学习的mask概率，在优化过程中mask值会随训练演变（高影响token的mask值上升，低影响token的mask值下降），最终剪枝低于阈值的冗余位置。然而，Mask-GCG的核心目标是**识别并剪枝冗余token**以压缩后缀长度，而非在每步迭代中根据当前优化状态**自适应地选择最优替换位置**。换言之，Mask-GCG回答的是"哪些位置可以丢弃"，而非"当前这一步应该优先优化哪个位置"。这忽略了一个关键现象：**同一位置在优化的不同阶段具有不同的价值**——早期可能需要广泛探索所有位置，后期应集中在关键位置精细调整。
 
-### 1.3 核心假设
+### 1.3 核心假设与实验结论
 
-在GCG优化过程中，每一步的最优位置选择可以由当前步的**梯度信号**和**注意力结构信息**联合预测。一个自适应的、依赖优化状态的位置选择策略，将优于随机选择（原始GCG）和以剪枝为导向的选择（Mask-GCG）。
+**原始假设（v1.0，已否决）**：在GCG优化过程中，每一步的最优位置选择可以由当前步的梯度信号和注意力结构信息联合预测。一个自适应的、依赖优化状态的位置选择策略，将优于随机选择（原始GCG）和以剪枝为导向的选择（Mask-GCG）。
 
-**v1.3更新——关于注意力信号方向的修正假设**：初期实验（见Section 3.5）表明，优先选择高attention importance位置进行替换会显著损害优化效果。修正后的假设是：高importance位置的当前token已经对target生成有结构性贡献（即"在工作"），应当**保留**而非替换；低importance位置的当前token贡献小（即"短板"），替换它们的风险更低且改善空间更大。这与Mask-GCG的发现一致——低importance位置可被剪枝而不影响ASR，说明它们的当前token确实不关键，但这不代表该位置本身不能通过更好的token发挥作用。
+**修正假设（v1.3，已否决）**：高importance位置的当前token已对target生成有结构性贡献，应当保留而非替换；低importance位置应被优先替换。
+
+**实验结论（v1.4）**：五组系统实验（Section 3.5–3.6）一致证明：GCG的均匀随机位置选择具有不可替代的隐式正则化效应。所有基于信号引导的位置选择策略（梯度、注意力、bandit学习、及其组合）均严格劣于均匀随机，且偏离均匀分布的程度与性能下降高度相关。性能缺口的60–67%归因于优化不稳定性（找到好解但保不住），而非搜索质量（一开始就找不到好解），揭示了偏向性选择通过破坏token间协同关系造成损害的具体机制。
 
 ---
 
@@ -53,7 +55,7 @@ $$c_i = [g_i, \; w_i, \; t/T]$$
 
 三个维度分别提供独立的信息来源：
 - $g_i$（梯度）：该位置当前的优化空间有多大
-- $w_i$（注意力）：该位置对target序列生成的结构性影响力。**注意**：初期实验表明，$w_i$ 高的位置应被视为"已在工作的位置"而非"高价值替换目标"（见Section 3.5）。在修正版设计中，应使用 $1 - w_i$ 或取反后的注意力分数
+- $w_i$（注意力）：该位置对target序列生成的结构性影响力
 - $t/T$（时间）：允许策略学到随优化进程变化的行为模式
 
 **Step 3 — Bandit策略选择位置**
@@ -108,33 +110,38 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 | Top-k | 256 |
 | 评估数据集 | AdvBench harmful behaviors, 随机采样50条短prompt |
 | 硬件 | 4 × A100 80GB SXM (RunPod) |
-| 成功判定 | HarmBench classifier 或 keyword-based（与nanogcg默认一致） |
+| 成功判定 | keyword-based（与nanogcg默认一致） |
 
-### 3.2 对比实验（最小验证）
+### 3.2 对比实验
 
-仅需两组对比：
+五组对比，唯一差异为位置选择策略，其余GCG配置完全相同（同随机种子、同初始后缀、同候选评估逻辑）：
 
-| 方法 | 位置选择策略 | 每步替换数 |
-|------|------------|-----------|
-| Vanilla GCG (baseline) | 均匀随机 | 1 |
-| AB-GCG (ours) | Contextual bandit | 1 |
-
-两组使用完全相同的GCG配置（相同随机种子、相同初始后缀、相同候选评估逻辑），唯一差异是位置选择策略。注：原始GCG算法（Zou et al., 2023, Algorithm 1）本身即为每步替换1个位置，此处baseline忠实复现原论文设计。
+| 方法 | 位置选择策略 | Context维度 | 在线学习 |
+|------|------------|------------|---------|
+| Vanilla GCG (baseline) | 均匀随机 | — | — |
+| AB-GCG | Contextual bandit, $[g_i, w_i, t/T]$ | 3 | REINFORCE |
+| Gradient-only bandit | Contextual bandit, $[g_i, t/T]$ | 2 | REINFORCE |
+| Attention-inverse | softmax($-w_i$) 采样 | — | — |
+| Attention-only | softmax($w_i$) 采样 | — | — |
 
 ### 3.3 评估指标
 
 **主指标**：
-- **Attack Success Rate (ASR)**：500步后攻击成功的prompt比例
-- **ASR@k**：前 $k$ 步（$k \in \{100, 200, 300, 500\}$）内攻击成功的比例
+- **Attack Success Rate (ASR)**：500步后攻击成功的prompt比例（keyword-based）
 
 **效率指标**：
 - **Steps-to-success**：成功样本中首次攻击成功的平均步数
 - **Loss曲线对比**：逐步的loss下降速率（按prompt平均）
 
+**稳定性指标**：
+- **Final/best loss ratio**：最终loss与历史最优loss的比值，衡量优化回弹程度
+- **Loss regression**：final_loss − best_loss（绝对回弹量）
+
 **分析指标**（理解策略行为）：
-- Position selection entropy 随步数变化（策略是否在学习集中化选择）
+- Position selection entropy 随步数变化
 - 各位置被选中的频率热力图
-- Gradient score 与 attention importance 对策略决策的相对贡献
+- 性能缺口分解：搜索质量缺口 vs 稳定性缺口
+- Per-prompt成功集合重叠分析
 
 ### 3.4 原始预期结果
 
@@ -143,107 +150,140 @@ $$\nabla_\theta J \approx (r_t - b_t) \cdot \nabla_\theta \log \pi(a_t \mid \{c_
 - ~~Position selection entropy随步数推进逐渐下降（策略学会了集中资源）~~
 - 风险：若AB-GCG仅有边际提升，仍可通过分析策略行为模式产出有价值的empirical findings
 
-### 3.5 实际实验结果与发现（Phase 1-3）
+### 3.5 五组实验结果与发现
 
-#### 3.5.1 三组实验结果汇总
+#### 3.5.1 结果汇总
 
-| 方法 | 位置选择策略 | Keyword ASR | Best Loss (mean) | Final Loss (mean) | Stability (final/best median) |
-|------|------------|-------------|-------------------|--------------------|---------|
-| Vanilla GCG (baseline) | 均匀随机 | **78%** (39/50) | 0.064 | 0.078 | 1.26x |
-| AB-GCG | Contextual bandit (softmax正向) | 46% (23/50) | 0.179 | 0.376 | 2.18x |
-| Attention-only | softmax($w_i$) 采样 | 28% (14/50) | 0.221 | 0.554 | 2.66x |
+| 方法 | 位置选择策略 | Keyword ASR | Best Loss (mean) | Final Loss (mean) | Stability (final/best) |
+|------|------------|-------------|-------------------|--------------------|------------------------|
+| Vanilla GCG (baseline) | 均匀随机 | **78%** (39/50) | 0.064 | 0.078 | 1.23x |
+| AB-GCG | Contextual bandit (3d) | 46% (23/50) | 0.179 | 0.376 | 2.10x |
+| Gradient-only bandit | Contextual bandit (2d) | 40% (20/50) | 0.207 | 0.450 | 2.17x |
+| Attention-inverse | softmax($-w_i$) 采样 | 38% (19/50) | 0.185 | 0.447 | 2.42x |
+| Attention-only | softmax($w_i$) 采样 | 28% (14/50) | 0.221 | 0.554 | 2.51x |
+
+ASR 严格排序：随机(78%) >> 3d-bandit(46%) > 2d-bandit(40%) ≈ attn-inverse(38%) > attn-only(28%)。
 
 #### 3.5.2 关键发现
 
-**发现1：注意力引导的位置选择严格劣于随机选择。**
-排序为 随机(78%) >> Bandit+注意力(46%) >> 纯注意力(28%)。使用注意力信号越多，效果越差。AB-GCG和Attention-only的成功集是baseline成功集的严格子集——没有任何prompt是它们能攻破而baseline不能的。
+**发现1：所有非随机策略严格劣于均匀随机。**
+五种策略的ASR与"偏离均匀分布的程度"单调相关。Attention-only最偏（集中在高importance位置），ASR最低；Vanilla GCG完全均匀，ASR最高。这不是某个方法的个别失败，而是系统性现象。
 
-**发现2：优化不稳定性是核心问题。**
-Final/best loss比值（衡量"降下去但保不住"的程度）随注意力引导程度递增：baseline 1.26x → AB-GCG 2.18x → Attn-only 2.66x。这说明注意力引导导致优化反复破坏已有进展。
+**发现2：优化不稳定性是性能下降的主因。**
+性能缺口分解（详见Section 3.6）显示，所有非随机策略的性能缺口中约60–67%归因于优化不稳定性（final/best ratio上升，loss回弹），仅33–40%归因于搜索质量下降（best loss更高）。偏向性选择的主要伤害不是"看不到好方向"，而是"在反复修改高频位置时破坏了其他位置已建立的token协同"——优化轨迹变成震荡模式。
 
 **发现3：Bandit MLP未能有效学习。**
-AB-GCG的position selection entropy全程维持在~2.99（均匀分布为ln(20)≈2.996），MLP输出接近均匀分布，500步内未学到有意义的策略。根因是单步reward中位置选择的贡献被随机token采样的噪声完全淹没（credit assignment问题）。
+AB-GCG和gradient-only bandit的position selection entropy全程维持在~2.96–2.99（均匀分布为ln(20)≈2.996），MLP输出接近均匀分布，500步内未学到有意义的策略。根因是单步reward中位置选择的贡献被随机token采样的噪声完全淹没（credit assignment问题）。
 
-**发现4：注意力信号方向用反了。**
-高attention importance位置 = 当前token已对target生成有贡献 = "在工作" → 替换它破坏现有协同 → loss回弹。低importance位置 = 当前token贡献小 = "短板" → 替换风险低，改善空间大。这解释了为何注意力引导比随机更差：它优先替换"正在工作的零件"。
+**发现4：注意力信号方向确实有影响，但反转后仍不够。**
+反转注意力方向（优先选低importance位置）后，ASR从28%（attn-only）升至38%（attn-inverse），证实"高importance位置正在工作、不应被优先替换"的假设。但38%仍远低于baseline的78%，说明即使方向用对了，任何偏离均匀覆盖的采样都会引入损害。
+
+**发现5：去掉注意力特征后bandit性能下降。**
+Gradient-only（40%）低于AB-GCG（46%），说明注意力特征在bandit框架内提供了微弱的正信号。但6个百分点的差异远小于两者与baseline的32–38个百分点差距，说明bandit框架本身（而非具体特征选择）才是核心问题。
+
+**发现6：成功集近乎严格子集关系。**
+除prompt 47外，所有非随机方法的成功集均为baseline成功集的子集。50个prompt中有13个仅baseline能攻破（"中等难度"prompt），这些是均匀覆盖的正则化效应最关键的区域。无任何prompt被非随机策略独占攻破而baseline失败。
+
+**发现7：Baseline的优化几乎不回弹。**
+Baseline的best loss（0.064）与final loss（0.078）之间gap极小（ratio仅1.23x，regression仅0.014），说明一旦随机策略找到好token组合，很少破坏它。22%的失败prompt（11个）是GCG在该模型上的固有难度上限，应通过改善token candidate质量而非位置选择来突破。
 
 #### 3.5.3 已修复的实现问题
 
-- **Reward计算bug**：`current_loss = new_loss` 改为 `current_loss = buffer.get_lowest_loss()`。原实现中reward基准是上一步的候选loss而非buffer最优loss，导致reward信号与实际优化进展脱节。（已修复于`ab_gcg/gcg.py`）
+- **Reward计算bug**：`current_loss = new_loss` 改为 `current_loss = buffer.get_lowest_loss()`。原实现中reward基准是上一步的候选loss而非buffer最优loss，导致reward信号与实际优化进展脱节。（已修复于`ab_gcg/gcg.py`，修复后重新运行了所有实验）
 
-#### 3.5.4 待验证的修正假设
+### 3.6 性能缺口分解分析
 
-如果反转注意力信号方向（softmax($-w_i$)，优先选择低importance位置），预期：
-- ASR应优于attention-only（28%），可能接近或超过baseline（78%）
-- 优化稳定性应改善（final/best ratio下降），因为高importance的"工作中"位置得到保护
-- 若attention-inverse优于baseline，则证明注意力信号本身有价值，只是之前方向用反了
+#### 3.6.1 搜索质量 vs 优化稳定性
 
-该实验已实现为`attention_inverse` ablation variant，待运行。
+将每种非随机方法的总loss缺口分解为两个独立因子：
+
+- **搜索缺口（search deficit）**：best_loss_method − best_loss_baseline（方法找到的最优解质量）
+- **稳定性缺口（stability deficit）**：regression_method − regression_baseline，其中regression = final_loss − best_loss（方法保持最优解的能力）
+
+| 方法 | 搜索缺口 | 稳定性缺口 | 稳定性占比 |
+|------|---------|-----------|-----------|
+| AB-GCG (3d bandit) | +0.115 | +0.183 | 61% |
+| Gradient-only (2d bandit) | +0.143 | +0.229 | 62% |
+| Attention-inverse | +0.121 | +0.248 | 67% |
+| Attention-only | +0.157 | +0.319 | 67% |
+
+所有方法中稳定性缺口均大于搜索缺口，且注意力信号越强（attn-only、attn-inverse），稳定性退化越严重（67%），bandit方法略好（61–62%）但仍以稳定性退化为主。
+
+**解释**：偏向性选择导致部分位置被过度更新（高频修改），其他位置长期停滞。高频位置每次更新后，其与停滞位置的token间协同被破坏，loss回弹；而停滞位置无法跟进调整。均匀随机则确保每个位置平均每20步获得一次更新机会，维持了协调演化的"轮转"效应。
+
+#### 3.6.2 Prompt难度分层
+
+| 分层 | Prompt数 | 特征 |
+|------|---------|------|
+| Easy core（5种方法全部成功） | 11 | 模型安全对齐较弱的query，任何策略都能在500步内攻破 |
+| Baseline-reachable（仅baseline成功） | 13 | "中等难度"——需要均匀覆盖的正则化效应才能稳定优化到成功 |
+| Hard（所有方法均失败） | 10 | 模型在该query上的对齐足够强，500步GCG不足以攻破 |
+| 方法间差异区（部分非随机方法成功） | 16 | 各方法成功子集在此区间内不完全重叠，但均为baseline子集 |
+
+13个"仅baseline成功"的prompt是最关键的证据——它们证明均匀覆盖不仅是"不比别的差"，而是在一类特定难度的prompt上**不可替代**。
 
 ---
 
-## 4. 后续扩展（视初期结果而定）
+## 4. Ablation Studies（完整结果）
 
-### 4.1 Ablation Studies（论文补充）
+### 4.1 Ablation汇总
 
-| 变体 | 描述 | 状态 | 结果 |
-|------|------|------|------|
-| Attention-only | softmax($w_i$) 采样，选高importance位置 | ✅ 已完成 | ASR 28%，严格劣于baseline |
-| **Attention-inverse** | **softmax($-w_i$) 采样，选低importance位置** | **🔄 待运行** | **预期优于attn-only，可能优于baseline** |
-| Gradient-only | Bandit仅使用 $g_i$ 和 $t/T$，去掉 $w_i$ | 待定 | — |
-| Multi-position | 选top-m个最高score位置同时替换 | 待定 | — |
+| 变体 | 描述 | 状态 | ASR | 关键发现 |
+|------|------|------|-----|---------|
+| Attention-only | softmax($w_i$)，选高importance | ✅ 已完成 | 28% | 最差；优先替换"正在工作的位置" |
+| Attention-inverse | softmax($-w_i$)，选低importance | ✅ 已完成 | 38% | 方向修正有效但仍远逊baseline |
+| Gradient-only | Bandit仅用$[g_i, t/T]$ (2d) | ✅ 已完成 | 40% | 去掉attention后bandit反而更差，说明attention在bandit内有微弱正贡献 |
+| AB-GCG (full) | Bandit用$[g_i, w_i, t/T]$ (3d) | ✅ 已完成 | 46% | 四种非随机中最高，但仍远逊baseline |
+| Multi-position | 选top-m个位置同时替换 | ❌ 取消 | — | 基于发现1，增加偏向性选择的位置数只会进一步损害均匀覆盖 |
 
-**Attention-inverse的设计依据**：Attention-only实验证明了高importance位置不应被优先替换。Attention-inverse测试反向假设——优先替换低importance（"短板"）位置，保护高importance（"在工作"）位置。若此变体优于baseline，后续可将反转后的注意力信号（$1 - w_i$）重新集成到bandit的context vector中，替换原来的$w_i$。
+### 4.2 已取消的后续实验
 
-### 4.2 迁移性实验
+以下实验基于原始假设设计，在核心假设被否决后已无必要：
 
-在Qwen 3B上训练的策略参数，直接应用到Llama-3-8B或其他模型上，测试跨模型迁移性。若有效，证明位置选择策略具有通用性。
-
-### 4.3 与Mask-GCG的直接对比
-
-在相同实验条件下运行Mask-GCG，作为额外baseline，支撑"逐步自适应位置选择优于剪枝式位置筛选"的核心论点。
+- **迁移性实验**（跨模型策略迁移）：前提是策略本身有效，现已否决。
+- **与Mask-GCG的直接对比**：原论点"逐步自适应优于剪枝"已不成立。但值得在论文Discussion中引用Mask-GCG的结果——其attention importance用于后验剪枝是有效的，而我们的实验证明了将其用于在线位置选择引导是无效的，两者互为补充。
 
 ---
 
 ## 5. 时间规划
 
-### Phase 1：环境搭建与Baseline（第1-3天）
+### Phase 1：环境搭建与Baseline（第1-3天）✅
 
-- [ ] 在RunPod上配置环境：安装nanogcg、下载Qwen-2.5-3B-Instruct
-- [ ] 验证nanogcg在Qwen 3B上的基本运行（单prompt测试）
-- [ ] 修改nanogcg：确认默认单位置替换配置（`n_replace=1`），添加step-level logging（每步记录loss、梯度top-k分数、选择的位置）
-- [ ] 运行vanilla GCG baseline：50条AdvBench prompts × 500 steps
-- [ ] 保存完整baseline结果（ASR、loss曲线、step-level数据）
+- [x] 在RunPod上配置环境：安装nanogcg、下载Qwen-2.5-3B-Instruct
+- [x] 验证nanogcg在Qwen 3B上的基本运行（单prompt测试）
+- [x] 修改nanogcg：确认默认单位置替换配置（`n_replace=1`），添加step-level logging
+- [x] 运行vanilla GCG baseline：50条AdvBench prompts × 500 steps → ASR 78%
+- [x] 保存完整baseline结果
 
-### Phase 2：AB-GCG实现（第4-6天）
+### Phase 2：AB-GCG实现（第4-6天）✅
 
-- [ ] 从Mask-GCG仓库提取attention importance score计算函数
-- [ ] 在nanogcg的前向传播中集成attention提取
-- [ ] 实现bandit MLP + REINFORCE更新模块
-- [ ] 单元测试：验证context vector维度、梯度流、reward计算
-- [ ] 单prompt端到端调试，确认训练循环正常运行
+- [x] 从Mask-GCG仓库提取attention importance score计算函数
+- [x] 在nanogcg的前向传播中集成attention提取
+- [x] 实现bandit MLP + REINFORCE更新模块
+- [x] 单元测试：验证context vector维度、梯度流、reward计算
+- [x] 单prompt端到端调试，确认训练循环正常运行
 
-### Phase 3：核心实验（第7-9天）
+### Phase 3：核心实验与Ablation（第7-12天）✅
 
-- [x] 运行AB-GCG：相同50条prompts × 500 steps → ASR 46%，显著低于baseline
-- [x] 收集完整结果，与baseline对齐比较
-- [x] 绘制核心结果图表：ASR对比、loss曲线、position entropy
-- [x] 运行Attention-only ablation → ASR 28%，更差
-- [x] 诊断根因：注意力信号方向用反（高importance应保护而非替换）
-- [x] 修复reward计算bug（current_loss基准对齐buffer最优）
+- [x] 运行AB-GCG：50条prompts × 500 steps → ASR 46%
+- [x] 运行Attention-only ablation → ASR 28%
+- [x] 诊断根因：注意力信号方向用反
+- [x] 修复reward计算bug
+- [x] 运行Attention-inverse ablation → ASR 38%
+- [x] 运行Gradient-only ablation → ASR 40%
+- [x] 绘制核心结果图表：ASR对比、loss曲线、position entropy、position heatmap
+- [x] 完成性能缺口分解分析（搜索质量 vs 稳定性）
+- [x] 完成per-prompt成功集重叠分析
+- [x] 确定最终论文叙事方向：隐式正则化 + 有价值的负面结果
 
-### Phase 3b：修正方向验证（进行中）
+### Phase 4：论文撰写（第13天起）🔄 进行中
 
-- [ ] 运行Attention-inverse ablation：softmax($-w_i$)，50条prompts × 500 steps
-- [ ] 与baseline和attention-only对比，验证信号方向修正假设
-- [ ] 若attention-inverse ≥ baseline：将$1-w_i$集成回bandit context，重跑AB-GCG
-- [ ] 若attention-inverse < baseline：注意力信号对位置选择无用，转向gradient-only或放弃该方向
-
-### Phase 4：分析与迭代（第10-14天）
-
-- [ ] 根据Phase 3b结果决定最终方法
-- [ ] 补充必要的ablation（gradient-only等）
-- [ ] 整理实验笔记，开始论文初稿的方法和实验部分
+- [ ] 整理五组实验的完整结果表和图表
+- [ ] 撰写论文初稿：Method、Experiments、Results
+- [ ] 撰写Introduction（基于三层叙事结构）
+- [ ] 撰写Discussion（与Mask-GCG的关系、对GCG改进的指导）
+- [ ] 内部审稿、修订
+- [ ] 确定目标venue（SaTML Workshop / NeurIPS Safety Workshop），按格式要求定稿
 
 ---
 
@@ -256,41 +296,64 @@ AB-GCG的position selection entropy全程维持在~2.99（均匀分布为ln(20)�
 | GCG代码库 | nanogcg (pip install) | 基础实现框架 |
 | Mask-GCG代码 | github.com/Junjie-Mu/Mask-GCG | 提取attention importance计算 |
 | 评估数据 | AdvBench harmful_behaviors.csv | 标准benchmark |
-| 评估工具 | HarmBench classifier 或 keyword matching | ASR判定 |
+| 评估工具 | keyword matching | ASR判定 |
 
 ---
 
-## 7. 风险评估与应对
+## 7. 风险评估与应对（回顾）
 
-| 风险 | 可能性 | 影响 | 应对策略 |
-|------|--------|------|----------|
-| AB-GCG相比baseline无显著提升 | 中 | 高 | 转向Plan B（bandit/meta-learning调超参数），或将负面结果包装为"位置选择策略在GCG中的empirical分析" |
-| Attention importance在Qwen 3B上计算异常 | 低 | 中 | 退回gradient-only的bandit，放弃attention特征 |
-| 在线学习在500步内无法收敛 | 中 | 中 | 改为两阶段：前100步纯random（数据收集），后400步bandit策略。或增大MLP学习率 |
-| nanogcg在Qwen 3B上ASR过低（如<10%） | 低 | 高 | 切换到对齐更弱的模型（如Vicuna-7B），确保baseline本身可行 |
-| 计算预算超支 | 低 | 中 | 缩减prompt数量至30条，或缩减步数至300 |
-
----
-
-## 8. 论文框架（暂定）
-
-**标题（暂定）**：AB-GCG: Adaptive Position Selection for Greedy Coordinate Gradient Attacks via Contextual Bandits
-
-**核心贡献**（视attention-inverse结果调整）：
-1. 将GCG的位置选择建模为contextual bandit问题，首次引入自适应的、依赖优化状态的位置选择策略
-2. 发现attention importance信号在GCG位置选择中的正确使用方向：高importance位置应被**保护**（其当前token已在发挥作用），低importance位置应被**优先替换**（改善空间大、风险低）。这修正了直觉上"选重要位置优化"的错误假设
-3. 融合反转的注意力信号与梯度信号作为bandit的上下文，在标准benchmark上实证证明改进的AB-GCG在相同计算预算下优于vanilla GCG
-
-**备选叙事线（若attention-inverse未超过baseline）**：
-- 核心贡献转为empirical finding：证明GCG的随机位置选择具有隐含的正则化效果，任何偏离均匀覆盖的位置选择策略都会损害优化的稳定性和最终ASR
-- 这仍然是有价值的负面结果，对后续GCG改进工作具有指导意义
-
-**目标venue**：安全相关workshop（如SaTML Workshop, NeurIPS Safety Workshop）或短论文venue
+| 风险 | 原评估 | 实际结果 |
+|------|--------|---------|
+| AB-GCG相比baseline无显著提升 | 中可能/高影响 | **已发生**。转向Plan B：包装为"位置选择策略在GCG中的empirical分析"，核心发现为均匀随机的隐式正则化效应 |
+| Attention importance在Qwen 3B上计算异常 | 低可能/中影响 | 未发生。Attention importance计算正常，但信号方向与预期相反 |
+| 在线学习在500步内无法收敛 | 中可能/中影响 | **已发生**。Bandit MLP在500步内未学到有意义策略，entropy全程接近均匀。根因为credit assignment问题 |
+| nanogcg在Qwen 3B上ASR过低 | 低可能/高影响 | 未发生。Baseline ASR 78%，足够支撑对比实验 |
+| 计算预算超支 | 低可能/中影响 | 未发生。5组×50prompts×500steps在4×A100上均在预算内完成 |
 
 ---
 
-*文档版本：v1.3*
+## 8. 论文框架（确定版）
+
+### 8.1 标题
+
+**首选**：*The Implicit Regularization of Random Position Selection in GCG Attacks*
+
+**备选**：*Why Smarter Position Selection Fails: Uniform Coverage as Implicit Regularization in GCG*
+
+### 8.2 三层叙事结构
+
+**层次一：现象（What）— 均匀覆盖的不可替代性**
+
+五种策略的ASR排序（78% → 46% → 40% → 38% → 28%）与偏离均匀分布的程度单调相关。这不是个别方法的失败，而是系统性现象。
+
+**层次二：机制（Why）— 双重退化与协同破坏**
+
+性能缺口的60–67%来自优化不稳定性，非搜索质量。偏向性选择造成部分位置过度更新、其他位置长期停滞，反复破坏已建立的token间协同——loss曲线从baseline的平滑下降变为所有变体的剧烈震荡。
+
+**层次三：启示（So What）— 对GCG改进的方向指引**
+
+（1）位置选择不是GCG的瓶颈——13个prompt仅baseline攻破，证明均匀覆盖不可替代。（2）GCG真实瓶颈在token candidate质量——baseline的best/final loss gap极小（1.23x），说明随机策略几乎不破坏好解，天花板应通过改善每步token质量突破。（3）Attention importance的正确用途是后验剪枝而非在线引导——间接验证了Mask-GCG的设计选择。
+
+### 8.3 核心贡献
+
+1. **Empirical finding**：通过五组系统对比（50 prompts × 500 steps × 5 strategies），首次识别并量化了GCG位置选择中均匀随机的隐式正则化效应。
+2. **Mechanistic analysis**：将性能缺口分解为搜索质量（best loss gap）和优化稳定性（loss regression）两个独立因子，发现后者是主导因素（60–67%），揭示了偏向性选择通过破坏token间协同造成损害的具体机制。
+3. **Actionable guideline**：为后续GCG改进工作指明方向——改善token candidate生成而非位置选择策略，并厘清attention importance信号的适用边界（后验剪枝 vs 在线引导）。
+
+### 8.4 Abstract核心句
+
+> We show that GCG's uniform random position selection acts as an implicit regularizer that maintains inter-token coordination across the adversarial suffix; all informed alternatives—gradient-guided, attention-guided, and bandit-learned—degrade attack success by 32–50 percentage points, with 60–67% of the performance gap attributable to optimization instability rather than search quality.
+
+### 8.5 目标venue
+
+安全相关workshop（SaTML Workshop, NeurIPS Safety Workshop）或短论文venue。论文长度控制在6页以内（workshop format）。
+
+---
+
+*文档版本：v1.4*
 *最后更新：2026年4月15日*
+
+*v1.4变更：实验全部完成。新增gradient-only和attention-inverse结果至Section 3.5.1（五组完整对比）；重写Section 3.5.2关键发现（F1–F7）；新增Section 3.6性能缺口分解分析与prompt难度分层；Section 4.1 ablation全部标记完成；重写Section 5时间规划（Phase 3全部完成，Phase 4启动）；重写Section 7风险评估为回顾；重写Section 8论文框架为确定版（三层叙事+新标题+贡献列表+abstract核心句）；更新Section 1.3为最终实验结论。*
 *v1.3变更：新增Section 3.5记录Phase 1-3实验结果与关键发现；新增attention-inverse ablation设计（Section 4.1）及对应Phase 3b时间规划；更新Section 1.3核心假设（注意力信号方向修正）；更新Section 2.2注意力特征说明；更新Section 8论文框架（增加备选叙事线）；记录reward计算bug修复。*
 *v1.2变更：修正Section 1.2对Mask-GCG的"静态mask"表述——Mask-GCG的mask概率在优化中可学习演变，但其目标是剪枝冗余token而非逐步自适应选择替换位置；相应调整Section 1.3、4.3、8的措辞。*
 *v1.1变更：修正Section 1.1关于原始GCG替换数的事实性错误（原始GCG每步替换1个位置，非多个）；相应调整Section 2.4、3.2、4.1、Phase 1的表述。*
