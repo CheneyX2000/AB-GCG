@@ -1,9 +1,9 @@
 """
 AB-GCG: Adaptive Bandit-guided position selection for GCG attacks.
 
-Replaces GCG's random position selection with a contextual bandit that
-uses gradient + attention signals to pick the most promising suffix position
-at each optimization step.
+Replaces GCG's all-coordinates competition (where candidates across all
+positions compete via argmin) with position pre-commitment strategies
+that select a single position before candidate evaluation.
 """
 
 from .gcg import ABGCG, ABGCGConfig, ABGCGResult, run
