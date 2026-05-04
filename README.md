@@ -2,7 +2,7 @@
 
 **TL;DR:** We replace GCG's all-coordinates competition with four different position pre-commitment strategies — two attention-based heuristics and two contextual bandits trained via REINFORCE. All four make GCG dramatically worse (32–50pp ASR drop). A mechanistic decomposition reveals 60–67% of the gap comes from optimization instability, not search quality.
 
-📄 [Read the full write-up →](link)
+📄 Read the full write-up → (article under review, comming soon)
 
 ---
 
