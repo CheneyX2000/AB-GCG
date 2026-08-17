@@ -1,3 +1,5 @@
+
+
 # AB-GCG: Does Smarter Position Selection Improve GCG?
 
 **TL;DR:** We replace GCG's all-coordinates competition with four different position pre-commitment strategies — two attention-based heuristics and two contextual bandits trained via REINFORCE. All four make GCG dramatically worse (32–50pp ASR drop). A mechanistic decomposition reveals 60–67% of the gap comes from optimization instability, not search quality.
@@ -72,7 +74,7 @@ bash scripts/run_attn_inverse_parallel.sh
 bash scripts/run_gradient_only_parallel.sh
 
 # Merge shard results
-python scripts/merge_summaries.py --method baseline
+python scripts/merge_summaries.py --input results/baseline --method baseline
 ```
 
 ## Project Structure
